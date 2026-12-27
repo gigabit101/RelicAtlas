@@ -1,6 +1,6 @@
 # Relic Atlas
 
-Standalone expansion for Rogue Duelist 0.2.69: 36 base relics, 19 automatic fusions. Works in solo and cooperative Tag. Both players must enable the same mod version, order and options. No base or other mod relics are changed. Use a separate test run first. Relics use existing card artwork references, not bundled art.
+Standalone expansion for Rogue Duelist 0.2.69: 51 base relics, 26 automatic fusions. Works in solo and cooperative Tag. Both players must enable the same mod version, order and options. No base or other mod relics are changed. Use a separate test run first. Relics use existing card artwork references, not bundled art.
 
 Contract effects use selected printed card data; in Tag, either teammate may qualify, but a shared reward is paid only once. Rewards from the contract group are capped at 160 coins and 1,200 LP per victory, before native healing restrictions. Tactical effects do not stack with another copy of themselves; native fusions retain both component effects.
 
@@ -67,15 +67,45 @@ Contract effects use selected printed card data; in Tag, either teammate may qua
 
 All capacity effects stack once per distinct component, including nested fusions. The normal starting cap is 15. Other mods’ lower base caps still apply before these bonuses. The original Dimensional Vault ID is retained; disable the standalone Dimensional Vault mod on both clients when using this expansion. Do not remove the expansion from an active run with an oversized Extra Deck without resizing it first.
 
+## Tactical relics and new fusion pairs
+
+- **Scout's Lantern** (90 coins): Once per turn, when you successfully Summon a monster to a Main Monster Zone directly opposite an opponent’s face-down monster, reveal that opposing monster to your team without flipping it.
+- **False Alarm** (100 coins): Once per Duel, if an attack by your monster is negated, draw 1 card during that turn’s End Phase if at least 2 cards remain in your Deck.
+- **Deck Safeguard** (105 coins): Once per Duel, if an opponent’s card effect sends cards from your Deck to your GY, choose 1 of those cards still in your GY and return it to the bottom of your Deck after the chain (or during the End Phase outside a chain).
+- **Dimensional Salvager** (115 coins): Once per Duel, during your Standby Phase, you may choose 1 face-up banished Spell/Trap you own, return it to the bottom of your Deck, then draw 1 card.
+- **Ritual Surplus** (115 coins): Whenever you Ritual Summon, gain 200 LP per excess printed Level of actually Tributed materials above the summoned monster’s printed Level (maximum 800 LP per turn).
+- **Field Treaty** (95 coins): Once per Duel, when the opponent’s Field Spell activation resolves successfully while you control a face-up Field Spell, draw 1 card if at least 2 cards remain in your Deck.
+- **Repeat Offender** (105 coins): Once per turn, if the opponent activates cards or effects with the same original card name twice that turn, inflict 400 damage after that chain resolves.
+- **Stolen Property** (90 coins): Once per turn, gain 600 LP when an opponent gains control of a monster you own that was on your field.
+- **Rebound Notice** (115 coins): Once per Duel, when an opponent’s effect returns an Extra Deck monster from your Monster Zone to your Extra Deck, after the chain (or at the End Phase outside a chain) choose 1 Level 4 or lower monster in your GY to add to your hand.
+- **Second Opinion** (100 coins): Once per Duel, when your monster attacks an opponent’s face-down monster and both survive that battle, draw 1 card if at least 2 cards remain in your Deck.
+- **Equipment Warranty** (90 coins): Once per turn, when an Equip Card equipped to your monster is destroyed but that monster remains on your field, gain 400 LP.
+- **Fusion Foundry** (110 coins): Earn 25 additional coins the first time you complete an automatic relic fusion through a shop purchase in each encounter. Shared once in Tag Duels, including after rerolls.
+- **Battle Intelligence** (Scout's Lantern + Second Opinion): Once per turn, when you successfully Summon a monster to a Main Monster Zone directly opposite an opponent’s face-down monster, reveal that opposing monster to your team without flipping it. Once per Duel, when your monster attacks an opponent’s face-down monster and both survive that battle, draw 1 card if at least 2 cards remain in your Deck.
+- **Contingency Cache** (False Alarm + Deck Safeguard): Once per Duel, if an attack by your monster is negated, draw 1 card during that turn’s End Phase if at least 2 cards remain in your Deck. Once per Duel, if an opponent’s card effect sends cards from your Deck to your GY, choose 1 of those cards still in your GY and return it to the bottom of your Deck after the chain (or during the End Phase outside a chain).
+- **Dimensional Retrieval** (Dimensional Salvager + Rebound Notice): Once per Duel, during your Standby Phase, you may choose 1 face-up banished Spell/Trap you own, return it to the bottom of your Deck, then draw 1 card. Once per Duel, when an opponent’s effect returns an Extra Deck monster from your Monster Zone to your Extra Deck, after the chain (or at the End Phase outside a chain) choose 1 Level 4 or lower monster in your GY to add to your hand.
+- **Ritual Concord** (Ritual Surplus + Field Treaty): Whenever you Ritual Summon, gain 200 LP per excess printed Level of actually Tributed materials above the summoned monster’s printed Level (maximum 800 LP per turn). Once per Duel, when the opponent’s Field Spell activation resolves successfully while you control a face-up Field Spell, draw 1 card if at least 2 cards remain in your Deck.
+- **Retribution Ledger** (Repeat Offender + Stolen Property): Once per turn, if the opponent activates cards or effects with the same original card name twice that turn, inflict 400 damage after that chain resolves. Once per turn, gain 600 LP when an opponent gains control of a monster you own that was on your field.
+- **Artificer's Guarantee** (Equipment Warranty + Fusion Foundry): Once per turn, when an Equip Card equipped to your monster is destroyed but that monster remains on your field, gain 400 LP. Earn 25 additional coins the first time you complete an automatic relic fusion through a shop purchase in each encounter. Shared once in Tag Duels, including after rerolls.
+
+## Life Point capacity family
+
+- **Vitality Crystal** (100 coins): Increase your between-duel healing limit by 2,000 LP while owned. Does not grant LP on acquisition.
+- **Heart Reservoir** (145 coins): Increase your between-duel healing limit by 4,000 LP while owned. Does not grant LP on acquisition.
+- **Eternal Heart** (210 coins): Increase your between-duel healing limit by 6,000 LP while owned. Does not grant LP on acquisition.
+- **Life Eternal** (Vitality Crystal + Heart Reservoir + Eternal Heart): Increase your between-duel healing limit by 12,000 LP while owned (normally 20,000 total). Does not grant LP on acquisition.
+
+These increase the native between-duel healing ceiling; they do not instantly grant LP or impose a new in-duel hard limit. Life Eternal stacks with Diamond Ankh (22,000 LP with one Ankh at the standard challenge levels). Native healing restrictions and Challenge Level 4+ base limits still apply.
+
 ## Installation and verification
-Install the ZIP from the Mods menu, trust the code and restart in modded mode. Both teammates must match versions and load order. Tested against the 0.2.69 engine: 55 registrations, 19 native fusion recipes, positive and boundary-negative conditions for all 16 contracts, shared Tag rewards, native OCGCore combat and event triggers. No duplicate IDs, names or full descriptions found in the installed All-in-One 3.0.38, base game, Tag Teamwork and Dimensional Vault. All-in-One's complete runtime and a live multiplayer match have not been tested.
+Install the ZIP from the Mods menu, trust the code and restart in modded mode. Both teammates must match versions and load order. Tested against the 0.2.69 engine: 77 registrations, 26 native fusion recipes, positive and boundary-negative conditions for all 16 contracts, shared Tag rewards, native OCGCore combat and event triggers. No duplicate IDs, names or full descriptions found in the installed All-in-One 3.0.38, base game, Tag Teamwork and Dimensional Vault. All-in-One's complete runtime and a live multiplayer match have not been tested.
 
 
 ## Building from source
 
 Run `pwsh ./build.ps1` from the repository root. The installable ZIP is written to `dist/RelicAtlas-<version>.zip`. The repository contains all the authored JSON, Python and Lua source required for the mod; game files, local saves and generated engine fixtures are deliberately excluded.
 
-Run `python3 tests/test_relics.py` to check catalogue and contract regressions. GitHub Actions also checks Lua syntax with Lua 5.4. Native game-engine integration tests are separate local fixtures and require an installed game.
+Run `python3 tests/test_relics.py` and `python3 tests/test_lp_capacity.py` to check catalogue and contract regressions. GitHub Actions also checks Lua syntax with Lua 5.4. Native game-engine integration tests are separate local fixtures and require an installed game.
 
 ## Releasing
 

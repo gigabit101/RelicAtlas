@@ -85,3 +85,8 @@ secrets.json
 # Private catalogue generation / local game-dependent probes
 /build-catalog.cjs
 /generated-test-script.lua
+
+# Private generated catalogue and native test fixtures
+/build-tactics.cjs
+/tactics-rows.json
+/lp-relics.json

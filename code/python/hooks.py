@@ -54,3 +54,8 @@ def on_content_loaded(content):
     current._relic_atlas_capacity = True
     current._dimensional_vault = True
     rules.current = current
+
+def on_cards_installed(game):
+    from . import foundry, lp_capacity
+    foundry.install(game)
+    lp_capacity.install(game)

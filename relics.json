@@ -504,6 +504,210 @@
       ],
       "art": "Fusion Gate",
       "tag": "other"
+    },
+    {
+      "key": "relic_atlas_scouts_lantern",
+      "name": "Scout's Lantern",
+      "description": "Once per turn, when you successfully Summon a monster to a Main Monster Zone directly opposite an opponent’s face-down monster, reveal that opposing monster to your team without flipping it.",
+      "price": 90,
+      "art": "The Eye of Truth",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_false_alarm",
+      "name": "False Alarm",
+      "description": "Once per Duel, if an attack by your monster is negated, draw 1 card during that turn’s End Phase if at least 2 cards remain in your Deck.",
+      "price": 100,
+      "art": "Negate Attack",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_deck_safeguard",
+      "name": "Deck Safeguard",
+      "description": "Once per Duel, if an opponent’s card effect sends cards from your Deck to your GY, choose 1 of those cards still in your GY and return it to the bottom of your Deck after the chain (or during the End Phase outside a chain).",
+      "price": 105,
+      "art": "United We Stand",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_dimensional_salvager",
+      "name": "Dimensional Salvager",
+      "description": "Once per Duel, during your Standby Phase, you may choose 1 face-up banished Spell/Trap you own, return it to the bottom of your Deck, then draw 1 card.",
+      "price": 115,
+      "art": "Different Dimension Capsule",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_ritual_surplus",
+      "name": "Ritual Surplus",
+      "description": "Whenever you Ritual Summon, gain 200 LP per excess printed Level of actually Tributed materials above the summoned monster’s printed Level (maximum 800 LP per turn).",
+      "price": 115,
+      "art": "Ritual Weapon",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_field_treaty",
+      "name": "Field Treaty",
+      "description": "Once per Duel, when the opponent’s Field Spell activation resolves successfully while you control a face-up Field Spell, draw 1 card if at least 2 cards remain in your Deck.",
+      "price": 95,
+      "art": "Terraforming",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_repeat_offender",
+      "name": "Repeat Offender",
+      "description": "Once per turn, if the opponent activates cards or effects with the same original card name twice that turn, inflict 400 damage after that chain resolves.",
+      "price": 105,
+      "art": "Chain Burst",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_stolen_property",
+      "name": "Stolen Property",
+      "description": "Once per turn, gain 600 LP when an opponent gains control of a monster you own that was on your field.",
+      "price": 90,
+      "art": "Change of Heart",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_rebound_notice",
+      "name": "Rebound Notice",
+      "description": "Once per Duel, when an opponent’s effect returns an Extra Deck monster from your Monster Zone to your Extra Deck, after the chain (or at the End Phase outside a chain) choose 1 Level 4 or lower monster in your GY to add to your hand.",
+      "price": 115,
+      "art": "Compulsory Evacuation Device",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_second_opinion",
+      "name": "Second Opinion",
+      "description": "Once per Duel, when your monster attacks an opponent’s face-down monster and both survive that battle, draw 1 card if at least 2 cards remain in your Deck.",
+      "price": 100,
+      "art": "Book of Moon",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_equipment_warranty",
+      "name": "Equipment Warranty",
+      "description": "Once per turn, when an Equip Card equipped to your monster is destroyed but that monster remains on your field, gain 400 LP.",
+      "price": 90,
+      "art": "Blast with Chain",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_fusion_foundry",
+      "name": "Fusion Foundry",
+      "description": "Earn 25 additional coins the first time you complete an automatic relic fusion through a shop purchase in each encounter. Shared once in Tag Duels, including after rerolls.",
+      "price": 110,
+      "art": "Fusion Gate",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_battle_intelligence",
+      "name": "Battle Intelligence",
+      "description": "Once per turn, when you successfully Summon a monster to a Main Monster Zone directly opposite an opponent’s face-down monster, reveal that opposing monster to your team without flipping it.\nOnce per Duel, when your monster attacks an opponent’s face-down monster and both survive that battle, draw 1 card if at least 2 cards remain in your Deck.",
+      "fused_from": [
+        "relic_atlas_scouts_lantern",
+        "relic_atlas_second_opinion"
+      ],
+      "art": "The Eye of Truth",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_contingency_cache",
+      "name": "Contingency Cache",
+      "description": "Once per Duel, if an attack by your monster is negated, draw 1 card during that turn’s End Phase if at least 2 cards remain in your Deck.\nOnce per Duel, if an opponent’s card effect sends cards from your Deck to your GY, choose 1 of those cards still in your GY and return it to the bottom of your Deck after the chain (or during the End Phase outside a chain).",
+      "fused_from": [
+        "relic_atlas_false_alarm",
+        "relic_atlas_deck_safeguard"
+      ],
+      "art": "Negate Attack",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_dimensional_retrieval",
+      "name": "Dimensional Retrieval",
+      "description": "Once per Duel, during your Standby Phase, you may choose 1 face-up banished Spell/Trap you own, return it to the bottom of your Deck, then draw 1 card.\nOnce per Duel, when an opponent’s effect returns an Extra Deck monster from your Monster Zone to your Extra Deck, after the chain (or at the End Phase outside a chain) choose 1 Level 4 or lower monster in your GY to add to your hand.",
+      "fused_from": [
+        "relic_atlas_dimensional_salvager",
+        "relic_atlas_rebound_notice"
+      ],
+      "art": "Different Dimension Capsule",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_ritual_concord",
+      "name": "Ritual Concord",
+      "description": "Whenever you Ritual Summon, gain 200 LP per excess printed Level of actually Tributed materials above the summoned monster’s printed Level (maximum 800 LP per turn).\nOnce per Duel, when the opponent’s Field Spell activation resolves successfully while you control a face-up Field Spell, draw 1 card if at least 2 cards remain in your Deck.",
+      "fused_from": [
+        "relic_atlas_ritual_surplus",
+        "relic_atlas_field_treaty"
+      ],
+      "art": "Ritual Weapon",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_retribution_ledger",
+      "name": "Retribution Ledger",
+      "description": "Once per turn, if the opponent activates cards or effects with the same original card name twice that turn, inflict 400 damage after that chain resolves.\nOnce per turn, gain 600 LP when an opponent gains control of a monster you own that was on your field.",
+      "fused_from": [
+        "relic_atlas_repeat_offender",
+        "relic_atlas_stolen_property"
+      ],
+      "art": "Chain Burst",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_artificers_guarantee",
+      "name": "Artificer's Guarantee",
+      "description": "Once per turn, when an Equip Card equipped to your monster is destroyed but that monster remains on your field, gain 400 LP.\nEarn 25 additional coins the first time you complete an automatic relic fusion through a shop purchase in each encounter. Shared once in Tag Duels, including after rerolls.",
+      "fused_from": [
+        "relic_atlas_equipment_warranty",
+        "relic_atlas_fusion_foundry"
+      ],
+      "art": "Fusion Gate",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_vitality_crystal",
+      "name": "Vitality Crystal",
+      "price": 100,
+      "tag": "healing",
+      "art": "Soul of the Pure",
+      "effect": "",
+      "amount": 0,
+      "description": "Increase your between-duel healing limit by 2,000 LP while owned. Does not grant LP on acquisition."
+    },
+    {
+      "key": "relic_atlas_heart_reservoir",
+      "name": "Heart Reservoir",
+      "price": 145,
+      "tag": "healing",
+      "art": "Solemn Wishes",
+      "effect": "",
+      "amount": 0,
+      "description": "Increase your between-duel healing limit by 4,000 LP while owned. Does not grant LP on acquisition."
+    },
+    {
+      "key": "relic_atlas_eternal_heart",
+      "name": "Eternal Heart",
+      "price": 210,
+      "tag": "healing",
+      "art": "Dian Keto the Cure Master",
+      "effect": "",
+      "amount": 0,
+      "description": "Increase your between-duel healing limit by 6,000 LP while owned. Does not grant LP on acquisition."
+    },
+    {
+      "key": "relic_atlas_life_eternal",
+      "name": "Life Eternal",
+      "tag": "healing",
+      "art": "The Immortal of Thunder",
+      "description": "Increase your between-duel healing limit by 12,000 LP while owned (normally 20,000 total). Does not grant LP on acquisition.",
+      "fused_from": [
+        "relic_atlas_vitality_crystal",
+        "relic_atlas_heart_reservoir",
+        "relic_atlas_eternal_heart"
+      ]
     }
   ]
 }

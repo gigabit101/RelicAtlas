@@ -143,6 +143,66 @@
     "relic_atlas_void_codex": {
       "weight": 0.15,
       "deck": false
+    },
+    "relic_atlas_scouts_lantern": {
+      "weight": 0.7,
+      "deck": false
+    },
+    "relic_atlas_false_alarm": {
+      "weight": 0.7,
+      "deck": false
+    },
+    "relic_atlas_deck_safeguard": {
+      "weight": 0.7,
+      "deck": false
+    },
+    "relic_atlas_dimensional_salvager": {
+      "weight": 0.7,
+      "deck": false
+    },
+    "relic_atlas_ritual_surplus": {
+      "weight": 0.7,
+      "deck": false
+    },
+    "relic_atlas_field_treaty": {
+      "weight": 0.7,
+      "deck": false
+    },
+    "relic_atlas_repeat_offender": {
+      "weight": 0.7,
+      "deck": false
+    },
+    "relic_atlas_stolen_property": {
+      "weight": 0.7,
+      "deck": false
+    },
+    "relic_atlas_rebound_notice": {
+      "weight": 0.7,
+      "deck": false
+    },
+    "relic_atlas_second_opinion": {
+      "weight": 0.7,
+      "deck": false
+    },
+    "relic_atlas_equipment_warranty": {
+      "weight": 0.7,
+      "deck": false
+    },
+    "relic_atlas_fusion_foundry": {
+      "weight": 0.65,
+      "deck": false
+    },
+    "relic_atlas_vitality_crystal": {
+      "weight": 0.8,
+      "deck": false
+    },
+    "relic_atlas_heart_reservoir": {
+      "weight": 0.5,
+      "deck": false
+    },
+    "relic_atlas_eternal_heart": {
+      "weight": 0.15,
+      "deck": false
     }
   }
 }

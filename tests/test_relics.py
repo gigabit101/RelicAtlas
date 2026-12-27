@@ -12,21 +12,21 @@ contracts = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(contracts)
 rows = json.loads((ROOT / "relics.json").read_text(encoding="utf-8"))["add"]
 keys = {r["key"] for r in rows}
-assert len(rows) == len(keys) == 55
-assert len({r["name"].casefold() for r in rows}) == 55
+assert len(rows) == len(keys) == 77
+assert len({r["name"].casefold() for r in rows}) == 77
 bases = {r["key"] for r in rows if not r.get("fused_from")}
 fused = [r for r in rows if r.get("fused_from")]
-assert len(bases) == 36 and len(fused) == 19
-assert all(len(r["fused_from"]) == 2 and set(r["fused_from"]) <= keys for r in fused)
-assert len({p for r in fused for p in r["fused_from"]}) == 38
+assert len(bases) == 51 and len(fused) == 26
+assert all(len(r["fused_from"]) == (3 if r["key"] == "relic_atlas_life_eternal" else 2) and set(r["fused_from"]) <= keys for r in fused)
+assert len({p for r in fused for p in r["fused_from"]}) == 53
 assert all(k.startswith(contracts.PREFIX) or k == "dimensional_vault" for k in keys)
 assert {"relic_atlas_" + k for k in contracts.BOUNTIES} <= bases
 weights = json.loads((ROOT / "weights.json").read_text(encoding="utf-8"))["relics"]
 assert set(weights) == bases and all(w["weight"] > 0 for w in weights.values())
 lua_keys = {p.stem for p in (ROOT / "relics").glob("*.lua")}
-assert len(lua_keys) == 24 and lua_keys <= keys
-assert len(lua_keys & bases) == 16
-assert bases - lua_keys == {"relic_atlas_" + key for key in contracts.BOUNTIES} | {"dimensional_vault","relic_atlas_pocket_dimension","relic_atlas_astral_repository","relic_atlas_void_codex"}
+assert len(lua_keys) == 41 and lua_keys <= keys
+assert len(lua_keys & bases) == 27
+assert bases - lua_keys == {"relic_atlas_" + key for key in contracts.BOUNTIES} | {"dimensional_vault","relic_atlas_pocket_dimension","relic_atlas_astral_repository","relic_atlas_void_codex","relic_atlas_fusion_foundry","relic_atlas_vitality_crystal","relic_atlas_heart_reservoir","relic_atlas_eternal_heart"}
 print("Catalogue and fusion recipe structure passed")
 # Synthetic printed-card fixtures: each predicate independently true and false.
 def fixture(specs, unused=()):
