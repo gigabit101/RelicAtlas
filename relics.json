@@ -431,6 +431,79 @@
       ],
       "art": "Wall of Revealing Light",
       "tag": "other"
+    },
+    {
+      "key": "dimensional_vault",
+      "name": "Dimensional Vault",
+      "description": "Double your run’s normal Extra Deck capacity before additive relic bonuses. Does not stack with additional copies.",
+      "price": 90,
+      "effect": "",
+      "amount": 0,
+      "tag": "other",
+      "art": "Fusion Gate"
+    },
+    {
+      "key": "relic_atlas_pocket_dimension",
+      "name": "Pocket Dimension",
+      "description": "Increase your Extra Deck capacity by 10 while you own this relic.",
+      "price": 70,
+      "effect": "",
+      "amount": 0,
+      "tag": "other",
+      "art": "Different Dimension Gate"
+    },
+    {
+      "key": "relic_atlas_astral_repository",
+      "name": "Astral Repository",
+      "description": "Increase your Extra Deck capacity by 20 while you own this relic.",
+      "price": 125,
+      "effect": "",
+      "amount": 0,
+      "tag": "other",
+      "art": "Royal Magical Library"
+    },
+    {
+      "key": "relic_atlas_void_codex",
+      "name": "Void Codex",
+      "description": "Increase your Extra Deck capacity by 30 while you own this relic.",
+      "price": 180,
+      "effect": "",
+      "amount": 0,
+      "tag": "other",
+      "art": "Different Dimension Capsule"
+    },
+    {
+      "key": "relic_atlas_expanded_vault",
+      "name": "Expanded Vault",
+      "description": "Double your run’s normal Extra Deck capacity, then add 10 slots. Normally 40 slots total.",
+      "fused_from": [
+        "dimensional_vault",
+        "relic_atlas_pocket_dimension"
+      ],
+      "art": "Different Dimension Gate",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_boundless_archive",
+      "name": "Boundless Archive",
+      "description": "Increase your Extra Deck capacity by 50. Normally 65 slots total.",
+      "fused_from": [
+        "relic_atlas_astral_repository",
+        "relic_atlas_void_codex"
+      ],
+      "art": "Royal Magical Library",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_infinite_vault",
+      "name": "Infinite Vault",
+      "description": "Double your run’s normal Extra Deck capacity, then add 60 slots. Normally 90 slots total.",
+      "fused_from": [
+        "relic_atlas_expanded_vault",
+        "relic_atlas_boundless_archive"
+      ],
+      "art": "Fusion Gate",
+      "tag": "other"
     }
   ]
 }

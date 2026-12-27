@@ -38,7 +38,7 @@ jobs:
         shell: bash
         run: |
           python3 tests/test_relics.py
-          python3 -m compileall -q rules
+          python3 -m compileall -q rules code/python
           sudo apt-get update -qq
           sudo apt-get install -y -qq lua5.4
           for script in relics/*.lua; do luac5.4 -p "$script"; done
@@ -52,7 +52,7 @@ jobs:
         env:
           ASSET: ${{ steps.version.outputs.asset }}
         run: |
-          $expected = @("mod.json", "relics.json", "weights.json", "run.json", "README.md", "rules/contracts.py", "relics/relic_atlas_backrow_audit.lua", "relics/relic_atlas_backrow_bunker.lua", "relics/relic_atlas_broken_link.lua", "relics/relic_atlas_central_anchor.lua", "relics/relic_atlas_chain_registry.lua", "relics/relic_atlas_chainwright.lua", "relics/relic_atlas_citadel_network.lua", "relics/relic_atlas_column_fortress.lua", "relics/relic_atlas_crisis_auditor.lua", "relics/relic_atlas_displacement_policy.lua", "relics/relic_atlas_equilibrium_stone.lua", "relics/relic_atlas_exile_insurance.lua", "relics/relic_atlas_hostile_column.lua", "relics/relic_atlas_level_ladder.lua", "relics/relic_atlas_mutual_ruin.lua", "relics/relic_atlas_numerical_architect.lua", "relics/relic_atlas_outer_outposts.lua", "relics/relic_atlas_overdraw_tariff.lua", "relics/relic_atlas_rank_bridge.lua", "relics/relic_atlas_rear_guard_drill.lua", "relics/relic_atlas_recall_insurance.lua", "relics/relic_atlas_reserve_battlement.lua", "relics/relic_atlas_reverse_armor.lua", "relics/relic_atlas_symmetry_engine.lua")
+          $expected = @("mod.json", "relics.json", "weights.json", "run.json", "README.md", "rules/contracts.py", "code/python/hooks.py", "relics/relic_atlas_backrow_audit.lua", "relics/relic_atlas_backrow_bunker.lua", "relics/relic_atlas_broken_link.lua", "relics/relic_atlas_central_anchor.lua", "relics/relic_atlas_chain_registry.lua", "relics/relic_atlas_chainwright.lua", "relics/relic_atlas_citadel_network.lua", "relics/relic_atlas_column_fortress.lua", "relics/relic_atlas_crisis_auditor.lua", "relics/relic_atlas_displacement_policy.lua", "relics/relic_atlas_equilibrium_stone.lua", "relics/relic_atlas_exile_insurance.lua", "relics/relic_atlas_hostile_column.lua", "relics/relic_atlas_level_ladder.lua", "relics/relic_atlas_mutual_ruin.lua", "relics/relic_atlas_numerical_architect.lua", "relics/relic_atlas_outer_outposts.lua", "relics/relic_atlas_overdraw_tariff.lua", "relics/relic_atlas_rank_bridge.lua", "relics/relic_atlas_rear_guard_drill.lua", "relics/relic_atlas_recall_insurance.lua", "relics/relic_atlas_reserve_battlement.lua", "relics/relic_atlas_reverse_armor.lua", "relics/relic_atlas_symmetry_engine.lua")
           Add-Type -AssemblyName System.IO.Compression.FileSystem
           $archive = [System.IO.Compression.ZipFile]::OpenRead((Resolve-Path -LiteralPath $env:ASSET).Path)
           try {

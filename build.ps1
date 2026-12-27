@@ -14,6 +14,7 @@ $files = @(
     "run.json",
     "README.md",
     "rules/contracts.py",
+    "code/python/hooks.py",
     "relics/relic_atlas_backrow_audit.lua",
     "relics/relic_atlas_backrow_bunker.lua",
     "relics/relic_atlas_broken_link.lua",

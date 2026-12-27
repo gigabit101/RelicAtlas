@@ -12,21 +12,21 @@ contracts = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(contracts)
 rows = json.loads((ROOT / "relics.json").read_text(encoding="utf-8"))["add"]
 keys = {r["key"] for r in rows}
-assert len(rows) == len(keys) == 48
-assert len({r["name"].casefold() for r in rows}) == 48
+assert len(rows) == len(keys) == 55
+assert len({r["name"].casefold() for r in rows}) == 55
 bases = {r["key"] for r in rows if not r.get("fused_from")}
 fused = [r for r in rows if r.get("fused_from")]
-assert len(bases) == 32 and len(fused) == 16
-assert all(len(r["fused_from"]) == 2 and set(r["fused_from"]) <= bases for r in fused)
-assert len({p for r in fused for p in r["fused_from"]}) == 32
-assert all(k.startswith(contracts.PREFIX) for k in keys)
+assert len(bases) == 36 and len(fused) == 19
+assert all(len(r["fused_from"]) == 2 and set(r["fused_from"]) <= keys for r in fused)
+assert len({p for r in fused for p in r["fused_from"]}) == 38
+assert all(k.startswith(contracts.PREFIX) or k == "dimensional_vault" for k in keys)
 assert {"relic_atlas_" + k for k in contracts.BOUNTIES} <= bases
 weights = json.loads((ROOT / "weights.json").read_text(encoding="utf-8"))["relics"]
 assert set(weights) == bases and all(w["weight"] > 0 for w in weights.values())
 lua_keys = {p.stem for p in (ROOT / "relics").glob("*.lua")}
 assert len(lua_keys) == 24 and lua_keys <= keys
 assert len(lua_keys & bases) == 16
-assert bases - lua_keys == {"relic_atlas_" + key for key in contracts.BOUNTIES}
+assert bases - lua_keys == {"relic_atlas_" + key for key in contracts.BOUNTIES} | {"dimensional_vault","relic_atlas_pocket_dimension","relic_atlas_astral_repository","relic_atlas_void_codex"}
 print("Catalogue and fusion recipe structure passed")
 # Synthetic printed-card fixtures: each predicate independently true and false.
 def fixture(specs, unused=()):
@@ -92,3 +92,38 @@ with patch.dict(sys.modules,modules):
     assert r["gold"]==170
 
 print("Solo, Tag host-only and disabled-reward cases passed")
+
+# Synthetic capacity and fusion checks, including the old standalone wrapper order.
+spec = importlib.util.spec_from_file_location("capacity", ROOT / "code" / "python" / "hooks.py")
+capacity = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(capacity)
+recipes = {r["key"]: r["fused_from"] for r in fused}
+def have(owned,key):
+    return key in owned or any(key in pieces and have(owned, f) for f,pieces in recipes.items())
+V, P, A, C = ("dimensional_vault", "relic_atlas_pocket_dimension",
+               "relic_atlas_astral_repository", "relic_atlas_void_codex")
+E, B, I = ("relic_atlas_expanded_vault", "relic_atlas_boundless_archive",
+           "relic_atlas_infinite_vault")
+def original(run):
+    return {"extra":run.get("cap",15),"copies":2}
+def old(run):
+    result=original(run)
+    if V in run.get("artifacts",[]):
+        result["extra"]*=2
+    return result
+old._dimensional_vault=True
+for previous in (original,old):
+    rules = SimpleNamespace(current=previous,EXTRA_MAX=15,extra_max=lambda r:None,client=lambda r:None)
+    with patch.dict(sys.modules,{"mod_deck_rules":rules,"relic_fusions":SimpleNamespace(have=have)}):
+        capacity.on_content_loaded(None)
+        wrapper=rules.current
+        capacity.on_content_loaded(None)
+        assert rules.current is wrapper
+        assert wrapper._dimensional_vault
+        for owned,limit in [([],15),([V],30),([P],25),([A],35),([C],45),
+                            ([V,P,A,C],90),([E],40),([B],65),([I],90),
+                            ([E,B,I,V,V],90)]:
+            assert wrapper({"artifacts":owned})=={"extra":limit,"copies":2},(previous,owned,wrapper({"artifacts":owned}))
+        assert wrapper({"artifacts":[I],"cap":10})=={"extra":80,"copies":2}
+        assert wrapper({"artifacts":[],"cap":10})=={"extra":10,"copies":2}
+print("Extra Deck capacity, nested fusions, old wrapper order and lower base cap passed")

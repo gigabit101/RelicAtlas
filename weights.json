@@ -127,6 +127,22 @@
     "relic_atlas_bastion_blueprints": {
       "weight": 0.65,
       "deck": false
+    },
+    "dimensional_vault": {
+      "weight": 0.8,
+      "deck": false
+    },
+    "relic_atlas_pocket_dimension": {
+      "weight": 0.8,
+      "deck": false
+    },
+    "relic_atlas_astral_repository": {
+      "weight": 0.6,
+      "deck": false
+    },
+    "relic_atlas_void_codex": {
+      "weight": 0.15,
+      "deck": false
     }
   }
 }

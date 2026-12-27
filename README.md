@@ -1,6 +1,6 @@
 # Relic Atlas
 
-Standalone expansion for Rogue Duelist 0.2.69: 32 base relics, 16 automatic fusions. Works in solo and cooperative Tag. Both players must enable the same mod version, order and options. No base or other mod relics are changed. Use a separate test run first. Relics use existing card artwork references, not bundled art.
+Standalone expansion for Rogue Duelist 0.2.69: 36 base relics, 19 automatic fusions. Works in solo and cooperative Tag. Both players must enable the same mod version, order and options. No base or other mod relics are changed. Use a separate test run first. Relics use existing card artwork references, not bundled art.
 
 Contract effects use selected printed card data; in Tag, either teammate may qualify, but a shared reward is paid only once. Rewards from the contract group are capped at 160 coins and 1,200 LP per victory, before native healing restrictions. Tactical effects do not stack with another copy of themselves; native fusions retain both component effects.
 
@@ -55,8 +55,20 @@ Contract effects use selected printed card data; in Tag, either teammate may qua
 - **Ceremonial Archive** (fusion: Vanilla Bridge + Ritual Inventory) — On victory, if your selected deck qualifies (Main Deck contains at least 6 different Level 4 or lower Normal Monster names and 3 different Normal Spell or Normal Trap names), recover 600 LP. In Tag, either teammate can qualify; reward is paid once. (Subject to healing limits and a shared Relic Atlas contract healing cap of 1200 per victory.) On victory, if your selected deck qualifies (Main Deck contains 3 different Ritual Monster names and 3 different Ritual Spell names), recover 700 LP. In Tag, either teammate can qualify; reward is paid once. (Subject to healing limits and a shared Relic Atlas contract healing cap of 1200 per victory.)
 - **Pendulum Bastion** (fusion: Pendulum Compromise + Bastion Blueprints) — On victory, if your selected deck qualifies (Main Deck contains at least 4 Pendulum Monsters, including 2 different names with left scales 3 or lower and 2 different names with left scales 7 or higher), recover 600 LP. In Tag, either teammate can qualify; reward is paid once. (Subject to healing limits and a shared Relic Atlas contract healing cap of 1200 per victory.) On victory, if your selected deck qualifies (Main Deck contains at least 8 monsters with printed DEF of 2000 or higher and printed ATK below 1500), recover 600 LP. In Tag, either teammate can qualify; reward is paid once. (Subject to healing limits and a shared Relic Atlas contract healing cap of 1200 per victory.)
 
+## Extra Deck expansion family
+
+- **Dimensional Vault** (90 coins): Double your run’s normal Extra Deck capacity before additive relic bonuses. Does not stack with additional copies.
+- **Pocket Dimension** (70 coins): Increase your Extra Deck capacity by 10 while you own this relic.
+- **Astral Repository** (125 coins): Increase your Extra Deck capacity by 20 while you own this relic.
+- **Void Codex** (180 coins): Increase your Extra Deck capacity by 30 while you own this relic.
+- **Expanded Vault** (Dimensional Vault + Pocket Dimension): Double your run’s normal Extra Deck capacity, then add 10 slots. Normally 40 slots total.
+- **Boundless Archive** (Astral Repository + Void Codex): Increase your Extra Deck capacity by 50. Normally 65 slots total.
+- **Infinite Vault** (Expanded Vault + Boundless Archive): Double your run’s normal Extra Deck capacity, then add 60 slots. Normally 90 slots total.
+
+All capacity effects stack once per distinct component, including nested fusions. The normal starting cap is 15. Other mods’ lower base caps still apply before these bonuses. The original Dimensional Vault ID is retained; disable the standalone Dimensional Vault mod on both clients when using this expansion. Do not remove the expansion from an active run with an oversized Extra Deck without resizing it first.
+
 ## Installation and verification
-Install the ZIP from the Mods menu, trust the code and restart in modded mode. Both teammates must match versions and load order. Tested against the 0.2.69 engine: 48 registrations, 16 native fusion recipes, positive and boundary-negative conditions for all 16 contracts, shared Tag rewards, native OCGCore combat and event triggers. No duplicate IDs, names or full descriptions found in the installed All-in-One 3.0.38, base game, Tag Teamwork and Dimensional Vault. All-in-One's complete runtime and a live multiplayer match have not been tested.
+Install the ZIP from the Mods menu, trust the code and restart in modded mode. Both teammates must match versions and load order. Tested against the 0.2.69 engine: 55 registrations, 19 native fusion recipes, positive and boundary-negative conditions for all 16 contracts, shared Tag rewards, native OCGCore combat and event triggers. No duplicate IDs, names or full descriptions found in the installed All-in-One 3.0.38, base game, Tag Teamwork and Dimensional Vault. All-in-One's complete runtime and a live multiplayer match have not been tested.
 
 
 ## Building from source
