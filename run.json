@@ -1,0 +1,10 @@
+{
+  "rules": [
+    {
+      "when": "duel_won",
+      "do": {
+        "python": "rules/contracts.py"
+      }
+    }
+  ]
+}

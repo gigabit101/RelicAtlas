@@ -1,0 +1,132 @@
+{
+  "relics": {
+    "relic_atlas_central_anchor": {
+      "weight": 0.8,
+      "deck": false
+    },
+    "relic_atlas_outer_outposts": {
+      "weight": 0.8,
+      "deck": false
+    },
+    "relic_atlas_backrow_bunker": {
+      "weight": 0.8,
+      "deck": false
+    },
+    "relic_atlas_hostile_column": {
+      "weight": 0.8,
+      "deck": false
+    },
+    "relic_atlas_equilibrium_stone": {
+      "weight": 0.8,
+      "deck": false
+    },
+    "relic_atlas_reverse_armor": {
+      "weight": 0.8,
+      "deck": false
+    },
+    "relic_atlas_level_ladder": {
+      "weight": 0.8,
+      "deck": false
+    },
+    "relic_atlas_rank_bridge": {
+      "weight": 0.8,
+      "deck": false
+    },
+    "relic_atlas_chainwright": {
+      "weight": 0.7,
+      "deck": false
+    },
+    "relic_atlas_broken_link": {
+      "weight": 0.7,
+      "deck": false
+    },
+    "relic_atlas_overdraw_tariff": {
+      "weight": 0.7,
+      "deck": false
+    },
+    "relic_atlas_recall_insurance": {
+      "weight": 0.7,
+      "deck": false
+    },
+    "relic_atlas_exile_insurance": {
+      "weight": 0.7,
+      "deck": false
+    },
+    "relic_atlas_mutual_ruin": {
+      "weight": 0.7,
+      "deck": false
+    },
+    "relic_atlas_rear_guard_drill": {
+      "weight": 0.7,
+      "deck": false
+    },
+    "relic_atlas_backrow_audit": {
+      "weight": 0.7,
+      "deck": false
+    },
+    "relic_atlas_spectrum_ledger": {
+      "weight": 0.65,
+      "deck": false
+    },
+    "relic_atlas_level_manifest": {
+      "weight": 0.65,
+      "deck": false
+    },
+    "relic_atlas_rank_manifest": {
+      "weight": 0.65,
+      "deck": false
+    },
+    "relic_atlas_balanced_supplies": {
+      "weight": 0.65,
+      "deck": false
+    },
+    "relic_atlas_museum_curator": {
+      "weight": 0.65,
+      "deck": false
+    },
+    "relic_atlas_spare_blueprints": {
+      "weight": 0.65,
+      "deck": false
+    },
+    "relic_atlas_full_house": {
+      "weight": 0.65,
+      "deck": false
+    },
+    "relic_atlas_paired_collection": {
+      "weight": 0.65,
+      "deck": false
+    },
+    "relic_atlas_reserve_archive": {
+      "weight": 0.65,
+      "deck": false
+    },
+    "relic_atlas_spell_palette": {
+      "weight": 0.65,
+      "deck": false
+    },
+    "relic_atlas_trap_palette": {
+      "weight": 0.65,
+      "deck": false
+    },
+    "relic_atlas_extra_quartet": {
+      "weight": 0.65,
+      "deck": false
+    },
+    "relic_atlas_vanilla_bridge": {
+      "weight": 0.65,
+      "deck": false
+    },
+    "relic_atlas_ritual_inventory": {
+      "weight": 0.65,
+      "deck": false
+    },
+    "relic_atlas_pendulum_compromise": {
+      "weight": 0.65,
+      "deck": false
+    },
+    "relic_atlas_bastion_blueprints": {
+      "weight": 0.65,
+      "deck": false
+    }
+  }
+}

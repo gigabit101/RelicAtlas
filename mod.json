@@ -1,0 +1,9 @@
+{
+  "format": 1,
+  "id": "relic-atlas",
+  "name": "Relic Atlas",
+  "version": "1.0.0",
+  "author": "Gigabit101",
+  "description": "32 new tactical and deck-building relics plus 16 automatic fusions. Solo and Tag.",
+  "separateSave": true
+}

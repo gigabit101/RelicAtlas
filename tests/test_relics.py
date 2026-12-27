@@ -1,0 +1,94 @@
+"""Self-contained tests using only synthetic cards; no installed game or saves."""
+from pathlib import Path
+import importlib.util
+import json
+import sys
+from types import SimpleNamespace
+from unittest.mock import patch
+
+ROOT = Path(__file__).resolve().parents[1]
+spec = importlib.util.spec_from_file_location("contracts", ROOT / "rules" / "contracts.py")
+contracts = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(contracts)
+rows = json.loads((ROOT / "relics.json").read_text(encoding="utf-8"))["add"]
+keys = {r["key"] for r in rows}
+assert len(rows) == len(keys) == 48
+assert len({r["name"].casefold() for r in rows}) == 48
+bases = {r["key"] for r in rows if not r.get("fused_from")}
+fused = [r for r in rows if r.get("fused_from")]
+assert len(bases) == 32 and len(fused) == 16
+assert all(len(r["fused_from"]) == 2 and set(r["fused_from"]) <= bases for r in fused)
+assert len({p for r in fused for p in r["fused_from"]}) == 32
+assert all(k.startswith(contracts.PREFIX) for k in keys)
+assert {"relic_atlas_" + k for k in contracts.BOUNTIES} <= bases
+weights = json.loads((ROOT / "weights.json").read_text(encoding="utf-8"))["relics"]
+assert set(weights) == bases and all(w["weight"] > 0 for w in weights.values())
+lua_keys = {p.stem for p in (ROOT / "relics").glob("*.lua")}
+assert len(lua_keys) == 24 and lua_keys <= keys
+assert len(lua_keys & bases) == 16
+assert bases - lua_keys == {"relic_atlas_" + key for key in contracts.BOUNTIES}
+print("Catalogue and fusion recipe structure passed")
+# Synthetic printed-card fixtures: each predicate independently true and false.
+def fixture(specs, unused=()):
+    cards={}
+    for i,s in enumerate(list(specs)+list(unused),1):
+        t,l,a,r,at,de,scale,n=s
+        cards[i]={'id':i,'name':n or str(i),'data':{'type':t,'level':l,'attribute':a,'race':r,'attack':at,'defense':de,'lscale':scale}}
+    return {'pool':list(cards),'selected':list(range(len(specs)))},cards
+def m(l=4,a=1,r=1,at=1600,de=1500,t=33,scale=0,n=None):return t,l,a,r,at,de,scale,n
+def st(t=2,n=None):return t,0,0,0,0,0,0,n
+checks={
+'spectrum_ledger':[m(a=a) for a in (1,2,4,8,16) for _ in range(2)],
+'level_manifest':[m(l=n) for n in range(1,7)],
+'rank_manifest':[m(l=n,t=1|0x800000) for n in range(2,6)],
+'balanced_supplies':[st(2) for _ in range(5)]+[st(4) for _ in range(5)],
+'museum_curator':[m(l=5,r=r,t=17) for r in (1,2,4,8)],
+'spare_blueprints':[m(t=65) for _ in range(6)],
+'full_house':[m(n=str(n)) for n in range(5) for _ in range(3)],
+'paired_collection':[m(n=str(n)) for n in range(8) for _ in range(2)],
+'spell_palette':[st(2|b) for b in (0,0x10000,0x20000,0x40000,0x80000)],
+'trap_palette':[st(4|b) for b in (0,0x20000,0x100000) for _ in range(2)],
+'extra_quartet':[m(t=1|b) for b in (0x40,0x2000,0x800000,0x4000000) for _ in range(2)],
+'vanilla_bridge':[m(t=17) for _ in range(6)]+[st(2) for _ in range(3)],
+'ritual_inventory':[m(t=1|0x80) for _ in range(3)]+[st(2|0x80) for _ in range(3)],
+'pendulum_compromise':[m(t=33|0x1000000,scale=s) for s in (1,2,7,8)],
+'bastion_blueprints':[m(at=1000,de=2100) for _ in range(8)]}
+for k,specs in checks.items():
+    r,c=fixture(specs)
+    assert k in contracts.qualify(r,c),(k,contracts.qualify(r,c))
+    r['selected'].pop()
+    assert k not in contracts.qualify(r,c),(k,contracts.qualify(r,c))
+r,c=fixture([m()], [m() for _ in range(10)]+[st(2),st(4)])
+assert 'reserve_archive' in contracts.qualify(r,c)
+r['selected'].append(1)
+assert 'reserve_archive' not in contracts.qualify(r,c)
+print('All 16 contract predicates pass positive and boundary-negative tests')
+
+# Mock only campaign adapter modules to test authoritative, bounded payouts.
+r,c=fixture([st(2) for _ in range(5)]+[st(4) for _ in range(5)])
+r.update(gold=100,lp=5000,artifacts=["relic_atlas_balanced_supplies"],challenge_level=0)
+modules={
+    "campaign": SimpleNamespace(BY_ID=c),
+    "content": SimpleNamespace(MAX_COINS=999999),
+    "approved_relics": SimpleNamespace(can_heal=lambda run,between: True,has=lambda run,key: False,heal_scale=lambda run:1),
+    "relic_fusions": SimpleNamespace(have=lambda owned,key: key in owned),
+    "relic_affinity": SimpleNamespace(TAG_PARTNER=None),
+    "archetype_relics": SimpleNamespace(healing_limit=lambda run:8000),
+}
+with patch.dict(sys.modules,modules):
+    contracts.apply(r,{"when":"duel_won","won":False})
+    assert r["gold"]==100
+    contracts.apply(r,{"when":"duel_won","won":True})
+    assert r["gold"]==135
+    partner=dict(r,history_mode="tag",tag_seat=1,gold=135)
+    r.update(history_mode="tag",tag_seat=0)
+    modules["relic_affinity"].TAG_PARTNER=partner
+    contracts.apply(partner,{"when":"duel_won","won":True})
+    assert partner["gold"]==135
+    contracts.apply(r,{"when":"duel_won","won":True})
+    assert r["gold"]==170, r
+    r["challenge_level"]=-1
+    contracts.apply(r,{"when":"duel_won","won":True})
+    assert r["gold"]==170
+
+print("Solo, Tag host-only and disabled-reward cases passed")

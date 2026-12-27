@@ -1,0 +1,436 @@
+{
+  "add": [
+    {
+      "key": "relic_atlas_central_anchor",
+      "name": "Central Anchor",
+      "description": "Your face-up non-Token monster in the centre Main Monster Zone gains 400 ATK/DEF while both outermost Main Monster Zones contain face-up non-Token monsters.",
+      "price": 95,
+      "art": "The A. Forces",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_outer_outposts",
+      "name": "Outer Outposts",
+      "description": "Face-up non-Token monsters in your two outermost Main Monster Zones gain 350 ATK while your centre Main Monster Zone contains a face-up non-Token monster.",
+      "price": 90,
+      "art": "Command Knight",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_backrow_bunker",
+      "name": "Backrow Bunker",
+      "description": "Your face-up non-Token monsters gain 500 DEF if you have a face-down Spell/Trap directly behind them in the same column.",
+      "price": 90,
+      "art": "Castle Walls",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_hostile_column",
+      "name": "Hostile Column",
+      "description": "Your face-up non-Token monsters gain 400 ATK while an opponent has a face-up card in the opposing Spell/Trap Zone in the same column.",
+      "price": 95,
+      "art": "Ground Collapse",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_equilibrium_stone",
+      "name": "Equilibrium Stone",
+      "description": "Your face-up non-Token monsters with equal, positive base ATK and DEF gain 350 ATK/DEF. Link Monsters do not qualify.",
+      "price": 95,
+      "art": "Shield & Sword",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_reverse_armor",
+      "name": "Reverse Armor",
+      "description": "Your face-up non-Token monsters with higher base DEF than ATK gain 500 ATK in Attack Position. Those with higher base ATK than DEF gain 500 DEF in Defense Position. Link Monsters do not qualify.",
+      "price": 115,
+      "art": "Shield & Sword",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_level_ladder",
+      "name": "Level Ladder",
+      "description": "Your face-up non-Token monsters with Levels gain 300 ATK/DEF if an adjacent face-up non-Token monster has a Level exactly 1 higher or lower.",
+      "price": 105,
+      "art": "Level Up!",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_rank_bridge",
+      "name": "Rank Bridge",
+      "description": "Your face-up Xyz Monsters gain 500 ATK if you control a face-up non-Token monster whose Level equals that Xyz Monster's Rank.",
+      "price": 110,
+      "art": "Mystical Capture Chain",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_chainwright",
+      "name": "Chainwright",
+      "description": "Once per Duel, when one of your effects resolves successfully as Chain Link 3 or higher, draw 1 card if at least 2 cards remain in your Deck.",
+      "price": 120,
+      "art": "Chain Burst",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_broken_link",
+      "name": "Broken Link",
+      "description": "Once per turn, if the activation of one of your effects is negated, gain 500 LP after the chain finishes.",
+      "price": 100,
+      "art": "Magic Jammer",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_overdraw_tariff",
+      "name": "Overdraw Tariff",
+      "description": "Once per turn, if your opponent draws 2 or more cards at once after the Duel begins, gain 400 LP.",
+      "price": 90,
+      "art": "Appropriate",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_recall_insurance",
+      "name": "Recall Insurance",
+      "description": "Once per Duel, if an opponent's effect returns at least 2 monsters from your Monster Zones to your hand at the same time, draw 1 card after that chain finishes (or during the End Phase outside a chain) if at least 2 cards remain in your Deck.",
+      "price": 105,
+      "art": "Compulsory Evacuation Device",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_exile_insurance",
+      "name": "Exile Insurance",
+      "description": "Once per turn, if an opponent's effect banishes at least 2 cards from your field at the same time, gain 800 LP.",
+      "price": 105,
+      "art": "Different Dimension Capsule",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_mutual_ruin",
+      "name": "Mutual Ruin",
+      "description": "Once per turn, when a card effect destroys cards on both players' fields at the same time, gain 500 LP.",
+      "price": 100,
+      "art": "Spell Shield Type-8",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_rear_guard_drill",
+      "name": "Rear-Guard Drill",
+      "description": "At the end of your turn, if you control at least 3 face-up non-Token monsters in Defense Position and no Attack Position monsters, gain 400 LP.",
+      "price": 85,
+      "art": "Total Defense Shogun",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_backrow_audit",
+      "name": "Backrow Audit",
+      "description": "Once per Duel, at the end of your opponent's turn, if they have at least 4 face-down cards in their Main Spell/Trap Zones and you have no face-down Spell/Trap cards, draw 1 card if at least 2 cards remain in your Deck.",
+      "price": 85,
+      "art": "Trap Dustshoot",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_spectrum_ledger",
+      "name": "Spectrum Ledger",
+      "description": "On victory, if your selected deck qualifies (at least 2 Main Deck monsters of each of 5 different Attributes), earn 45 extra coins. In Tag, either teammate can qualify; reward is paid once. (Relic Atlas contract coin cap: 160 per victory.)",
+      "price": 100,
+      "art": "Royal Magical Library",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_level_manifest",
+      "name": "Level Manifest",
+      "description": "On victory, if your selected deck qualifies (Main Deck contains monsters of every Level from 1 to 6), earn 40 extra coins. In Tag, either teammate can qualify; reward is paid once. (Relic Atlas contract coin cap: 160 per victory.)",
+      "price": 90,
+      "art": "Level Up!",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_rank_manifest",
+      "name": "Rank Manifest",
+      "description": "On victory, if your selected deck qualifies (Extra Deck contains Xyz Monsters of at least 4 different Ranks), earn 45 extra coins. In Tag, either teammate can qualify; reward is paid once. (Relic Atlas contract coin cap: 160 per victory.)",
+      "price": 100,
+      "art": "Mystical Capture Chain",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_balanced_supplies",
+      "name": "Balanced Supplies",
+      "description": "On victory, if your selected deck qualifies (Main Deck contains equal numbers of Spells and Traps, with at least 5 of each), earn 35 extra coins. In Tag, either teammate can qualify; reward is paid once. (Relic Atlas contract coin cap: 160 per victory.)",
+      "price": 85,
+      "art": "Supply",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_museum_curator",
+      "name": "Museum Curator",
+      "description": "On victory, if your selected deck qualifies (Main Deck contains Level 5 or higher Normal Monsters of at least 4 different Types), earn 45 extra coins. In Tag, either teammate can qualify; reward is paid once. (Relic Atlas contract coin cap: 160 per victory.)",
+      "price": 105,
+      "art": "Ancient Treasure",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_spare_blueprints",
+      "name": "Spare Blueprints",
+      "description": "On victory, if your selected deck qualifies (Extra Deck contains at least 6 cards, all with different names), earn 30 extra coins. In Tag, either teammate can qualify; reward is paid once. (Relic Atlas contract coin cap: 160 per victory.)",
+      "price": 85,
+      "art": "Fusion Gate",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_full_house",
+      "name": "Full House",
+      "description": "On victory, if your selected deck qualifies (Main Deck contains at least 5 names represented exactly 3 times each), earn 40 extra coins. In Tag, either teammate can qualify; reward is paid once. (Relic Atlas contract coin cap: 160 per victory.)",
+      "price": 100,
+      "art": "Three-Headed Geedo",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_paired_collection",
+      "name": "Paired Collection",
+      "description": "On victory, if your selected deck qualifies (Main Deck contains at least 8 names represented exactly twice each and no name more than twice), earn 45 extra coins. In Tag, either teammate can qualify; reward is paid once. (Relic Atlas contract coin cap: 160 per victory.)",
+      "price": 105,
+      "art": "Physical Double",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_reserve_archive",
+      "name": "Reserve Archive",
+      "description": "On victory, if your selected deck qualifies (card pool contains at least 12 different unselected names absent from the selected deck, including a Monster, Spell and Trap), earn 35 extra coins. In Tag, either teammate can qualify; reward is paid once. (Relic Atlas contract coin cap: 160 per victory.)",
+      "price": 90,
+      "art": "Pharaoh's Treasure",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_spell_palette",
+      "name": "Spell Palette",
+      "description": "On victory, if your selected deck qualifies (Main Deck includes at least 5 different Spell subtypes: Normal, Quick-Play, Continuous, Equip, Field or Ritual), earn 45 extra coins. In Tag, either teammate can qualify; reward is paid once. (Relic Atlas contract coin cap: 160 per victory.)",
+      "price": 95,
+      "art": "Spell Reproduction",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_trap_palette",
+      "name": "Trap Palette",
+      "description": "On victory, if your selected deck qualifies (Main Deck contains at least 2 Normal, 2 Continuous and 2 Counter Traps), earn 35 extra coins. In Tag, either teammate can qualify; reward is paid once. (Relic Atlas contract coin cap: 160 per victory.)",
+      "price": 85,
+      "art": "Trap of Board Eraser",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_extra_quartet",
+      "name": "Extra Quartet",
+      "description": "On victory, if your selected deck qualifies (Extra Deck contains at least 2 each of Fusion, Synchro, Xyz and Link Monsters), earn 60 extra coins. In Tag, either teammate can qualify; reward is paid once. (Relic Atlas contract coin cap: 160 per victory.)",
+      "price": 130,
+      "art": "Different Dimension Gate",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_vanilla_bridge",
+      "name": "Vanilla Bridge",
+      "description": "On victory, if your selected deck qualifies (Main Deck contains at least 6 different Level 4 or lower Normal Monster names and 3 different Normal Spell or Normal Trap names), recover 600 LP. In Tag, either teammate can qualify; reward is paid once. (Subject to healing limits and a shared Relic Atlas contract healing cap of 1200 per victory.)",
+      "price": 95,
+      "art": "Heart of the Underdog",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_ritual_inventory",
+      "name": "Ritual Inventory",
+      "description": "On victory, if your selected deck qualifies (Main Deck contains 3 different Ritual Monster names and 3 different Ritual Spell names), recover 700 LP. In Tag, either teammate can qualify; reward is paid once. (Subject to healing limits and a shared Relic Atlas contract healing cap of 1200 per victory.)",
+      "price": 115,
+      "art": "Ritual Weapon",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_pendulum_compromise",
+      "name": "Pendulum Compromise",
+      "description": "On victory, if your selected deck qualifies (Main Deck contains at least 4 Pendulum Monsters, including 2 different names with left scales 3 or lower and 2 different names with left scales 7 or higher), recover 600 LP. In Tag, either teammate can qualify; reward is paid once. (Subject to healing limits and a shared Relic Atlas contract healing cap of 1200 per victory.)",
+      "price": 100,
+      "art": "Pendulum Machine",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_bastion_blueprints",
+      "name": "Bastion Blueprints",
+      "description": "On victory, if your selected deck qualifies (Main Deck contains at least 8 monsters with printed DEF of 2000 or higher and printed ATK below 1500), recover 600 LP. In Tag, either teammate can qualify; reward is paid once. (Subject to healing limits and a shared Relic Atlas contract healing cap of 1200 per victory.)",
+      "price": 95,
+      "art": "Wall of Revealing Light",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_citadel_network",
+      "name": "Citadel Network",
+      "description": "Your face-up non-Token monster in the centre Main Monster Zone gains 400 ATK/DEF while both outermost Main Monster Zones contain face-up non-Token monsters.\nFace-up non-Token monsters in your two outermost Main Monster Zones gain 350 ATK while your centre Main Monster Zone contains a face-up non-Token monster.",
+      "fused_from": [
+        "relic_atlas_central_anchor",
+        "relic_atlas_outer_outposts"
+      ],
+      "art": "The A. Forces",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_column_fortress",
+      "name": "Column Fortress",
+      "description": "Your face-up non-Token monsters gain 500 DEF if you have a face-down Spell/Trap directly behind them in the same column.\nYour face-up non-Token monsters gain 400 ATK while an opponent has a face-up card in the opposing Spell/Trap Zone in the same column.",
+      "fused_from": [
+        "relic_atlas_backrow_bunker",
+        "relic_atlas_hostile_column"
+      ],
+      "art": "Castle Walls",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_symmetry_engine",
+      "name": "Symmetry Engine",
+      "description": "Your face-up non-Token monsters with equal, positive base ATK and DEF gain 350 ATK/DEF. Link Monsters do not qualify.\nYour face-up non-Token monsters with higher base DEF than ATK gain 500 ATK in Attack Position. Those with higher base ATK than DEF gain 500 DEF in Defense Position. Link Monsters do not qualify.",
+      "fused_from": [
+        "relic_atlas_equilibrium_stone",
+        "relic_atlas_reverse_armor"
+      ],
+      "art": "Shield & Sword",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_numerical_architect",
+      "name": "Numerical Architect",
+      "description": "Your face-up non-Token monsters with Levels gain 300 ATK/DEF if an adjacent face-up non-Token monster has a Level exactly 1 higher or lower.\nYour face-up Xyz Monsters gain 500 ATK if you control a face-up non-Token monster whose Level equals that Xyz Monster's Rank.",
+      "fused_from": [
+        "relic_atlas_level_ladder",
+        "relic_atlas_rank_bridge"
+      ],
+      "art": "Mystical Capture Chain",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_chain_registry",
+      "name": "Chain Registry",
+      "description": "Once per Duel, when one of your effects resolves successfully as Chain Link 3 or higher, draw 1 card if at least 2 cards remain in your Deck.\nOnce per turn, if the activation of one of your effects is negated, gain 500 LP after the chain finishes.",
+      "fused_from": [
+        "relic_atlas_chainwright",
+        "relic_atlas_broken_link"
+      ],
+      "art": "Chain Burst",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_reserve_battlement",
+      "name": "Reserve Battlement",
+      "description": "Once per turn, if your opponent draws 2 or more cards at once after the Duel begins, gain 400 LP.\nAt the end of your turn, if you control at least 3 face-up non-Token monsters in Defense Position and no Attack Position monsters, gain 400 LP.",
+      "fused_from": [
+        "relic_atlas_overdraw_tariff",
+        "relic_atlas_rear_guard_drill"
+      ],
+      "art": "Total Defense Shogun",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_displacement_policy",
+      "name": "Displacement Policy",
+      "description": "Once per Duel, if an opponent's effect returns at least 2 monsters from your Monster Zones to your hand at the same time, draw 1 card after that chain finishes (or during the End Phase outside a chain) if at least 2 cards remain in your Deck.\nOnce per turn, if an opponent's effect banishes at least 2 cards from your field at the same time, gain 800 LP.",
+      "fused_from": [
+        "relic_atlas_recall_insurance",
+        "relic_atlas_exile_insurance"
+      ],
+      "art": "Compulsory Evacuation Device",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_crisis_auditor",
+      "name": "Crisis Auditor",
+      "description": "Once per turn, when a card effect destroys cards on both players' fields at the same time, gain 500 LP.\nOnce per Duel, at the end of your opponent's turn, if they have at least 4 face-down cards in their Main Spell/Trap Zones and you have no face-down Spell/Trap cards, draw 1 card if at least 2 cards remain in your Deck.",
+      "fused_from": [
+        "relic_atlas_mutual_ruin",
+        "relic_atlas_backrow_audit"
+      ],
+      "art": "Spell Shield Type-8",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_chromatic_blueprint",
+      "name": "Chromatic Blueprint",
+      "description": "On victory, if your selected deck qualifies (at least 2 Main Deck monsters of each of 5 different Attributes), earn 45 extra coins. In Tag, either teammate can qualify; reward is paid once. (Relic Atlas contract coin cap: 160 per victory.)\nOn victory, if your selected deck qualifies (Main Deck contains monsters of every Level from 1 to 6), earn 40 extra coins. In Tag, either teammate can qualify; reward is paid once. (Relic Atlas contract coin cap: 160 per victory.)",
+      "fused_from": [
+        "relic_atlas_spectrum_ledger",
+        "relic_atlas_level_manifest"
+      ],
+      "art": "Level Up!",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_cross_rank_archive",
+      "name": "Cross-Rank Archive",
+      "description": "On victory, if your selected deck qualifies (Extra Deck contains Xyz Monsters of at least 4 different Ranks), earn 45 extra coins. In Tag, either teammate can qualify; reward is paid once. (Relic Atlas contract coin cap: 160 per victory.)\nOn victory, if your selected deck qualifies (Extra Deck contains at least 6 cards, all with different names), earn 30 extra coins. In Tag, either teammate can qualify; reward is paid once. (Relic Atlas contract coin cap: 160 per victory.)",
+      "fused_from": [
+        "relic_atlas_rank_manifest",
+        "relic_atlas_spare_blueprints"
+      ],
+      "art": "Mystical Capture Chain",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_balanced_museum",
+      "name": "Balanced Museum",
+      "description": "On victory, if your selected deck qualifies (Main Deck contains equal numbers of Spells and Traps, with at least 5 of each), earn 35 extra coins. In Tag, either teammate can qualify; reward is paid once. (Relic Atlas contract coin cap: 160 per victory.)\nOn victory, if your selected deck qualifies (Main Deck contains Level 5 or higher Normal Monsters of at least 4 different Types), earn 45 extra coins. In Tag, either teammate can qualify; reward is paid once. (Relic Atlas contract coin cap: 160 per victory.)",
+      "fused_from": [
+        "relic_atlas_balanced_supplies",
+        "relic_atlas_museum_curator"
+      ],
+      "art": "Ancient Treasure",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_collectors_registry",
+      "name": "Collector's Registry",
+      "description": "On victory, if your selected deck qualifies (Main Deck contains at least 5 names represented exactly 3 times each), earn 40 extra coins. In Tag, either teammate can qualify; reward is paid once. (Relic Atlas contract coin cap: 160 per victory.)\nOn victory, if your selected deck qualifies (card pool contains at least 12 different unselected names absent from the selected deck, including a Monster, Spell and Trap), earn 35 extra coins. In Tag, either teammate can qualify; reward is paid once. (Relic Atlas contract coin cap: 160 per victory.)",
+      "fused_from": [
+        "relic_atlas_full_house",
+        "relic_atlas_reserve_archive"
+      ],
+      "art": "Pharaoh's Treasure",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_paired_palette",
+      "name": "Paired Palette",
+      "description": "On victory, if your selected deck qualifies (Main Deck contains at least 8 names represented exactly twice each and no name more than twice), earn 45 extra coins. In Tag, either teammate can qualify; reward is paid once. (Relic Atlas contract coin cap: 160 per victory.)\nOn victory, if your selected deck qualifies (Main Deck includes at least 5 different Spell subtypes: Normal, Quick-Play, Continuous, Equip, Field or Ritual), earn 45 extra coins. In Tag, either teammate can qualify; reward is paid once. (Relic Atlas contract coin cap: 160 per victory.)",
+      "fused_from": [
+        "relic_atlas_paired_collection",
+        "relic_atlas_spell_palette"
+      ],
+      "art": "Spell Reproduction",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_toolbox_of_fates",
+      "name": "Toolbox of Fates",
+      "description": "On victory, if your selected deck qualifies (Main Deck contains at least 2 Normal, 2 Continuous and 2 Counter Traps), earn 35 extra coins. In Tag, either teammate can qualify; reward is paid once. (Relic Atlas contract coin cap: 160 per victory.)\nOn victory, if your selected deck qualifies (Extra Deck contains at least 2 each of Fusion, Synchro, Xyz and Link Monsters), earn 60 extra coins. In Tag, either teammate can qualify; reward is paid once. (Relic Atlas contract coin cap: 160 per victory.)",
+      "fused_from": [
+        "relic_atlas_trap_palette",
+        "relic_atlas_extra_quartet"
+      ],
+      "art": "Different Dimension Gate",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_ceremonial_archive",
+      "name": "Ceremonial Archive",
+      "description": "On victory, if your selected deck qualifies (Main Deck contains at least 6 different Level 4 or lower Normal Monster names and 3 different Normal Spell or Normal Trap names), recover 600 LP. In Tag, either teammate can qualify; reward is paid once. (Subject to healing limits and a shared Relic Atlas contract healing cap of 1200 per victory.)\nOn victory, if your selected deck qualifies (Main Deck contains 3 different Ritual Monster names and 3 different Ritual Spell names), recover 700 LP. In Tag, either teammate can qualify; reward is paid once. (Subject to healing limits and a shared Relic Atlas contract healing cap of 1200 per victory.)",
+      "fused_from": [
+        "relic_atlas_vanilla_bridge",
+        "relic_atlas_ritual_inventory"
+      ],
+      "art": "Ritual Weapon",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_pendulum_bastion",
+      "name": "Pendulum Bastion",
+      "description": "On victory, if your selected deck qualifies (Main Deck contains at least 4 Pendulum Monsters, including 2 different names with left scales 3 or lower and 2 different names with left scales 7 or higher), recover 600 LP. In Tag, either teammate can qualify; reward is paid once. (Subject to healing limits and a shared Relic Atlas contract healing cap of 1200 per victory.)\nOn victory, if your selected deck qualifies (Main Deck contains at least 8 monsters with printed DEF of 2000 or higher and printed ATK below 1500), recover 600 LP. In Tag, either teammate can qualify; reward is paid once. (Subject to healing limits and a shared Relic Atlas contract healing cap of 1200 per victory.)",
+      "fused_from": [
+        "relic_atlas_pendulum_compromise",
+        "relic_atlas_bastion_blueprints"
+      ],
+      "art": "Wall of Revealing Light",
+      "tag": "other"
+    }
+  ]
+}
