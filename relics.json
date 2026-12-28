@@ -708,6 +708,215 @@
         "relic_atlas_heart_reservoir",
         "relic_atlas_eternal_heart"
       ]
+    },
+    {
+      "key": "relic_atlas_quick_attack",
+      "name": "Quick Attack",
+      "description": "If your side goes first, you may enter the Battle Phase on turn one, but can declare only one attack that turn. A negated attack still uses it. Normal battle rules resume from turn two.",
+      "price": 300,
+      "tag": "other",
+      "art": "Rush Recklessly"
+    },
+    {
+      "key": "relic_atlas_second_opening",
+      "name": "Second Opening",
+      "description": "During your side’s first Standby Phase, you may choose up to 2 cards in your hand, put them on the bottom of your Deck, draw the same number of fresh cards, then shuffle your Deck. Once per Duel.",
+      "price": 130,
+      "art": "Reload",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_trap_spark",
+      "name": "Trap Spark",
+      "description": "Once per Duel, you can activate a Normal Trap in the same turn you Set it. Consumed when you activate a freshly Set Normal Trap, even if negated.",
+      "price": 180,
+      "art": "Trap Jammer",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_silent_spell",
+      "name": "Silent Spell",
+      "description": "Once per Duel, your opponent cannot directly chain to your first Normal Spell Card activation on your turn. They may respond normally to later effects in the chain.",
+      "price": 200,
+      "art": "United We Stand",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_summon_rebate",
+      "name": "Summon Rebate",
+      "description": "Once per Duel, if your Normal Summon is negated on your turn, you may perform one additional Normal Summon or Set during that turn.",
+      "price": 140,
+      "art": "Double Coston",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_flip_accelerator",
+      "name": "Flip Accelerator",
+      "description": "Once per Duel, immediately after you Normal Set a monster, you may flip it face-up in Defense Position. Its Flip effect can activate as normal; this is not a Flip Summon.",
+      "price": 120,
+      "art": "Book of Moon",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_reserve_draw",
+      "name": "Reserve Draw",
+      "description": "If your side completes its first turn without successfully Normal, Special or Flip Summoning any monsters, draw 2 additional cards on your next actual Draw Phase if at least 3 cards remain in your Deck. Once per Duel.",
+      "price": 100,
+      "art": "Reckless Greed",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_last_page",
+      "name": "Last Page",
+      "description": "Once per Duel, before your normal draw when 0 or 1 cards remain in your Deck, you may shuffle up to 5 Main Deck cards from your GY into your Deck.",
+      "price": 125,
+      "art": "United We Stand",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_draw_toll",
+      "name": "Draw Toll",
+      "description": "The opponent’s first actual normal draw of the Duel is reduced to zero cards; other Draw Phase effects remain available. Competing draw-count effects can override this.",
+      "price": 250,
+      "art": "Time Seal",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_hand_of_opportunity",
+      "name": "Hand of Opportunity",
+      "description": "During your side’s first Standby Phase, you may choose up to 2 cards in your hand, put them on the bottom of your Deck, draw the same number of fresh cards, then shuffle your Deck. Once per Duel.\nIf your side completes its first turn without successfully Normal, Special or Flip Summoning any monsters, draw 2 additional cards on your next actual Draw Phase if at least 3 cards remain in your Deck. Once per Duel.",
+      "fused_from": [
+        "relic_atlas_second_opening",
+        "relic_atlas_reserve_draw"
+      ],
+      "art": "Reload",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_instant_arsenal",
+      "name": "Instant Arsenal",
+      "description": "Once per Duel, you can activate a Normal Trap in the same turn you Set it. Consumed when you activate a freshly Set Normal Trap, even if negated.\nOnce per Duel, immediately after you Normal Set a monster, you may flip it face-up in Defense Position. Its Flip effect can activate as normal; this is not a Flip Summon.",
+      "fused_from": [
+        "relic_atlas_trap_spark",
+        "relic_atlas_flip_accelerator"
+      ],
+      "art": "Book of Moon",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_uninterrupted_initiative",
+      "name": "Uninterrupted Initiative",
+      "description": "Once per Duel, your opponent cannot directly chain to your first Normal Spell Card activation on your turn. They may respond normally to later effects in the chain.\nOnce per Duel, if your Normal Summon is negated on your turn, you may perform one additional Normal Summon or Set during that turn.",
+      "fused_from": [
+        "relic_atlas_silent_spell",
+        "relic_atlas_summon_rebate"
+      ],
+      "art": "Double Coston",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_final_ledger",
+      "name": "Final Ledger",
+      "description": "Once per Duel, before your normal draw when 0 or 1 cards remain in your Deck, you may shuffle up to 5 Main Deck cards from your GY into your Deck.\nThe opponent’s first actual normal draw of the Duel is reduced to zero cards; other Draw Phase effects remain available. Competing draw-count effects can override this.",
+      "fused_from": [
+        "relic_atlas_last_page",
+        "relic_atlas_draw_toll"
+      ],
+      "art": "United We Stand",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_retreat_order",
+      "name": "Retreat Order",
+      "description": "Once per turn, at the end of a Damage Step in which your attacking non-Link monster survived, you may change it to face-up Defense Position.",
+      "price": 95,
+      "art": "Command Knight",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_tiebreaker",
+      "name": "Tiebreaker",
+      "description": "Once per Duel, when your Attack Position monster battles an opposing Attack Position monster with the same positive ATK, protect yours from destruction by that battle.",
+      "price": 120,
+      "art": "Waboku",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_position_exchange",
+      "name": "Position Exchange",
+      "description": "Once per Duel, during your Standby Phase, you may exchange the battle positions of two face-up non-Link monsters you control, one in Attack Position and one in Defense Position.",
+      "price": 90,
+      "art": "Labyrinth of Nightmare",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_extra_deck_offering",
+      "name": "Extra Deck Offering",
+      "description": "Once per Duel, during your Standby Phase, you may send one monster from your Extra Deck to your GY, then draw 1 card if at least 2 cards remain in your Main Deck.",
+      "price": 160,
+      "art": "Fusion Gate",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_cross_type_exchange",
+      "name": "Cross-Type Exchange",
+      "description": "Once per Duel, during your Standby Phase, you may return one card from your hand to the bottom of your Deck, then add a card of a different printed category (Monster, Spell or Trap) from your GY to your hand.",
+      "price": 125,
+      "art": "Card Destruction",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_material_exchange",
+      "name": "Material Exchange",
+      "description": "Once per Duel, during your Standby Phase, you may detach one material from a face-up Xyz Monster you control, then attach a card from your hand to it as new material.",
+      "price": 125,
+      "art": "Different Dimension Gate",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_unbroken_formation",
+      "name": "Unbroken Formation",
+      "description": "Once per turn, at the end of a Damage Step in which your attacking non-Link monster survived, you may change it to face-up Defense Position.\nOnce per Duel, when your Attack Position monster battles an opposing Attack Position monster with the same positive ATK, protect yours from destruction by that battle.",
+      "fused_from": [
+        "relic_atlas_retreat_order",
+        "relic_atlas_tiebreaker"
+      ],
+      "art": "Waboku",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_dimensional_formation",
+      "name": "Dimensional Formation",
+      "description": "Once per Duel, during your Standby Phase, you may exchange the battle positions of two face-up non-Link monsters you control, one in Attack Position and one in Defense Position.\nOnce per Duel, during your Standby Phase, you may detach one material from a face-up Xyz Monster you control, then attach a card from your hand to it as new material.",
+      "fused_from": [
+        "relic_atlas_position_exchange",
+        "relic_atlas_material_exchange"
+      ],
+      "art": "Different Dimension Gate",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_second_life_cache",
+      "name": "Second Life Cache",
+      "description": "Once per Duel, during your Standby Phase, you may send one monster from your Extra Deck to your GY, then draw 1 card if at least 2 cards remain in your Main Deck.\nOnce per Duel, during your Standby Phase, you may return one card from your hand to the bottom of your Deck, then add a card of a different printed category (Monster, Spell or Trap) from your GY to your hand.",
+      "fused_from": [
+        "relic_atlas_extra_deck_offering",
+        "relic_atlas_cross_type_exchange"
+      ],
+      "art": "Fusion Gate",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_grand_tactical_grimoire",
+      "name": "Grand Tactical Grimoire",
+      "description": "Once per turn, at the end of a Damage Step in which your attacking non-Link monster survived, you may change it to face-up Defense Position.\nOnce per Duel, when your Attack Position monster battles an opposing Attack Position monster with the same positive ATK, protect yours from destruction by that battle.\nOnce per Duel, during your Standby Phase, you may exchange the battle positions of two face-up non-Link monsters you control, one in Attack Position and one in Defense Position.\nOnce per Duel, during your Standby Phase, you may detach one material from a face-up Xyz Monster you control, then attach a card from your hand to it as new material.\nOnce per Duel, during your Standby Phase, you may send one monster from your Extra Deck to your GY, then draw 1 card if at least 2 cards remain in your Main Deck.\nOnce per Duel, during your Standby Phase, you may return one card from your hand to the bottom of your Deck, then add a card of a different printed category (Monster, Spell or Trap) from your GY to your hand.",
+      "fused_from": [
+        "relic_atlas_unbroken_formation",
+        "relic_atlas_dimensional_formation",
+        "relic_atlas_second_life_cache"
+      ],
+      "art": "Spell Reproduction",
+      "tag": "other"
     }
   ]
 }

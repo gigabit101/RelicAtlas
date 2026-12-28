@@ -203,6 +203,66 @@
     "relic_atlas_eternal_heart": {
       "weight": 0.15,
       "deck": false
+    },
+    "relic_atlas_quick_attack": {
+      "weight": 0.1,
+      "deck": false
+    },
+    "relic_atlas_second_opening": {
+      "weight": 0.7,
+      "deck": false
+    },
+    "relic_atlas_trap_spark": {
+      "weight": 0.35,
+      "deck": false
+    },
+    "relic_atlas_silent_spell": {
+      "weight": 0.35,
+      "deck": false
+    },
+    "relic_atlas_summon_rebate": {
+      "weight": 0.6,
+      "deck": false
+    },
+    "relic_atlas_flip_accelerator": {
+      "weight": 0.6,
+      "deck": false
+    },
+    "relic_atlas_reserve_draw": {
+      "weight": 0.7,
+      "deck": false
+    },
+    "relic_atlas_last_page": {
+      "weight": 0.5,
+      "deck": false
+    },
+    "relic_atlas_draw_toll": {
+      "weight": 0.1,
+      "deck": false
+    },
+    "relic_atlas_retreat_order": {
+      "weight": 0.7,
+      "deck": false
+    },
+    "relic_atlas_tiebreaker": {
+      "weight": 0.5,
+      "deck": false
+    },
+    "relic_atlas_position_exchange": {
+      "weight": 0.7,
+      "deck": false
+    },
+    "relic_atlas_extra_deck_offering": {
+      "weight": 0.35,
+      "deck": false
+    },
+    "relic_atlas_cross_type_exchange": {
+      "weight": 0.6,
+      "deck": false
+    },
+    "relic_atlas_material_exchange": {
+      "weight": 0.55,
+      "deck": false
     }
   }
 }

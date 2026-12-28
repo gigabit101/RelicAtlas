@@ -1,6 +1,6 @@
 # Relic Atlas
 
-Standalone expansion for Rogue Duelist 0.2.69: 51 base relics, 26 automatic fusions. Works in solo and cooperative Tag. Both players must enable the same mod version, order and options. No base or other mod relics are changed. Use a separate test run first. Relics use existing card artwork references, not bundled art.
+Standalone expansion for Rogue Duelist 0.2.69: 66 base relics, 34 automatic fusions. Works in solo and cooperative Tag. Both players must enable the same mod version, order and options. No base or other mod relics are changed. Use a separate test run first. Relics use existing card artwork references, not bundled art.
 
 Contract effects use selected printed card data; in Tag, either teammate may qualify, but a shared reward is paid only once. Rewards from the contract group are capped at 160 coins and 1,200 LP per victory, before native healing restrictions. Tactical effects do not stack with another copy of themselves; native fusions retain both component effects.
 
@@ -97,8 +97,40 @@ All capacity effects stack once per distinct component, including nested fusions
 
 These increase the native between-duel healing ceiling; they do not instantly grant LP or impose a new in-duel hard limit. Life Eternal stacks with Diamond Ankh (22,000 LP with one Ankh at the standard challenge levels). Native healing restrictions and Challenge Level 4+ base limits still apply.
 
+## Quick Attack
+
+Rare relic (300 coins, 0.1 shop weight). If your side goes first, you may enter the first Battle Phase and declare a single attack. A negated attack counts. From turn two normal rules apply. Does not alter turn order or grant the opponent first-turn attacks.
+
+## Duel rule relics and fusions
+
+- **Second Opening** (130 coins): During your side’s first Standby Phase, you may choose up to 2 cards in your hand, put them on the bottom of your Deck, draw the same number of fresh cards, then shuffle your Deck. Once per Duel.
+- **Trap Spark** (180 coins): Once per Duel, you can activate a Normal Trap in the same turn you Set it. Consumed when you activate a freshly Set Normal Trap, even if negated.
+- **Silent Spell** (200 coins): Once per Duel, your opponent cannot directly chain to your first Normal Spell Card activation on your turn. They may respond normally to later effects in the chain.
+- **Summon Rebate** (140 coins): Once per Duel, if your Normal Summon is negated on your turn, you may perform one additional Normal Summon or Set during that turn.
+- **Flip Accelerator** (120 coins): Once per Duel, immediately after you Normal Set a monster, you may flip it face-up in Defense Position. Its Flip effect can activate as normal; this is not a Flip Summon.
+- **Reserve Draw** (100 coins): If your side completes its first turn without successfully Normal, Special or Flip Summoning any monsters, draw 2 additional cards on your next actual Draw Phase if at least 3 cards remain in your Deck. Once per Duel.
+- **Last Page** (125 coins): Once per Duel, before your normal draw when 0 or 1 cards remain in your Deck, you may shuffle up to 5 Main Deck cards from your GY into your Deck.
+- **Draw Toll** (250 coins): The opponent’s first actual normal draw of the Duel is reduced to zero cards; other Draw Phase effects remain available. Competing draw-count effects can override this.
+- **Hand of Opportunity** (Second Opening + Reserve Draw): During your side’s first Standby Phase, you may choose up to 2 cards in your hand, put them on the bottom of your Deck, draw the same number of fresh cards, then shuffle your Deck. Once per Duel. If your side completes its first turn without successfully Normal, Special or Flip Summoning any monsters, draw 2 additional cards on your next actual Draw Phase if at least 3 cards remain in your Deck. Once per Duel.
+- **Instant Arsenal** (Trap Spark + Flip Accelerator): Once per Duel, you can activate a Normal Trap in the same turn you Set it. Consumed when you activate a freshly Set Normal Trap, even if negated. Once per Duel, immediately after you Normal Set a monster, you may flip it face-up in Defense Position. Its Flip effect can activate as normal; this is not a Flip Summon.
+- **Uninterrupted Initiative** (Silent Spell + Summon Rebate): Once per Duel, your opponent cannot directly chain to your first Normal Spell Card activation on your turn. They may respond normally to later effects in the chain. Once per Duel, if your Normal Summon is negated on your turn, you may perform one additional Normal Summon or Set during that turn.
+- **Final Ledger** (Last Page + Draw Toll): Once per Duel, before your normal draw when 0 or 1 cards remain in your Deck, you may shuffle up to 5 Main Deck cards from your GY into your Deck. The opponent’s first actual normal draw of the Duel is reduced to zero cards; other Draw Phase effects remain available. Competing draw-count effects can override this.
+
+## Grand Tactical Grimoire family
+
+- **Retreat Order** (95 coins): Once per turn, at the end of a Damage Step in which your attacking non-Link monster survived, you may change it to face-up Defense Position.
+- **Tiebreaker** (120 coins): Once per Duel, when your Attack Position monster battles an opposing Attack Position monster with the same positive ATK, protect yours from destruction by that battle.
+- **Position Exchange** (90 coins): Once per Duel, during your Standby Phase, you may exchange the battle positions of two face-up non-Link monsters you control, one in Attack Position and one in Defense Position.
+- **Extra Deck Offering** (160 coins): Once per Duel, during your Standby Phase, you may send one monster from your Extra Deck to your GY, then draw 1 card if at least 2 cards remain in your Main Deck.
+- **Cross-Type Exchange** (125 coins): Once per Duel, during your Standby Phase, you may return one card from your hand to the bottom of your Deck, then add a card of a different printed category (Monster, Spell or Trap) from your GY to your hand.
+- **Material Exchange** (125 coins): Once per Duel, during your Standby Phase, you may detach one material from a face-up Xyz Monster you control, then attach a card from your hand to it as new material.
+- **Unbroken Formation** (Retreat Order + Tiebreaker): Once per turn, at the end of a Damage Step in which your attacking non-Link monster survived, you may change it to face-up Defense Position. Once per Duel, when your Attack Position monster battles an opposing Attack Position monster with the same positive ATK, protect yours from destruction by that battle.
+- **Dimensional Formation** (Position Exchange + Material Exchange): Once per Duel, during your Standby Phase, you may exchange the battle positions of two face-up non-Link monsters you control, one in Attack Position and one in Defense Position. Once per Duel, during your Standby Phase, you may detach one material from a face-up Xyz Monster you control, then attach a card from your hand to it as new material.
+- **Second Life Cache** (Extra Deck Offering + Cross-Type Exchange): Once per Duel, during your Standby Phase, you may send one monster from your Extra Deck to your GY, then draw 1 card if at least 2 cards remain in your Main Deck. Once per Duel, during your Standby Phase, you may return one card from your hand to the bottom of your Deck, then add a card of a different printed category (Monster, Spell or Trap) from your GY to your hand.
+- **Grand Tactical Grimoire** (Unbroken Formation + Dimensional Formation + Second Life Cache): Once per turn, at the end of a Damage Step in which your attacking non-Link monster survived, you may change it to face-up Defense Position. Once per Duel, when your Attack Position monster battles an opposing Attack Position monster with the same positive ATK, protect yours from destruction by that battle. Once per Duel, during your Standby Phase, you may exchange the battle positions of two face-up non-Link monsters you control, one in Attack Position and one in Defense Position. Once per Duel, during your Standby Phase, you may detach one material from a face-up Xyz Monster you control, then attach a card from your hand to it as new material. Once per Duel, during your Standby Phase, you may send one monster from your Extra Deck to your GY, then draw 1 card if at least 2 cards remain in your Main Deck. Once per Duel, during your Standby Phase, you may return one card from your hand to the bottom of your Deck, then add a card of a different printed category (Monster, Spell or Trap) from your GY to your hand.
+
 ## Installation and verification
-Install the ZIP from the Mods menu, trust the code and restart in modded mode. Both teammates must match versions and load order. Tested against the 0.2.69 engine: 77 registrations, 26 native fusion recipes, positive and boundary-negative conditions for all 16 contracts, shared Tag rewards, native OCGCore combat and event triggers. No duplicate IDs, names or full descriptions found in the installed All-in-One 3.0.38, base game, Tag Teamwork and Dimensional Vault. All-in-One's complete runtime and a live multiplayer match have not been tested.
+Install the ZIP from the Mods menu, trust the code and restart in modded mode. Both teammates must match versions and load order. Tested against the 0.2.69 engine: 100 registrations, 34 native fusion recipes, positive and boundary-negative conditions for all 16 contracts, shared Tag rewards, native OCGCore combat and event triggers. No duplicate IDs, names or full descriptions found in the installed All-in-One 3.0.38, base game, Tag Teamwork and Dimensional Vault. All-in-One's complete runtime and a live multiplayer match have not been tested.
 
 
 ## Building from source

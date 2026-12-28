@@ -90,3 +90,9 @@ secrets.json
 /build-tactics.cjs
 /tactics-rows.json
 /lp-relics.json
+
+/build-rules.cjs
+/rules-rows.json
+
+/build-hundred.cjs
+/hundred-rows.json
