@@ -148,6 +148,10 @@ Rare relic (300 coins, 0.1 shop weight). If your side goes first, you may enter 
 Install the ZIP from the Mods menu, trust the code and restart in modded mode. Both teammates must match versions and load order. Tested against the 0.2.69 engine: 112 registrations, 38 native fusion recipes, positive and boundary-negative conditions for all 16 contracts, shared Tag rewards, native OCGCore combat and event triggers. No duplicate IDs, names or full descriptions found in the installed All-in-One 3.0.38, base game and Tag Teamwork. Dimensional Vault is intentionally integrated with its original ID; disable the standalone version. Eight new mechanics passed isolated native positive tests, with six negative controls; all 38 fusion recipes and the combined generated duel script passed. All-in-One's complete runtime and a live multiplayer match have not been tested.
 
 
+## In-game updates
+
+Install 1.1.1 or later once from GitHub Releases. The game will then find newer tagged releases using the manifest's updateUrl. Open Mods and select Check for updates, or enable automatic updates. Restart after updating and approve any changed executable code when prompted. Both Tag players must use the same mod versions.
+
 ## Building from source
 
 Run `pwsh ./build.ps1` from the repository root. The installable ZIP is written to `dist/RelicAtlas-<version>.zip`. The repository contains all the authored JSON, Python and Lua source required for the mod; game files, local saves and generated engine fixtures are deliberately excluded.
