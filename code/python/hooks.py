@@ -177,15 +177,303 @@ def _synchro_deck_allows(run, key, cards):
     return bool(synchros and synchron_tuners)
 
 
+
+# Rose Dragon and Red Dragon Archfiend are subsets of broader archetypes.
+ROSE_DRAGON, RESONATOR, RED_DRAGON_ARCHFIEND = 0x1123, 0x57, 0x1045
+RACE_PLANT, RACE_DRAGON, ATTRIBUTE_DARK = 0x400, 0x2000, 0x20
+BLACK_ROSE_DRAGON = 73580471
+RESONATOR_SPELLS = {15576074, 23008320, 8559524}
+ROSE_RELICS = {
+    "relic_atlas_thorned_sanctuary", "relic_atlas_petal_reclamation",
+    "relic_atlas_botanical_bridge", "relic_atlas_thorn_requital",
+}
+RESONATOR_RELICS = {
+    "relic_atlas_crimson_resonance", "relic_atlas_kings_challenge",
+    "relic_atlas_royal_reckoning", "relic_atlas_scarlet_reassembly",
+}
+
+
+def _stat(c, name):
+    try:
+        return int(c.get("data", {}).get(name, 0) or 0)
+    except (TypeError, ValueError, AttributeError):
+        return 0
+
+
+def _rose_resonator_deck_allows(run, key, cards):
+    pool, selected = run.get("pool"), run.get("selected")
+    if not isinstance(pool, list) or not isinstance(selected, list):
+        return False
+    if any(type(i) is not int or not 0 <= i < len(pool) for i in selected):
+        return False
+    deck = [c for i in set(selected) if isinstance(c := cards.get(pool[i]), dict)]
+    ids = {c.get("id") for c in deck}
+    main = [c for c in deck if _kind(c) & 1 and not _kind(c) & EXTRA_MONSTER]
+    synchros = [c for c in deck if _kind(c) & SYNCHRO]
+    if key in ROSE_RELICS:
+        plant = any(_stat(c, "race") & RACE_PLANT for c in main)
+        rose_synchro = any(_is_set(c, ROSE_DRAGON) for c in synchros)
+        if key == "relic_atlas_thorned_sanctuary":
+            return plant and BLACK_ROSE_DRAGON in ids
+        if key == "relic_atlas_thorn_requital":
+            return rose_synchro
+        return rose_synchro and plant
+    rda = any(_is_set(c, RED_DRAGON_ARCHFIEND) for c in deck)
+    resonator = any(_is_set(c, RESONATOR) and _kind(c) & TUNER for c in main)
+    dark_synchros = [c for c in synchros if _stat(c, "race") & RACE_DRAGON
+                     and _stat(c, "attribute") & ATTRIBUTE_DARK]
+    if key == "relic_atlas_royal_reckoning":
+        return rda
+    if key == "relic_atlas_crimson_resonance":
+        return bool(resonator and dark_synchros and ids & RESONATOR_SPELLS)
+    if key == "relic_atlas_scarlet_reassembly":
+        return len(dark_synchros) >= 2 and (resonator or rda)
+    return bool(dark_synchros and (resonator or rda))
+
+
+
+# Cyber Dragon Fusion cards frequently have only the broader Cyber set or no
+# setcode at all; these actual Cyber Dragon-related Fusion IDs are deliberate.
+CYBER_DRAGON, CRYSTAL_BEAST, ULTIMATE_CRYSTAL = 0x1093, 0x1034, 0x2034
+RACE_MACHINE, POWER_BOND = 0x20, 37630732
+CYBER_FUSIONS = {1546123,74157028,82315403,30275298,30275299,
+                 64599569,79229522,84058253,87116928}
+CYBER_RELICS = {
+    "relic_atlas_reactor_insulation", "relic_atlas_cybernetic_salvage",
+    "relic_atlas_twin_drive", "relic_atlas_core_alignment",
+}
+CRYSTAL_RELICS = {
+    "relic_atlas_prismatic_dividend", "relic_atlas_sapphire_reserve",
+    "relic_atlas_crystal_reconstruction", "relic_atlas_rainbow_prism",
+}
+
+
+def _cyber_fusion(c):
+    return bool(_kind(c) & 0x40 and _stat(c,"race") & RACE_MACHINE
+                and (_is_set(c,CYBER_DRAGON) or c.get("id") in CYBER_FUSIONS
+                     or _stat(c,"alias") in CYBER_FUSIONS))
+
+
+def _gx_deck_allows(run, key, cards):
+    pool, selected = run.get("pool"), run.get("selected")
+    if not isinstance(pool, list) or not isinstance(selected, list):
+        return False
+    if any(type(i) is not int or not 0 <= i < len(pool) for i in selected):
+        return False
+    deck = [c for i in set(selected) if isinstance(c := cards.get(pool[i]), dict)]
+    ids = {c.get("id") for c in deck}
+    main = [c for c in deck if _kind(c) & 1 and not _kind(c) & EXTRA_MONSTER]
+    if key in CYBER_RELICS:
+        if not any(_is_set(c,CYBER_DRAGON) for c in main) or not any(_cyber_fusion(c) for c in deck):
+            return False
+        return key != "relic_atlas_reactor_insulation" or POWER_BOND in ids
+    crystal = [c for c in main if _is_set(c,CRYSTAL_BEAST)]
+    if not crystal:
+        return False
+    if key == "relic_atlas_prismatic_dividend":
+        return len({_stat(c,"alias") or c.get("id") for c in crystal}) >= 3
+    if key == "relic_atlas_rainbow_prism":
+        return any(_is_set(c,ULTIMATE_CRYSTAL) for c in deck)
+    return True
+
+
+
+BLUE_EYES, LIGHT = 0xdd, 0x10
+BLUE_EYES_WHITE_DRAGON = 89631139
+WHITE_STONES = {79814787,71039903}
+DARK_MAGICIAN, DARK_MAGICIAN_GIRL = 46986414,38033121
+DARK_MAGICAL_CIRCLE, ETERNAL_SOUL = 47222536,48680970
+BLUE_EYES_RELICS = {
+    "relic_atlas_ivory_restoration", "relic_atlas_ascendant_stone",
+    "relic_atlas_ancient_stone_guard", "relic_atlas_white_bolt_seal",
+}
+DARK_MAGICIAN_RELICS = {
+    "relic_atlas_circle_of_dusk", "relic_atlas_eternal_guard",
+    "relic_atlas_arcane_relay", "relic_atlas_magicians_counterseal",
+}
+
+
+def _classic_deck_allows(run, key, cards):
+    pool, selected = run.get("pool"), run.get("selected")
+    if not isinstance(pool, list) or not isinstance(selected, list):
+        return False
+    if any(type(i) is not int or not 0 <= i < len(pool) for i in selected):
+        return False
+    deck = [c for i in set(selected) if isinstance(c := cards.get(pool[i]), dict)]
+    ids = {cid for c in deck for cid in (c.get("id"),_stat(c,"alias")) if cid}
+    if key in BLUE_EYES_RELICS:
+        if key in ("relic_atlas_ivory_restoration","relic_atlas_white_bolt_seal"):
+            return BLUE_EYES_WHITE_DRAGON in ids
+        if key == "relic_atlas_ascendant_stone":
+            return bool(ids & WHITE_STONES and any(_is_set(c,BLUE_EYES) and _kind(c) & SYNCHRO for c in deck))
+        return any(_is_set(c,BLUE_EYES) and not _kind(c) & EXTRA_MONSTER for c in deck) and any(
+            _kind(c) & TUNER and _stat(c,"attribute") & LIGHT
+            and (int(c.get("data",{}).get("level",c.get("level",0)) or 0)&0xff)==1 for c in deck)
+    has_dm,has_girl = DARK_MAGICIAN in ids,DARK_MAGICIAN_GIRL in ids
+    if key == "relic_atlas_circle_of_dusk":
+        return has_dm and DARK_MAGICAL_CIRCLE in ids
+    if key == "relic_atlas_eternal_guard":
+        return (has_dm or has_girl) and ETERNAL_SOUL in ids
+    if key == "relic_atlas_magicians_counterseal":
+        return has_dm and has_girl
+    return (has_dm or has_girl) and any(_kind(c) & 4 for c in deck)
+
+
+
+OJAMA, DESTINY_HERO = 0xf, 0xc008
+OJAMA_KING_KNIGHT = {90140980,40391316}
+OJAMA_NORMAL_NAMES = {79335209,12482652,42941100}
+OJAMAGIC, CLOCK_TOWER_PRISON, DESTINY_DRAW = 24643836,75041269,45809008
+OJAMA_RELICS = {
+    "relic_atlas_eviction_notice", "relic_atlas_squatters_tax",
+    "relic_atlas_ojamagic_recycling", "relic_atlas_neighborhood_recycling",
+}
+DESTINY_RELICS = {
+    "relic_atlas_clockwork_fate", "relic_atlas_malicious_loop",
+    "relic_atlas_blood_pact", "relic_atlas_destiny_ledger",
+}
+
+
+def _ojama_destiny_deck_allows(run, key, cards):
+    pool, selected = run.get("pool"), run.get("selected")
+    if not isinstance(pool, list) or not isinstance(selected, list):
+        return False
+    if any(type(i) is not int or not 0 <= i < len(pool) for i in selected):
+        return False
+    deck = [c for i in set(selected) if isinstance(c := cards.get(pool[i]), dict)]
+    ids = {cid for c in deck for cid in (c.get("id"),_stat(c,"alias")) if cid}
+    main = [c for c in deck if _kind(c) & 1 and not _kind(c) & EXTRA_MONSTER]
+    if key in OJAMA_RELICS:
+        if not any(_is_set(c,OJAMA) for c in main):
+            return False
+        if key == "relic_atlas_ojamagic_recycling":
+            return OJAMAGIC in ids and OJAMA_NORMAL_NAMES <= ids
+        if key == "relic_atlas_neighborhood_recycling":
+            return any(_is_set(c,OJAMA) and _kind(c) & 0x40 for c in deck) and any(
+                _is_set(c,OJAMA) and _kind(c) & 0x10 for c in main)
+        return bool(ids & OJAMA_KING_KNIGHT)
+    destiny = [c for c in main if _is_set(c,DESTINY_HERO)]
+    if not destiny:
+        return False
+    if key == "relic_atlas_clockwork_fate":
+        return CLOCK_TOWER_PRISON in ids
+    if key == "relic_atlas_destiny_ledger":
+        return DESTINY_DRAW in ids
+    if key == "relic_atlas_blood_pact":
+        return any((int(c.get("data",{}).get("level",c.get("level",0)) or 0)&0xff)>=5 for c in destiny)
+    return True
+
+
+
+# Xyz families; Utopia Beyond uses the related Utopic subset without Utopia's bit.
+UTOPIA, ZW, PHOTON, GALAXY = 0x107f, 0x107e, 0x55, 0x7b
+ONOMAT_SETS = (0x54,0x59,0x82,0x8f,0x139)
+UTOPIA_XYZ_ID, UTOPIA_BEYOND, GALAXY_EYES_PHOTON = 84013237,21521304,93717133
+XYZ = 0x800000
+UTOPIA_RELICS = {
+    "relic_atlas_hopes_toll", "relic_atlas_onomat_spare",
+    "relic_atlas_hopes_last_stand", "relic_atlas_zw_repair_kit",
+}
+GALAXY_RELICS = {
+    "relic_atlas_galaxy_reentry", "relic_atlas_galaxy_mass_driver",
+    "relic_atlas_photon_railgun", "relic_atlas_stellar_supply",
+}
+
+
+def _onomat(c):
+    return any(_is_set(c,code) for code in ONOMAT_SETS)
+
+
+def _utopia(c):
+    return bool(_kind(c)&XYZ and (_is_set(c,UTOPIA) or
+                c.get("id")==UTOPIA_BEYOND or _stat(c,"alias")==UTOPIA_BEYOND))
+
+
+def _photon_galaxy(c):
+    return _is_set(c,PHOTON) or _is_set(c,GALAXY)
+
+
+def _zexal_deck_allows(run, key, cards):
+    pool, selected = run.get("pool"), run.get("selected")
+    if not isinstance(pool, list) or not isinstance(selected, list):
+        return False
+    if any(type(i) is not int or not 0 <= i < len(pool) for i in selected):
+        return False
+    deck = [c for i in set(selected) if isinstance(c := cards.get(pool[i]), dict)]
+    ids = {cid for c in deck for cid in (c.get("id"),_stat(c,"alias")) if cid}
+    main = [c for c in deck if _kind(c)&1 and not _kind(c)&EXTRA_MONSTER]
+    if key in UTOPIA_RELICS:
+        if not any(_utopia(c) for c in deck):
+            return False
+        if key == "relic_atlas_hopes_last_stand":
+            return UTOPIA_XYZ_ID in ids
+        if key == "relic_atlas_onomat_spare":
+            return any(_onomat(c) for c in main)
+        if key == "relic_atlas_zw_repair_kit":
+            return any(_is_set(c,ZW) for c in main)
+        return True
+    if key in ("relic_atlas_galaxy_reentry","relic_atlas_galaxy_mass_driver"):
+        return GALAXY_EYES_PHOTON in ids
+    if not any(_photon_galaxy(c) and _kind(c)&XYZ for c in deck):
+        return False
+    return key != "relic_atlas_stellar_supply" or any(_photon_galaxy(c) for c in main)
+
+
+def _dark_metamorphosis_deck_allows(run, cards):
+    pool, selected = run.get("pool"), run.get("selected")
+    if not isinstance(pool, list) or not isinstance(selected, list):
+        return False
+    if any(type(i) is not int or not 0 <= i < len(pool) for i in selected):
+        return False
+    deck = [c for i in set(selected) if isinstance(c := cards.get(pool[i]), dict)]
+    fusions = {cid for c in deck if _kind(c) & 0x40
+               for cid in (c.get("id"), _stat(c, "alias"))} & DARK_FUSIONS
+    main = [c for c in deck if _kind(c) & 1 and not _kind(c) & EXTRA_MONSTER]
+    named = {
+        13293158: {21844576, 86188410},
+        21947653: {20721928, 84327329},
+        22160245: {58932615, 21844576},
+        50282757: {84327329, 58932615},
+    }
+    for c in main:
+        ids = {c.get("id"), _stat(c, "alias")}
+        level = (_stat(c, "level") or int(c.get("level", 0) or 0)) & 0xff
+        if any(ids & materials for target, materials in named.items() if target in fusions):
+            return True
+        if 58332301 in fusions and _stat(c, "race") & (0x8 | 0x100):
+            return True
+        if 86676862 in fusions and (58554959 in ids or
+                                    (_stat(c, "race") & 0x8 and level >= 6)):
+            return True
+        if 86165817 in fusions and (_is_set(c, 0x6008) or level >= 5):
+            return True
+    return False
+
+
 def on_relic_allowed(run, key):
-    # Keep optional card-pack relics out of shops where they cannot be used.
+    # Apply each gate independently to the two Tag decks.
     if key == "relic_atlas_dark_metamorphosis":
         import campaign
-        return any(cid in campaign.BY_ID for cid in DARK_FUSIONS)
-    if key not in HERO_RELICS | BLACKWING_RELICS | SYNCHRON_RELICS:
+        import relic_affinity
+        return any(_dark_metamorphosis_deck_allows(member, campaign.BY_ID)
+                   for member in relic_affinity.team(run))
+    if key not in HERO_RELICS | BLACKWING_RELICS | SYNCHRON_RELICS | ROSE_RELICS | RESONATOR_RELICS | CYBER_RELICS | CRYSTAL_RELICS | BLUE_EYES_RELICS | DARK_MAGICIAN_RELICS | OJAMA_RELICS | DESTINY_RELICS | UTOPIA_RELICS | GALAXY_RELICS:
         return True
     import campaign
     import relic_affinity
-    gate = _hero_deck_allows if key in HERO_RELICS else _synchro_deck_allows
+    if key in HERO_RELICS:
+        gate = _hero_deck_allows
+    elif key in BLACKWING_RELICS | SYNCHRON_RELICS:
+        gate = _synchro_deck_allows
+    elif key in ROSE_RELICS | RESONATOR_RELICS:
+        gate = _rose_resonator_deck_allows
+    elif key in CYBER_RELICS | CRYSTAL_RELICS:
+        gate = _gx_deck_allows
+    elif key in BLUE_EYES_RELICS | DARK_MAGICIAN_RELICS:
+        gate = _classic_deck_allows
+    elif key in OJAMA_RELICS | DESTINY_RELICS:
+        gate = _ojama_destiny_deck_allows
+    else:
+        gate = _zexal_deck_allows
     return any(gate(member, key, campaign.BY_ID)
                for member in relic_affinity.team(run))

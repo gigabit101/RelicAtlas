@@ -90,3 +90,64 @@ do
   end)
  end
 end
+
+-- Exclusive Elemental Unity bonus (the two underlying relic effects are kept).
+do
+ local D=(_G and _G.Duel) or Duel
+ local guard=0x52414B0B
+ if Duel.GetFlagEffect(0,guard)==0 then
+  Duel.RegisterFlagEffect(0,guard,0,0,1)
+  local used,pending=false,false
+  local function diverse(c)
+   local mats=c:GetMaterial()
+   local first=nil
+   if not mats then return false end
+   for m in mats:Iter() do
+    local attr=m:GetOriginalAttribute()
+    if attr and attr~=0 then
+     if first and first~=attr then return true end
+     first=attr
+    end
+   end
+   return false
+  end
+  local function eligible(c,e,p)
+   return c:IsLocation(LOCATION_ONFIELD) and c:IsControler(1-p)
+    and c:IsAbleToRemove() and not c:IsImmuneToEffect(e)
+  end
+  local function reward(e,p)
+   if used or not pending then return end
+   pending=false
+   local g=D.GetMatchingGroup(eligible,p,0,LOCATION_ONFIELD,nil,e,p)
+   if #g==0 then return end
+   Relic.Show()
+   D.Hint(HINT_SELECTMSG,p,HINTMSG_REMOVE)
+   local chosen=g:Select(p,0,math.min(2,#g),nil):Filter(eligible,nil,e,p)
+   if #chosen==0 then return end
+   if D.Remove(chosen,POS_FACEUP,REASON_EFFECT)>0 then
+    used=true
+    Relic.Flash()
+   end
+  end
+  local e=Effect.GlobalEffect()
+  e:SetType(EFFECT_TYPE_FIELD|EFFECT_TYPE_CONTINUOUS)
+  e:SetCode(EVENT_SPSUMMON_SUCCESS)
+  e:SetOperation(function(e,tp,eg)
+   if used then return end
+   for c in eg:Iter() do
+    if c:IsControler(tp) and c:IsSummonPlayer(tp) and c:IsType(TYPE_FUSION)
+     and c:IsSetCard(0x3008) and c:IsSummonType(SUMMON_TYPE_FUSION) and diverse(c) then
+     pending=true
+     break
+    end
+   end
+   if D.GetCurrentChain()==0 then reward(e,tp) end
+  end)
+  Duel.RegisterEffect(e,0)
+  local e2=Effect.GlobalEffect()
+  e2:SetType(EFFECT_TYPE_FIELD|EFFECT_TYPE_CONTINUOUS)
+  e2:SetCode(EVENT_CHAIN_END)
+  e2:SetOperation(function(e,tp) reward(e,tp) end)
+  Duel.RegisterEffect(e2,0)
+ end
+end

@@ -1255,7 +1255,7 @@
     {
       "key": "relic_atlas_elemental_unity",
       "name": "Elemental Unity",
-      "description": "Your face-up Elemental HERO Fusion Monsters gain 200 ATK/DEF for each different original Attribute among your Elemental HERO monsters in your GY, up to 1200.\nAfter you Fusion Summon an Elemental HERO using materials with different original Attributes, it is protected from the first opposing card effect that targets it that turn.",
+      "description": "Your face-up Elemental HERO Fusion Monsters gain 200 ATK/DEF for each different original Attribute among your Elemental HERO monsters in your GY, up to 1200.\nAfter you Fusion Summon an Elemental HERO using materials with different original Attributes, it is protected from the first opposing card effect that targets it that turn.\nFusion-exclusive bonus: Once per Duel, after you Fusion Summon an Elemental HERO using materials with at least two different original Attributes, you can banish up to 2 opposing cards on the field.",
       "fused_from": [
         "relic_atlas_elemental_convergence",
         "relic_atlas_united_elements"
@@ -1266,7 +1266,7 @@
     {
       "key": "relic_atlas_miracle_vanguard",
       "name": "Miracle Vanguard",
-      "description": "Once per turn, after you successfully Fusion Summon using Miracle Fusion, return 1 of your face-up banished Elemental HERO monsters used as its Fusion Material to your GY, if available.\nOnce per Duel, when your Elemental HERO Fusion Monster is destroyed by the opponent, you can Special Summon 1 of your face-up banished Level 4 or lower Elemental HERO monsters.",
+      "description": "Once per turn, after you successfully Fusion Summon using Miracle Fusion, return 1 of your face-up banished Elemental HERO monsters used as its Fusion Material to your GY, if available.\nOnce per Duel, when your Elemental HERO Fusion Monster is destroyed by the opponent, you can Special Summon 1 of your face-up banished Level 4 or lower Elemental HERO monsters.\nFusion-exclusive bonus: Once per Duel, when Miracle Fusion successfully Fusion Summons an Elemental HERO, you can recover that same Miracle Fusion from your GY to your hand when the Chain finishes.",
       "fused_from": [
         "relic_atlas_miracle_recycler",
         "relic_atlas_heroic_rescue"
@@ -1277,7 +1277,7 @@
     {
       "key": "relic_atlas_guardian_of_hero_city",
       "name": "Guardian of Hero City",
-      "description": "At the start of the Duel, add 1 Skyscraper or Skyscraper 2 - Hero City from your Deck to your hand, if available. Each Tag partner searches their own Deck.\nOnce per turn, when the opponent attacks a face-up non-Fusion Elemental HERO you control, you can redirect the attack to an eligible face-up Elemental HERO Fusion Monster you control.",
+      "description": "At the start of the Duel, add 1 Skyscraper or Skyscraper 2 - Hero City from your Deck to your hand, if available. Each Tag partner searches their own Deck.\nOnce per turn, when the opponent attacks a face-up non-Fusion Elemental HERO you control, you can redirect the attack to an eligible face-up Elemental HERO Fusion Monster you control.\nFusion-exclusive bonus: Once per Duel, while you control a face-up Skyscraper or Skyscraper 2 - Hero City, your face-up Elemental HERO monsters survive the first opposing card effect that would destroy one or more of them.",
       "fused_from": [
         "relic_atlas_skyscraper_blueprint",
         "relic_atlas_heroic_intervention"
@@ -1391,6 +1391,546 @@
         "relic_atlas_junkyard_armour"
       ],
       "art": "The Warrior Returning Alive",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_thorned_sanctuary",
+      "name": "Thorned Sanctuary",
+      "price": 150,
+      "art": "Plant Food Chain",
+      "description": "Once per Duel, when your Black Rose Dragon activates its field-wipe effect, you can choose 1 other face-up Plant monster you control to survive that effect.",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_petal_reclamation",
+      "name": "Petal Reclamation",
+      "price": 110,
+      "art": "The World Tree",
+      "description": "Once per turn, when your Rose Dragon destroys an opposing card by effect, return 1 of your face-up banished Plant monsters to your GY, if available.",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_botanical_bridge",
+      "name": "Botanical Bridge",
+      "price": 120,
+      "art": "Botanical Girl",
+      "description": "Once per turn, when your Rose Dragon Synchro Monster that used a Plant as Synchro Material is destroyed by the opponent, add 1 of those actual Plant materials that have remained in your GY to your hand, if available.",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_thorn_requital",
+      "name": "Thorn Requital",
+      "price": 100,
+      "art": "Needle Wall",
+      "description": "When your Rose Dragon destroys opposing Spell/Trap Cards by its effect, inflict 300 damage per card, up to 900 per turn.",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_crimson_resonance",
+      "name": "Crimson Resonance",
+      "price": 125,
+      "art": "Dragon Treasure",
+      "description": "Once per Duel, after you Synchro Summon a DARK Dragon Synchro Monster using a Resonator as material, you can add 1 Resonator Call, Resonator Engine or Resonator Command from your Deck to your hand.",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_kings_challenge",
+      "name": "King's Challenge",
+      "price": 115,
+      "art": "Dragon's Rage",
+      "description": "Once per turn, when your DARK Dragon Synchro Monster battles a monster with higher current ATK, your Synchro Monster gains 800 ATK for that damage calculation only.",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_royal_reckoning",
+      "name": "Royal Reckoning",
+      "price": 145,
+      "art": "Ring of Destruction",
+      "description": "Once per turn, if your Red Dragon Archfiend monster destroys at least 2 opposing monsters with the same card effect, draw 1 card if at least 2 cards remain in your Deck.",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_scarlet_reassembly",
+      "name": "Scarlet Reassembly",
+      "price": 140,
+      "art": "Dragon's Gunfire",
+      "description": "A DARK Dragon Synchro Monster you Synchro Summon using another DARK Dragon Synchro Monster as material survives the first opposing destruction effect that turn.",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_eternal_rose",
+      "name": "Eternal Rose",
+      "description": "Once per Duel, when your Black Rose Dragon activates its field-wipe effect, you can choose 1 other face-up Plant monster you control to survive that effect.\nOnce per turn, when your Rose Dragon destroys an opposing card by effect, return 1 of your face-up banished Plant monsters to your GY, if available.",
+      "fused_from": [
+        "relic_atlas_thorned_sanctuary",
+        "relic_atlas_petal_reclamation"
+      ],
+      "art": "Mystic Tomato",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_thorn_garden",
+      "name": "Thorn Garden",
+      "description": "Once per turn, when your Rose Dragon Synchro Monster that used a Plant as Synchro Material is destroyed by the opponent, add 1 of those actual Plant materials that have remained in your GY to your hand, if available.\nWhen your Rose Dragon destroys opposing Spell/Trap Cards by its effect, inflict 300 damage per card, up to 900 per turn.\nRose Apocalypse (fusion-exclusive): Once per Duel, when your Black Rose Dragon activates its field-wipe effect, your entire field survives that effect, while your opponent’s cards are still destroyed.",
+      "fused_from": [
+        "relic_atlas_botanical_bridge",
+        "relic_atlas_thorn_requital"
+      ],
+      "art": "The World Tree",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_crimson_sovereign",
+      "name": "Crimson Sovereign",
+      "description": "Once per Duel, after you Synchro Summon a DARK Dragon Synchro Monster using a Resonator as material, you can add 1 Resonator Call, Resonator Engine or Resonator Command from your Deck to your hand.\nOnce per turn, when your DARK Dragon Synchro Monster battles a monster with higher current ATK, your Synchro Monster gains 800 ATK for that damage calculation only.",
+      "fused_from": [
+        "relic_atlas_crimson_resonance",
+        "relic_atlas_kings_challenge"
+      ],
+      "art": "Luster Dragon",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_archfiend_ascension",
+      "name": "Archfiend Ascension",
+      "description": "Once per turn, if your Red Dragon Archfiend monster destroys at least 2 opposing monsters with the same card effect, draw 1 card if at least 2 cards remain in your Deck.\nA DARK Dragon Synchro Monster you Synchro Summon using another DARK Dragon Synchro Monster as material survives the first opposing destruction effect that turn.\nCrimson Overdrive (fusion-exclusive): Once per Duel, when you Synchro Summon a DARK Dragon Synchro Monster using a Resonator as material, it gains 1500 ATK and can attack twice that turn, including directly.",
+      "fused_from": [
+        "relic_atlas_royal_reckoning",
+        "relic_atlas_scarlet_reassembly"
+      ],
+      "art": "Burst Stream of Destruction",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_reactor_insulation",
+      "name": "Reactor Insulation",
+      "price": 135,
+      "art": "Rare Metalmorph",
+      "description": "Once per Duel, halve the damage you take from Power Bond’s delayed End Phase damage (rounded down).",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_cybernetic_salvage",
+      "name": "Cybernetic Salvage",
+      "price": 120,
+      "art": "Machine Conversion Factory",
+      "description": "Once per turn, when your Cyber Dragon-related Fusion Monster is destroyed by the opponent, add 1 of your face-up banished Main Deck Cyber Dragon monsters to your hand, if available.",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_twin_drive",
+      "name": "Twin Drive",
+      "price": 115,
+      "art": "Twin-Headed Thunder Dragon",
+      "description": "Once per turn, if the opponent’s card effect negates an attack by your Cyber Dragon-related Fusion Monster, that monster can make 1 additional attack in the same Battle Phase, if the Battle Phase continues.",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_core_alignment",
+      "name": "Core Alignment",
+      "price": 100,
+      "art": "Machine King",
+      "description": "Your face-up Cyber Dragon-related Fusion Monsters gain 300 ATK for each immediately adjacent face-up Machine monster you control in your Main Monster Zones.",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_prismatic_dividend",
+      "name": "Prismatic Dividend",
+      "price": 100,
+      "art": "Solemn Wishes",
+      "description": "Once per turn, when a third different original Crystal Beast monster name is placed in your Spell & Trap Zones as a face-up Continuous Spell, gain 700 LP.",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_sapphire_reserve",
+      "name": "Sapphire Reserve",
+      "price": 115,
+      "art": "Mystical Elf",
+      "description": "Once per turn, when an opponent’s card effect destroys your Crystal Beast stored as a face-up Continuous Spell, draw 1 card if at least 2 remain in your Deck.",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_crystal_reconstruction",
+      "name": "Crystal Reconstruction",
+      "price": 120,
+      "art": "Gemini Elf",
+      "description": "Once per turn, when your Crystal Beast stored as a face-up Continuous Spell is sent to your GY by your own card effect or cost, add 1 of those actual monsters to your hand, if available.",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_rainbow_prism",
+      "name": "Rainbow Prism",
+      "price": 135,
+      "art": "Rainbow Flower",
+      "description": "Your face-up Ultimate Crystal monsters gain 300 ATK per different original Crystal Beast monster name stored as a face-up Continuous Spell in your Spell & Trap Zones.",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_cybernetic_core",
+      "name": "Cybernetic Core",
+      "description": "Once per turn, when your Cyber Dragon-related Fusion Monster is destroyed by the opponent, add 1 of your face-up banished Main Deck Cyber Dragon monsters to your hand, if available.\nYour face-up Cyber Dragon-related Fusion Monsters gain 300 ATK for each immediately adjacent face-up Machine monster you control in your Main Monster Zones.",
+      "fused_from": [
+        "relic_atlas_cybernetic_salvage",
+        "relic_atlas_core_alignment"
+      ],
+      "art": "Cyber Jar",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_cyber_overdrive",
+      "name": "Cyber Overdrive",
+      "description": "Once per Duel, halve the damage you take from Power Bond’s delayed End Phase damage (rounded down).\nOnce per turn, if the opponent’s card effect negates an attack by your Cyber Dragon-related Fusion Monster, that monster can make 1 additional attack in the same Battle Phase, if the Battle Phase continues.\nFusion-exclusive bonus: Once per Duel, your first Cyber Dragon-related Fusion Monster properly Fusion Summoned with Power Bond gains additional ATK equal to its original ATK until the End Phase.",
+      "fused_from": [
+        "relic_atlas_reactor_insulation",
+        "relic_atlas_twin_drive"
+      ],
+      "art": "Limiter Removal",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_gemstone_treasury",
+      "name": "Gemstone Treasury",
+      "description": "Once per turn, when a third different original Crystal Beast monster name is placed in your Spell & Trap Zones as a face-up Continuous Spell, gain 700 LP.\nOnce per turn, when an opponent’s card effect destroys your Crystal Beast stored as a face-up Continuous Spell, draw 1 card if at least 2 remain in your Deck.",
+      "fused_from": [
+        "relic_atlas_prismatic_dividend",
+        "relic_atlas_sapphire_reserve"
+      ],
+      "art": "Shine Palace",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_rainbow_ascension",
+      "name": "Rainbow Ascension",
+      "description": "Once per turn, when your Crystal Beast stored as a face-up Continuous Spell is sent to your GY by your own card effect or cost, add 1 of those actual monsters to your hand, if available.\nYour face-up Ultimate Crystal monsters gain 300 ATK per different original Crystal Beast monster name stored as a face-up Continuous Spell in your Spell & Trap Zones.\nFusion-exclusive bonus: Once per Duel, when at least five distinct Crystal Beast names are on your face-up field or in your GY, you can send up to two missing distinct Crystal Beast names from your Deck to your GY until you reach seven, then add Rainbow Dragon from your Deck to your hand if available. Its original summoning conditions are unchanged.",
+      "fused_from": [
+        "relic_atlas_crystal_reconstruction",
+        "relic_atlas_rainbow_prism"
+      ],
+      "art": "Swords of Revealing Light",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_ivory_restoration",
+      "name": "Ivory Restoration",
+      "price": 110,
+      "art": "Blue-Eyes White Dragon",
+      "description": "Once per turn, when your Blue-Eyes White Dragon is banished by an opponent’s card effect, return that face-up banished monster to your GY, if available.",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_ascendant_stone",
+      "name": "Ascendant Stone",
+      "price": 115,
+      "art": "Luster Dragon",
+      "description": "Your Blue-Eyes Synchro Monster Synchro Summoned using The White Stone of Legend or The White Stone of Ancients as material gains 700 ATK until the end of your next turn.",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_ancient_stone_guard",
+      "name": "Ancient Stone Guard",
+      "price": 130,
+      "art": "Dragon Treasure",
+      "description": "Once per turn, after you Special Summon a Blue-Eyes monster from your GY during your Main Phase, you can additionally Normal Summon 1 Level 1 LIGHT Tuner from your hand.",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_white_bolt_seal",
+      "name": "White Bolt Seal",
+      "price": 120,
+      "art": "Burst Stream of Destruction",
+      "description": "Once per turn, after your Blue-Eyes White Dragon inflicts battle damage to your opponent, you can choose 1 opposing Set Spell/Trap Card on the field. That card cannot be activated for the rest of the turn.",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_circle_of_dusk",
+      "name": "Circle of Dusk",
+      "price": 110,
+      "art": "Black Illusion Ritual",
+      "description": "Once per turn, when your Dark Magical Circle’s card effect banishes an opposing card on the field, gain 800 LP.",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_eternal_guard",
+      "name": "Eternal Guard",
+      "price": 150,
+      "art": "Dark Magician",
+      "description": "Once per Duel, when your Eternal Soul activates its own when-leaves-the-field destruction effect, your face-up Spellcaster monsters survive that exact effect.",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_arcane_relay",
+      "name": "Arcane Relay",
+      "price": 115,
+      "art": "Thousand Knives",
+      "description": "Once per turn, when your Dark Magician or Dark Magician Girl is Special Summoned by your Trap effect, return 1 of your face-up banished Spells/Traps that specifically mentions Dark Magician to your GY, if available.",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_magicians_counterseal",
+      "name": "Magician's Counterseal",
+      "price": 160,
+      "art": "Dark Magic Attack",
+      "description": "Once per Duel, while you control both face-up Dark Magician and Dark Magician Girl, you can negate an opposing Spell/Trap Card activation.",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_ivory_ascendant",
+      "name": "Ivory Ascendant",
+      "description": "Once per turn, when your Blue-Eyes White Dragon is banished by an opponent’s card effect, return that face-up banished monster to your GY, if available.\nYour Blue-Eyes Synchro Monster Synchro Summoned using The White Stone of Legend or The White Stone of Ancients as material gains 700 ATK until the end of your next turn.",
+      "fused_from": [
+        "relic_atlas_ivory_restoration",
+        "relic_atlas_ascendant_stone"
+      ],
+      "art": "Blue-Eyes White Dragon",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_ultimate_white_lightning",
+      "name": "Ultimate White Lightning",
+      "description": "Once per turn, after you Special Summon a Blue-Eyes monster from your GY during your Main Phase, you can additionally Normal Summon 1 Level 1 LIGHT Tuner from your hand.\nOnce per turn, after your Blue-Eyes White Dragon inflicts battle damage to your opponent, you can choose 1 opposing Set Spell/Trap Card on the field. That card cannot be activated for the rest of the turn.\nFusion-exclusive bonus: Once per Duel, Fusion Summon Blue-Eyes Ultimate Dragon, Neo Blue-Eyes Ultimate Dragon or Blue-Eyes Alternative Ultimate Dragon from your Extra Deck by Tributing 2 valid face-up Blue-Eyes White Dragons you control as Fusion Materials, without Polymerization or the third material.",
+      "fused_from": [
+        "relic_atlas_ancient_stone_guard",
+        "relic_atlas_white_bolt_seal"
+      ],
+      "art": "Blue-Eyes Ultimate Dragon",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_eternal_grimoire",
+      "name": "Eternal Grimoire",
+      "description": "Once per Duel, when your Eternal Soul activates its own when-leaves-the-field destruction effect, your face-up Spellcaster monsters survive that exact effect.\nOnce per turn, when your Dark Magician or Dark Magician Girl is Special Summoned by your Trap effect, return 1 of your face-up banished Spells/Traps that specifically mentions Dark Magician to your GY, if available.",
+      "fused_from": [
+        "relic_atlas_eternal_guard",
+        "relic_atlas_arcane_relay"
+      ],
+      "art": "Dark Magician Girl",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_master_illusion",
+      "name": "Master Illusion",
+      "description": "Once per turn, when your Dark Magical Circle’s card effect banishes an opposing card on the field, gain 800 LP.\nOnce per Duel, while you control both face-up Dark Magician and Dark Magician Girl, you can negate an opposing Spell/Trap Card activation.\nFusion-exclusive bonus: Once per Duel, Fusion Summon The Dark Magicians from your Extra Deck by Tributing 1 valid face-up Dark Magician or Dark Magician Girl you control as Fusion Material, without Polymerization or the other material.",
+      "fused_from": [
+        "relic_atlas_circle_of_dusk",
+        "relic_atlas_magicians_counterseal"
+      ],
+      "art": "Dark Paladin",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_eviction_notice",
+      "name": "Eviction Notice",
+      "price": 130,
+      "art": "Ojama King",
+      "description": "Once per turn, after you Fusion Summon Ojama King or Ojama Knight, you can lock 1 additional unused opposing Main Monster Zone until the end of their next turn.",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_squatters_tax",
+      "name": "Squatter's Tax",
+      "price": 105,
+      "art": "Ojama Yellow",
+      "description": "Once per turn, when your opponent Normal or Special Summons a monster while you control a face-up Ojama King or Ojama Knight, inflict 400 damage to them.",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_ojamagic_recycling",
+      "name": "Ojamagic Recycling",
+      "price": 110,
+      "art": "Ojama Green",
+      "description": "Once per turn, after your Ojamagic successfully adds Ojama Green, Ojama Yellow and Ojama Black from your Deck to your hand, you can return that same Ojamagic from your GY to the bottom of your Deck.",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_neighborhood_recycling",
+      "name": "Neighborhood Recycling",
+      "price": 120,
+      "art": "Ojama Black",
+      "description": "Once per turn, after you Fusion Summon an Ojama Fusion Monster, add 1 of your actual Ojama Normal Monsters used as its Fusion Material from your GY to your hand, if available.",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_clockwork_fate",
+      "name": "Clockwork Fate",
+      "price": 110,
+      "art": "Time Wizard",
+      "description": "Once per turn, when a Destiny HERO monster is sent to your GY by a card effect, place 1 additional Clock Counter on your face-up Clock Tower Prison.",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_malicious_loop",
+      "name": "Malicious Loop",
+      "price": 145,
+      "art": "Monster Reborn",
+      "description": "Once per turn, when your Destiny HERO monster is banished from your GY as a cost for its own card effect, return that exact face-up banished monster to your GY after resolution.",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_blood_pact",
+      "name": "Blood Pact",
+      "price": 115,
+      "art": "Soul Exchange",
+      "description": "Once per turn, when you Tribute a Destiny HERO monster to Summon another Destiny HERO monster, gain 800 LP.",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_destiny_ledger",
+      "name": "Destiny Ledger",
+      "price": 135,
+      "art": "Pot of Greed",
+      "description": "Once per Duel, after your Destiny Draw resolves successfully and draws cards, you can recover that exact Destiny Draw from your GY to your hand.",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_ojama_neighborhood",
+      "name": "Ojama Neighborhood",
+      "description": "Once per turn, after you Fusion Summon Ojama King or Ojama Knight, you can lock 1 additional unused opposing Main Monster Zone until the end of their next turn.\nOnce per turn, when your opponent Normal or Special Summons a monster while you control a face-up Ojama King or Ojama Knight, inflict 400 damage to them.\nFusion-exclusive bonus: Once per Duel, after you Fusion Summon Ojama King or Knight, lock all remaining unused opposing Main Monster Zones until the end of their next turn. Already occupied or locked zones are not displaced.",
+      "fused_from": [
+        "relic_atlas_eviction_notice",
+        "relic_atlas_squatters_tax"
+      ],
+      "art": "Ojama King",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_ojama_royal_decree",
+      "name": "Ojama Royal Decree",
+      "description": "Once per turn, after your Ojamagic successfully adds Ojama Green, Ojama Yellow and Ojama Black from your Deck to your hand, you can return that same Ojamagic from your GY to the bottom of your Deck.\nOnce per turn, after you Fusion Summon an Ojama Fusion Monster, add 1 of your actual Ojama Normal Monsters used as its Fusion Material from your GY to your hand, if available.\nFusion-exclusive bonus: Once per Duel, Fusion Summon Ojama King or Ojama Knight from your Extra Deck by Tributing just 1 valid face-up Ojama Normal Monster you control as Fusion Material, without Polymerization or the other materials.",
+      "fused_from": [
+        "relic_atlas_ojamagic_recycling",
+        "relic_atlas_neighborhood_recycling"
+      ],
+      "art": "Ojama Yellow",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_clockwork_covenant",
+      "name": "Clockwork Covenant",
+      "description": "Once per turn, when a Destiny HERO monster is sent to your GY by a card effect, place 1 additional Clock Counter on your face-up Clock Tower Prison.\nOnce per turn, when you Tribute a Destiny HERO monster to Summon another Destiny HERO monster, gain 800 LP.",
+      "fused_from": [
+        "relic_atlas_clockwork_fate",
+        "relic_atlas_blood_pact"
+      ],
+      "art": "Time Wizard",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_destiny_overlord",
+      "name": "Destiny Overlord",
+      "description": "Once per turn, when your Destiny HERO monster is banished from your GY as a cost for its own card effect, return that exact face-up banished monster to your GY after resolution.\nOnce per Duel, after your Destiny Draw resolves successfully and draws cards, you can recover that exact Destiny Draw from your GY to your hand.\nFusion-exclusive bonus: Once per Duel, Fusion Summon Destiny End Dragoon from your Extra Deck by Tributing 1 valid face-up Destiny HERO - Plasma or Destiny HERO - Dogma you control as Fusion Material, without Polymerization or the other material.",
+      "fused_from": [
+        "relic_atlas_malicious_loop",
+        "relic_atlas_destiny_ledger"
+      ],
+      "art": "Dark Hole",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_hopes_toll",
+      "name": "Hope's Toll",
+      "price": 100,
+      "art": "Solemn Wishes",
+      "description": "Once per turn, when a face-up Utopia Xyz Monster you control negates an opponent’s attack with its own card effect, gain 600 LP.",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_onomat_spare",
+      "name": "Onomat Spare",
+      "price": 120,
+      "art": "The Warrior Returning Alive",
+      "description": "Once per turn, after your Utopia Xyz Monster detaches an Onomat monster as a cost for its own card effect, recover that exact Main Deck material from your GY to your hand, if available.",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_hopes_last_stand",
+      "name": "Hope's Last Stand",
+      "price": 140,
+      "art": "Swords of Revealing Light",
+      "description": "Once per Duel, when your Number 39: Utopia would destroy itself with its own effect after being attacked with no materials, prevent that destruction and attach 1 of your eligible Onomat monsters from your GY to it as material, if available.",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_zw_repair_kit",
+      "name": "ZW Repair Kit",
+      "price": 110,
+      "art": "Rare Metalmorph",
+      "description": "Once per turn, when an opponent’s card effect destroys a ZW Main Deck monster equipped to your Utopia, recover that exact destroyed ZW card from your GY to your hand if the Utopia survives.",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_galaxy_reentry",
+      "name": "Galaxy Reentry",
+      "price": 110,
+      "art": "A Feather of the Phoenix",
+      "description": "Once per turn, when your Galaxy-Eyes Photon Dragon returns face-up to your field from temporary banishment caused by its own effect, gain 800 LP.",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_galaxy_mass_driver",
+      "name": "Galaxy Mass Driver",
+      "price": 135,
+      "art": "Dragon's Gunfire",
+      "description": "When your Galaxy-Eyes Photon Dragon temporarily banishes an opposing Xyz Monster with its own battle effect, inflict 300 damage per material that monster had before removal, up to 1200 per turn.",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_photon_railgun",
+      "name": "Photon Railgun",
+      "price": 120,
+      "art": "Limiter Removal",
+      "description": "Your face-up Photon or Galaxy Xyz Monsters gain 200 ATK for each attached material, up to 1000.",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_stellar_supply",
+      "name": "Stellar Supply",
+      "price": 130,
+      "art": "The Flute of Summoning Dragon",
+      "description": "Once per turn, when the opponent destroys your Photon or Galaxy Xyz Monster, recover 1 of its actual former Photon or Galaxy Main Deck monster materials from your GY to your hand, if available.",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_utopic_alliance",
+      "name": "Utopic Alliance",
+      "description": "Once per turn, when a face-up Utopia Xyz Monster you control negates an opponent’s attack with its own card effect, gain 600 LP.\nOnce per turn, after your Utopia Xyz Monster detaches an Onomat monster as a cost for its own card effect, recover that exact Main Deck material from your GY to your hand, if available.",
+      "fused_from": [
+        "relic_atlas_hopes_toll",
+        "relic_atlas_onomat_spare"
+      ],
+      "art": "United We Stand",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_utopic_ascension",
+      "name": "Utopic Ascension",
+      "description": "Once per Duel, when your Number 39: Utopia would destroy itself with its own effect after being attacked with no materials, prevent that destruction and attach 1 of your eligible Onomat monsters from your GY to it as material, if available.\nOnce per turn, when an opponent’s card effect destroys a ZW Main Deck monster equipped to your Utopia, recover that exact destroyed ZW card from your GY to your hand if the Utopia survives.\nFusion-exclusive bonus: Once per Duel, Xyz Summon Number 39: Utopia from your Extra Deck using just 1 valid face-up Level 4 Onomat monster you control as Xyz Material.",
+      "fused_from": [
+        "relic_atlas_hopes_last_stand",
+        "relic_atlas_zw_repair_kit"
+      ],
+      "art": "Shine Palace",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_photon_arsenal",
+      "name": "Photon Arsenal",
+      "description": "Your face-up Photon or Galaxy Xyz Monsters gain 200 ATK for each attached material, up to 1000.\nOnce per turn, when the opponent destroys your Photon or Galaxy Xyz Monster, recover 1 of its actual former Photon or Galaxy Main Deck monster materials from your GY to your hand, if available.",
+      "fused_from": [
+        "relic_atlas_photon_railgun",
+        "relic_atlas_stellar_supply"
+      ],
+      "art": "Machine Conversion Factory",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_galaxy_overdrive",
+      "name": "Galaxy Overdrive",
+      "description": "Once per turn, when your Galaxy-Eyes Photon Dragon returns face-up to your field from temporary banishment caused by its own effect, gain 800 LP.\nWhen your Galaxy-Eyes Photon Dragon temporarily banishes an opposing Xyz Monster with its own battle effect, inflict 300 damage per material that monster had before removal, up to 1200 per turn.\nFusion-exclusive bonus: Once per Duel, Xyz Summon a supported Rank 8 Galaxy-Eyes Xyz Monster from your Extra Deck using only 1 valid face-up Level 8 Galaxy-Eyes Photon Dragon you control as Xyz Material.",
+      "fused_from": [
+        "relic_atlas_galaxy_reentry",
+        "relic_atlas_galaxy_mass_driver"
+      ],
+      "art": "Burst Stream of Destruction",
       "tag": "other"
     }
   ]

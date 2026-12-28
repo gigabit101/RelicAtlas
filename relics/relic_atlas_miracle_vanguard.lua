@@ -106,3 +106,67 @@ do
  Duel.RegisterEffect(f,0)
  end
 end
+
+-- Relic Atlas: Miracle Vanguard (fusion-exclusive bonus).
+do
+ local D=(_G and _G.Duel) or Duel
+ if Duel.GetFlagEffect(0,0x52414B0C)==0 then
+  Duel.RegisterFlagEffect(0,0x52414B0C,0,0,1)
+  local used=false
+  local pending=nil
+  local function register(code,operation)
+   local e=Effect.GlobalEffect()
+   e:SetType(EFFECT_TYPE_FIELD|EFFECT_TYPE_CONTINUOUS)
+   e:SetCode(code)
+   e:SetOperation(operation)
+   Duel.RegisterEffect(e,0)
+  end
+  register(EVENT_SPSUMMON_SUCCESS,function(e,tp,eg,ep,ev,re)
+   if used or pending or not re or not re:IsHasType(EFFECT_TYPE_ACTIVATE) then return end
+   local spell=re:GetHandler()
+   if not spell or spell:GetOriginalCode()~=45906428 or not spell:IsSpell() or not spell:IsOwner(tp) then return end
+   if not spell:IsLocation(LOCATION_SZONE|LOCATION_GRAVE) then return end
+   for c in eg:Iter() do
+    if c:IsSummonPlayer(tp) and c:IsSummonType(SUMMON_TYPE_FUSION) and c:IsType(TYPE_FUSION)
+       and c:IsSetCard(0x3008) and c:GetReasonEffect()==re then
+     -- CardID follows one physical copy. FieldID changes when it moves zones.
+     pending={card=spell,id=spell:GetCardID(),field=spell:GetFieldID(),grave=spell:IsLocation(LOCATION_GRAVE)}
+     return
+    end
+   end
+  end)
+  register(EVENT_MOVE,function(e,tp,eg)
+   if not pending or not eg then return end
+   for c in eg:Iter() do
+    if c==pending.card and c:GetCardID()==pending.id then
+     if not pending.grave and c:IsLocation(LOCATION_GRAVE) and c:IsPreviousLocation(LOCATION_SZONE)
+        and c:IsPreviousControler(tp) and c:IsOwner(tp) and c:IsReason(REASON_RULE) then
+      -- Normal spell cleanup after this activation; remember the exact grave instance.
+      pending.grave=true
+      pending.field=c:GetFieldID()
+     elseif not pending.grave or not c:IsLocation(LOCATION_GRAVE) or c:GetFieldID()~=pending.field then
+      pending=nil
+     end
+     return
+    end
+   end
+  end)
+  register(EVENT_CHAIN_END,function(e,tp)
+   local claim=pending
+   pending=nil
+   if used or not claim or not claim.grave then return end
+   local c=claim.card
+   if c:GetCardID()~=claim.id or c:GetFieldID()~=claim.field or not c:IsOwner(tp)
+      or not c:IsLocation(LOCATION_GRAVE) or not c:IsAbleToHand() then return end
+   Relic.Show()
+   D.Hint(HINT_SELECTMSG,tp,HINTMSG_ATOHAND)
+   local chosen=Group.FromCards(c):Select(tp,0,1,nil):GetFirst()
+   if not chosen then return end
+   if D.SendtoHand(chosen,tp,REASON_EFFECT)>0 and chosen:IsLocation(LOCATION_HAND) and chosen:IsOwner(tp) then
+    used=true
+    Relic.Flash()
+    D.ConfirmCards(1-tp,chosen)
+   end
+  end)
+ end
+end

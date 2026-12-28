@@ -72,3 +72,62 @@ do
   Duel.RegisterEffect(e,0)
  end
 end
+
+-- Exclusive Guardian of Hero City bonus.
+do
+ local guard=0x52414B0D
+ if Duel.GetFlagEffect(0,guard)==0 then
+  Duel.RegisterFlagEffect(0,guard,0,0,1)
+  local D=(_G and _G.Duel) or Duel
+  local used=false
+  local protectedEffect,protectedLink=nil,nil
+  local function city(tp)
+   local c=D.GetFieldCard(tp,LOCATION_FZONE,0)
+   return c and c:IsFaceup() and c:IsCode(63035430,47596607) and not c:IsDisabled()
+  end
+  local function eligible(c,tp,re)
+   return c:IsFaceup() and c:IsControler(tp) and c:IsLocation(LOCATION_MZONE)
+    and c:IsMonster() and c:IsSetCard(0x3008)
+    and c:IsReason(REASON_EFFECT) and not c:IsReason(REASON_REPLACE|REASON_BATTLE)
+    and c:GetReasonPlayer()==1-tp and c:GetReasonEffect()==re
+  end
+  local e=Effect.GlobalEffect()
+  e:SetType(EFFECT_TYPE_FIELD|EFFECT_TYPE_CONTINUOUS)
+  e:SetCode(EFFECT_DESTROY_REPLACE)
+  e:SetTarget(function(e,tp,eg,ep,ev,re,r,rp,chk)
+   local opponent=1-tp
+   if not re or rp~=opponent then return false end
+   local same=protectedEffect==re and protectedLink==D.GetCurrentChain()
+   if not same and (used or not city(tp)) then return false end
+   if not eg:IsExists(eligible,1,nil,tp,re) then return false end
+   if chk==0 then return true end
+   if not used then
+    used=true
+    protectedEffect,protectedLink=re,D.GetCurrentChain()
+    Relic.Flash()
+   end
+   return true
+  end)
+  e:SetValue(function(e,c)
+   return protectedEffect and eligible(c,e:GetHandlerPlayer(),protectedEffect)
+  end)
+  e:SetOperation(function()
+   if protectedLink==0 then protectedEffect,protectedLink=nil,nil end
+  end)
+  Duel.RegisterEffect(e,0)
+  local f=Effect.GlobalEffect()
+  f:SetType(EFFECT_TYPE_FIELD|EFFECT_TYPE_CONTINUOUS)
+  f:SetCode(EVENT_CHAIN_END)
+  f:SetOperation(function()
+   protectedEffect,protectedLink=nil,nil
+  end)
+  Duel.RegisterEffect(f,0)
+  local done=Effect.GlobalEffect()
+  done:SetType(EFFECT_TYPE_FIELD|EFFECT_TYPE_CONTINUOUS)
+  done:SetCode(EVENT_CHAIN_SOLVED)
+  done:SetOperation(function(e,tp,eg,ep,ev,re)
+   if protectedEffect==re then protectedEffect,protectedLink=nil,nil end
+  end)
+  Duel.RegisterEffect(done,0)
+ end
+end

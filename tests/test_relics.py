@@ -12,20 +12,20 @@ contracts = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(contracts)
 rows = json.loads((ROOT / "relics.json").read_text(encoding="utf-8"))["add"]
 keys = {r["key"] for r in rows}
-assert len(rows) == len(keys) == 153
-assert len({r["name"].casefold() for r in rows}) == 153
+assert len(rows) == len(keys) == 213
+assert len({r["name"].casefold() for r in rows}) == 213
 bases = {r["key"] for r in rows if not r.get("fused_from")}
 fused = [r for r in rows if r.get("fused_from")]
-assert len(bases) == 102 and len(fused) == 51
+assert len(bases) == 142 and len(fused) == 71
 assert all(len(r["fused_from"]) == (3 if r["key"] in {"relic_atlas_life_eternal","relic_atlas_grand_tactical_grimoire"} else 2) and set(r["fused_from"]) <= keys for r in fused)
-assert len({p for r in fused for p in r["fused_from"]}) == 104
+assert len({p for r in fused for p in r["fused_from"]}) == 144
 assert all(k.startswith(contracts.PREFIX) or k == "dimensional_vault" for k in keys)
 assert {"relic_atlas_" + k for k in contracts.BOUNTIES} <= bases
 weights = json.loads((ROOT / "weights.json").read_text(encoding="utf-8"))["relics"]
 assert set(weights) == bases and all(w["weight"] > 0 for w in weights.values())
 lua_keys = {p.stem for p in (ROOT / "relics").glob("*.lua")}
-assert len(lua_keys) == 116 and lua_keys <= keys
-assert len(lua_keys & bases) == 77
+assert len(lua_keys) == 176 and lua_keys <= keys
+assert len(lua_keys & bases) == 117
 assert bases - lua_keys == {"relic_atlas_" + key for key in contracts.BOUNTIES} | {"dimensional_vault","relic_atlas_pocket_dimension","relic_atlas_astral_repository","relic_atlas_void_codex","relic_atlas_fusion_foundry","relic_atlas_window_shopper","relic_atlas_vitality_crystal","relic_atlas_heart_reservoir","relic_atlas_eternal_heart"}
 # Every new paired fusion contains exactly its two guarded base effects.
 for recipe in ("sovereigns_guard", "arcane_engine", "last_bastion", "eternal_seal"):
@@ -119,6 +119,39 @@ print("Solo, Tag host-only and disabled-reward cases passed")
 spec = importlib.util.spec_from_file_location("capacity", ROOT / "code" / "python" / "hooks.py")
 capacity = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(capacity)
+
+# Every archetype gate receives the same relative priority; no other relic or fusion does.
+priority = json.loads((ROOT / "weights.json").read_text(encoding="utf-8"))["categories"]["relic_atlas_archetype_priority"]
+archetype_keys = set().union(*(v for k, v in vars(capacity).items() if k.endswith("_RELICS") and isinstance(v, set)))
+assert set(priority["relics"]) == archetype_keys | {"relic_atlas_dark_metamorphosis"}
+assert len(priority["relics"]) == 55 and priority["multiplier"] == 250
+assert set(priority["relics"]) <= bases
+assert weights["relic_atlas_heroic_rescue"]["weight"] < weights["relic_atlas_skyscraper_blueprint"]["weight"]
+assert "relic_atlas_quick_attack" not in priority["relics"]
+# Dark Metamorphosis requires a selected legal target and plausible material in one deck.
+dark_cards = {86165817: {"id": 86165817, "data": {"type": 0x41}},
+              1234: {"id": 1234, "data": {"type": 1, "level": 5}},
+              1235: {"id": 1235, "data": {"type": 1, "level": 4}},
+              13293158: {"id": 13293158, "data": {"type": 0x41}},
+              21844576: {"id": 21844576, "data": {"type": 1, "level": 3}}}
+def dark_deck(*ids):
+    return {"pool": list(ids), "selected": list(range(len(ids)))}
+dark_key = "relic_atlas_dark_metamorphosis"
+with patch.dict(sys.modules, {"campaign": SimpleNamespace(BY_ID=dark_cards),
+                             "relic_affinity": SimpleNamespace(team=lambda r: [r])}):
+    assert capacity.on_relic_allowed(dark_deck(86165817, 1234), dark_key)
+    assert capacity.on_relic_allowed(dark_deck(13293158, 21844576), dark_key)
+    assert not capacity.on_relic_allowed(dark_deck(86165817, 1235), dark_key)
+    assert not capacity.on_relic_allowed(dark_deck(86165817), dark_key)
+    assert not capacity.on_relic_allowed(dark_deck(1234), dark_key)
+    assert not capacity.on_relic_allowed({"pool": [86165817, 1234], "selected": [1]}, dark_key)
+with patch.dict(sys.modules, {"campaign": SimpleNamespace(BY_ID=dark_cards),
+                             "relic_affinity": SimpleNamespace(team=lambda r: [r, dark_deck(86165817)])}):
+    assert not capacity.on_relic_allowed(dark_deck(1234), dark_key)
+with patch.dict(sys.modules, {"campaign": SimpleNamespace(BY_ID=dark_cards),
+                             "relic_affinity": SimpleNamespace(team=lambda r: [r, dark_deck(86165817, 1234)])}):
+    assert capacity.on_relic_allowed(dark_deck(1235), dark_key)
+print("Archetype priority and Dark Metamorphosis deck gating passed")
 recipes = {r["key"]: r["fused_from"] for r in fused}
 def have(owned,key):
     return key in owned or any(key in pieces and have(owned, f) for f,pieces in recipes.items())
@@ -189,8 +222,12 @@ with patch.dict(sys.modules, {'campaign': SimpleNamespace(BY_ID=hero_cards),
 for recipe in ('elemental_unity', 'miracle_vanguard', 'guardian_of_hero_city'):
     row = next(r for r in fused if r['key']=='relic_atlas_'+recipe)
     actual = (ROOT/'relics'/(row['key']+'.lua')).read_text(encoding='utf-8').strip()
-    assert actual == '\n\n'.join((ROOT/'relics'/(k+'.lua')).read_text(encoding='utf-8').strip() for k in row['fused_from'])
-print('HERO shop gating, Tag eligibility and three fusion recipes passed')
+    pair = '\n\n'.join((ROOT/'relics'/(k+'.lua')).read_text(encoding='utf-8').strip() for k in row['fused_from'])
+    assert actual.startswith(pair+'\n\n'), recipe
+    guard={'elemental_unity':'0x52414B0B','miracle_vanguard':'0x52414B0C','guardian_of_hero_city':'0x52414B0D'}[recipe]
+    assert guard.casefold() in actual[len(pair):].casefold(), recipe
+    assert [p.stem for p in (ROOT/'relics').glob('*.lua') if guard.casefold() in p.read_text(encoding='utf-8').casefold()] == [row['key']], recipe
+print('HERO shop gating, Tag eligibility and three fusion-exclusive upgrade recipes passed')
 
 
 # Printed Blackwing, Synchron, Junk set codes; no unrelated HERO/Warrior/Dragon match.
@@ -240,3 +277,257 @@ for recipe in ('midnight_squadron','storm_patrol','turbo_workshop','stardust_mec
     actual = (ROOT/'relics'/(row['key']+'.lua')).read_text(encoding='utf-8').strip()
     assert actual == '\n\n'.join((ROOT/'relics'/(k+'.lua')).read_text(encoding='utf-8').strip() for k in row['fused_from'])
 print('Blackwing and Synchron/Junk selected-deck, subset, Tag and four fusion tests passed')
+
+
+# The Rose Dragon and RDA subsets are intentionally narrower than base Rose/Archfiend.
+def archetype_card(cid, sets, kind, race=0, attr=0):
+    return {'id':cid, 'data':{'setcodes':sets,'type':kind,'race':race,'attribute':attr}}
+black_rose=archetype_card(73580471,[0x1123],0x2021,0x2000,4)
+moonlight=archetype_card(33698022,[0x123],0x2021,0x2000,16)
+plant=archetype_card(11747708,[],0x1021,0x400,8)
+red_rose=archetype_card(26118970,[0x1123],0x1021,0x2000,32)
+rda=archetype_card(70902743,[0x1045],0x2021,0x2000,32)
+abyss=archetype_card(9753964,[0x1045,117],0x2021,0x2000,32)
+resonator=archetype_card(97021916,[0x57],0x1021,8,32)
+call=archetype_card(23008320,[0x57],2)
+archfiend=archetype_card(5,[0x45],0x21,8,32)
+cards={c['id']:c for c in [black_rose,moonlight,plant,red_rose,rda,abyss,resonator,call,archfiend]}
+def themed_deck(*cs):
+    return {'pool':list(cards),'selected':[list(cards).index(c['id']) for c in cs],'history_mode':'tag'}
+akiza=themed_deck(black_rose,plant,red_rose)
+jack=themed_deck(rda,abyss,resonator,call)
+generic=themed_deck(moonlight,plant,archfiend)
+assert capacity._is_set(black_rose,0x1123) and not capacity._is_set(moonlight,0x1123)
+assert capacity._is_set(rda,0x1045) and not capacity._is_set(archfiend,0x1045)
+with patch.dict(sys.modules,{'campaign':SimpleNamespace(BY_ID=cards),
+                            'relic_affinity':SimpleNamespace(team=lambda r:[r])}):
+    for key in capacity.ROSE_RELICS:
+        assert capacity.on_relic_allowed(akiza,key),key
+        assert not capacity.on_relic_allowed(jack,key),key
+        assert not capacity.on_relic_allowed(generic,key),key
+    for key in capacity.RESONATOR_RELICS:
+        assert capacity.on_relic_allowed(jack,key),key
+        assert not capacity.on_relic_allowed(akiza,key),key
+        assert not capacity.on_relic_allowed(generic,key),key
+    assert not capacity.on_relic_allowed(themed_deck(black_rose,red_rose),'relic_atlas_thorned_sanctuary')
+    assert not capacity.on_relic_allowed(themed_deck(black_rose,red_rose),'relic_atlas_botanical_bridge')
+    assert not capacity.on_relic_allowed(themed_deck(rda,abyss,resonator),'relic_atlas_crimson_resonance')
+    assert not capacity.on_relic_allowed(themed_deck(rda,resonator,call),'relic_atlas_scarlet_reassembly')
+with patch.dict(sys.modules,{'campaign':SimpleNamespace(BY_ID=cards),
+                            'relic_affinity':SimpleNamespace(team=lambda r:[r,jack])}):
+    assert all(capacity.on_relic_allowed(akiza,k) for k in capacity.ROSE_RELICS | capacity.RESONATOR_RELICS)
+for recipe in ('eternal_rose','thorn_garden','crimson_sovereign','archfiend_ascension'):
+    row=next(r for r in fused if r['key']=='relic_atlas_'+recipe)
+    actual=(ROOT/'relics'/(row['key']+'.lua')).read_text(encoding='utf-8').strip()
+    pair='\n\n'.join((ROOT/'relics'/(k+'.lua')).read_text(encoding='utf-8').strip() for k in row['fused_from'])
+    if recipe in ('thorn_garden','archfiend_ascension'):
+        assert actual.startswith(pair+'\n\n'),recipe
+        guard={'thorn_garden':'0x52414A09','archfiend_ascension':'0x52414A0A'}[recipe]
+        assert guard.casefold() in actual[len(pair):].casefold(),recipe
+        assert [p.stem for p in (ROOT/'relics').glob('*.lua') if guard.casefold() in p.read_text(encoding='utf-8').casefold()] == [row['key']],recipe
+    else:
+        assert actual==pair,recipe
+assert 'relic_atlas_rose_apocalypse' not in keys and 'relic_atlas_crimson_overdrive' not in keys
+print('Rose and Resonator subset/shop gates and fusion-exclusive bonuses passed')
+
+
+# GX card-family gates: actual Cyber Fusions without Cyber Dragon's subset and exact Crystal/Ultimate subsets.
+def gx_card(cid, sets, kind, race=0, alias=0):
+    return {'id':cid, 'data':{'setcodes':sets,'type':kind,'race':race,'alias':alias}}
+cyber= gx_card(70095154,[0x1093],33,32)
+end= gx_card(1546123,[0x93],97,32)
+chimeratech= gx_card(64599569,[],97,32)
+cyberdark= gx_card(20,[0x4093],97,32)
+power= gx_card(37630732,[],2)
+sapphire= gx_card(7093411,[0x1034],33,16384)
+ruby= gx_card(32710364,[0x1034],33,4)
+topaz= gx_card(95600067,[0x1034],33,16384)
+sapphire_alt= gx_card(7093412,[0x1034],33,16384,7093411)
+rainbow= gx_card(79856792,[0x2034],0x2000021,8192)
+cards={c['id']:c for c in [cyber,end,chimeratech,cyberdark,power,sapphire,ruby,topaz,sapphire_alt,rainbow]}
+def gx_deck(*cs):
+    return {'pool':list(cards),'selected':[list(cards).index(c['id']) for c in cs],'history_mode':'tag'}
+zane=gx_deck(cyber,end,chimeratech,power)
+jesse=gx_deck(sapphire,ruby,topaz,rainbow)
+assert capacity._cyber_fusion(end) and capacity._cyber_fusion(chimeratech)
+assert not capacity._cyber_fusion(cyberdark)
+assert capacity._is_set(sapphire,0x1034) and not capacity._is_set(rainbow,0x1034)
+with patch.dict(sys.modules,{'campaign':SimpleNamespace(BY_ID=cards),
+                            'relic_affinity':SimpleNamespace(team=lambda r:[r])}):
+    for key in capacity.CYBER_RELICS:
+        assert capacity.on_relic_allowed(zane,key)
+        assert not capacity.on_relic_allowed(jesse,key)
+    for key in capacity.CRYSTAL_RELICS:
+        assert capacity.on_relic_allowed(jesse,key)
+        assert not capacity.on_relic_allowed(zane,key)
+    assert not capacity.on_relic_allowed(gx_deck(cyber,end),'relic_atlas_reactor_insulation')
+    assert not capacity.on_relic_allowed(gx_deck(cyber,cyberdark,power),'relic_atlas_core_alignment')
+    assert not capacity.on_relic_allowed(gx_deck(sapphire,ruby,sapphire_alt),'relic_atlas_prismatic_dividend')
+    assert not capacity.on_relic_allowed(gx_deck(sapphire,ruby,topaz),'relic_atlas_rainbow_prism')
+with patch.dict(sys.modules,{'campaign':SimpleNamespace(BY_ID=cards),
+                            'relic_affinity':SimpleNamespace(team=lambda r:[r,jesse])}):
+    assert all(capacity.on_relic_allowed(zane,k) for k in capacity.CRYSTAL_RELICS | capacity.CYBER_RELICS)
+for recipe in ('cybernetic_core','cyber_overdrive','gemstone_treasury','rainbow_ascension'):
+    row=next(r for r in fused if r['key']=='relic_atlas_'+recipe)
+    actual=(ROOT/'relics'/(row['key']+'.lua')).read_text(encoding='utf-8').strip()
+    pair='\n\n'.join((ROOT/'relics'/(k+'.lua')).read_text(encoding='utf-8').strip() for k in row['fused_from'])
+    if recipe in ('cyber_overdrive','rainbow_ascension'):
+        assert actual.startswith(pair+'\n\n'),recipe
+        guard={'cyber_overdrive':'0x52414B09','rainbow_ascension':'0x52414B0A'}[recipe]
+        assert guard.casefold() in actual[len(pair):].casefold(),recipe
+        assert [p.stem for p in (ROOT/'relics').glob('*.lua') if guard.casefold() in p.read_text(encoding='utf-8').casefold()] == [row['key']],recipe
+    else:
+        assert actual==pair,recipe
+print('Cyber and Crystal Beast shop gates and exclusive fusion bonuses passed')
+
+
+# Classic family gates use exact original names and supporting cards, not broad Dragon/Spellcaster counts.
+def classic_card(cid, sets, kind, attr=0,level=0,alias=0):
+    return {'id':cid,'data':{'setcodes':sets,'type':kind,'attribute':attr,'level':level,'alias':alias}}
+blue_white=classic_card(89631139,[0xdd],17,16,8)
+white_alt=classic_card(89631140,[0xdd],17,16,8,89631139)
+stone=classic_card(79814787,[],0x1021,16,1)
+spirit=classic_card(59822133,[0xdd],0x2021,16,9)
+dm=classic_card(46986414,[0x10a2],17,32,7)
+dmg=classic_card(38033121,[0x30a2],33,32,6)
+circle=classic_card(47222536,[0x6e],0x20002)
+soul=classic_card(48680970,[],0x20004)
+generic=classic_card(123,[],33,16,4)
+cards={c['id']:c for c in [blue_white,white_alt,stone,spirit,dm,dmg,circle,soul,generic]}
+def classic_deck(*cs):
+    return {'pool':list(cards),'selected':[list(cards).index(c['id']) for c in cs],'history_mode':'tag'}
+kaiba=classic_deck(blue_white,stone,spirit)
+yugi=classic_deck(dm,dmg,circle,soul)
+with patch.dict(sys.modules,{'campaign':SimpleNamespace(BY_ID=cards),
+                            'relic_affinity':SimpleNamespace(team=lambda r:[r])}):
+    for key in capacity.BLUE_EYES_RELICS:
+        assert capacity.on_relic_allowed(kaiba,key),key
+        assert not capacity.on_relic_allowed(yugi,key),key
+    for key in capacity.DARK_MAGICIAN_RELICS:
+        assert capacity.on_relic_allowed(yugi,key),key
+        assert not capacity.on_relic_allowed(kaiba,key),key
+    assert capacity.on_relic_allowed(classic_deck(white_alt),'relic_atlas_ivory_restoration')
+    assert not capacity.on_relic_allowed(classic_deck(stone,spirit),'relic_atlas_white_bolt_seal')
+    assert not capacity.on_relic_allowed(classic_deck(blue_white,spirit),'relic_atlas_ascendant_stone')
+    assert not capacity.on_relic_allowed(classic_deck(blue_white,generic),'relic_atlas_ancient_stone_guard')
+    assert not capacity.on_relic_allowed(classic_deck(dm,dmg,soul),'relic_atlas_circle_of_dusk')
+    assert not capacity.on_relic_allowed(classic_deck(dm,dmg,circle),'relic_atlas_eternal_guard')
+    assert not capacity.on_relic_allowed(classic_deck(dm,dmg,circle),'relic_atlas_arcane_relay')
+    assert not capacity.on_relic_allowed(classic_deck(dm,circle,soul),'relic_atlas_magicians_counterseal')
+with patch.dict(sys.modules,{'campaign':SimpleNamespace(BY_ID=cards),
+                            'relic_affinity':SimpleNamespace(team=lambda r:[r,yugi])}):
+    assert all(capacity.on_relic_allowed(kaiba,k) for k in capacity.BLUE_EYES_RELICS | capacity.DARK_MAGICIAN_RELICS)
+for recipe in ('ivory_ascendant','ultimate_white_lightning','eternal_grimoire','master_illusion'):
+    row=next(r for r in fused if r['key']=='relic_atlas_'+recipe)
+    actual=(ROOT/'relics'/(row['key']+'.lua')).read_text(encoding='utf-8').strip()
+    pair='\n\n'.join((ROOT/'relics'/(k+'.lua')).read_text(encoding='utf-8').strip() for k in row['fused_from'])
+    if recipe in ('ultimate_white_lightning','master_illusion'):
+        assert actual.startswith(pair+'\n\n'),recipe
+        guard={'ultimate_white_lightning':'0x52414C09','master_illusion':'0x52414C0A'}[recipe]
+        assert guard.casefold() in actual[len(pair):].casefold(),recipe
+        assert [p.stem for p in (ROOT/'relics').glob('*.lua') if guard.casefold() in p.read_text(encoding='utf-8').casefold()] == [row['key']],recipe
+    else:
+        assert actual==pair,recipe
+print('Blue-Eyes and Dark Magician gates and exclusive alternative Fusion procedures passed')
+
+
+# Ojama and Destiny HERO exact selected deck support.
+def ojama_card(cid,sets,kind,level=0):
+    return {'id':cid,'data':{'setcodes':sets,'type':kind,'level':level}}
+green=ojama_card(12482652,[0xf],17,2)
+yellow=ojama_card(42941100,[0xf],17,2)
+black=ojama_card(79335209,[0xf],17,2)
+king=ojama_card(90140980,[0xf],97,6)
+knight=ojama_card(40391316,[0xf],97,5)
+magic=ojama_card(24643836,[0xf],2)
+plasma=ojama_card(83965310,[0xc008],33,8)
+malicious=ojama_card(9411399,[0xc008],33,6)
+dogma=ojama_card(17132130,[0xc008],33,8)
+clock=ojama_card(75041269,[],0x80002)
+destiny_draw=ojama_card(45809008,[],2)
+hero=ojama_card(21844576,[0x3008],17,3)
+evil=ojama_card(13293158,[0x6008],97,8)
+cards={c['id']:c for c in [green,yellow,black,king,knight,magic,plasma,malicious,dogma,clock,destiny_draw,hero,evil]}
+def gx2_deck(*cs):
+    return {'pool':list(cards),'selected':[list(cards).index(c['id']) for c in cs],'history_mode':'tag'}
+chazz=gx2_deck(green,yellow,black,king,knight,magic)
+aster=gx2_deck(plasma,malicious,dogma,clock,destiny_draw)
+assert capacity._is_set(plasma,0xc008)
+assert not capacity._is_set(hero,0xc008) and not capacity._is_set(evil,0xc008)
+with patch.dict(sys.modules,{'campaign':SimpleNamespace(BY_ID=cards),
+                            'relic_affinity':SimpleNamespace(team=lambda r:[r])}):
+    for key in capacity.OJAMA_RELICS:
+        assert capacity.on_relic_allowed(chazz,key),key
+        assert not capacity.on_relic_allowed(aster,key),key
+    for key in capacity.DESTINY_RELICS:
+        assert capacity.on_relic_allowed(aster,key),key
+        assert not capacity.on_relic_allowed(chazz,key),key
+        assert not capacity.on_relic_allowed(gx2_deck(hero,evil,clock,destiny_draw),key),key
+    assert not capacity.on_relic_allowed(gx2_deck(green,yellow,king,magic),'relic_atlas_ojamagic_recycling')
+    assert not capacity.on_relic_allowed(gx2_deck(green,yellow,black,magic),'relic_atlas_eviction_notice')
+    assert not capacity.on_relic_allowed(gx2_deck(plasma,malicious,dogma),'relic_atlas_clockwork_fate')
+    assert not capacity.on_relic_allowed(gx2_deck(plasma,malicious,dogma,clock),'relic_atlas_destiny_ledger')
+with patch.dict(sys.modules,{'campaign':SimpleNamespace(BY_ID=cards),
+                            'relic_affinity':SimpleNamespace(team=lambda r:[r,aster])}):
+    assert all(capacity.on_relic_allowed(chazz,k) for k in capacity.OJAMA_RELICS | capacity.DESTINY_RELICS)
+for recipe in ('ojama_neighborhood','ojama_royal_decree','clockwork_covenant','destiny_overlord'):
+    row=next(r for r in fused if r['key']=='relic_atlas_'+recipe)
+    actual=(ROOT/'relics'/(row['key']+'.lua')).read_text(encoding='utf-8').strip()
+    pair='\n\n'.join((ROOT/'relics'/(k+'.lua')).read_text(encoding='utf-8').strip() for k in row['fused_from'])
+    if recipe!='clockwork_covenant':
+        assert actual.startswith(pair+'\n\n'),recipe
+        guard={'ojama_neighborhood':'0x52414D0A','ojama_royal_decree':'0x52414D09','destiny_overlord':'0x52414D0B'}[recipe]
+        assert guard.casefold() in actual[len(pair):].casefold(),recipe
+        assert [p.stem for p in (ROOT/'relics').glob('*.lua') if guard.casefold() in p.read_text(encoding='utf-8').casefold()] == [row['key']],recipe
+    else:
+        assert actual==pair,recipe
+print('Ojama and Destiny HERO gates and exclusive lock/summon bonuses passed')
+
+
+# Xyz-specific deck gates: Utopia and Galaxy are not generic Xyz/Number cards.
+def xyz_card(cid,sets,kind,level=0):
+    return {'id':cid,'data':{'setcodes':sets,'type':kind,'level':level}}
+gagaga=xyz_card(26082117,[0x54],33,4)
+gogogo=xyz_card(62476815,[0x59],33,4)
+zw=xyz_card(76080032,[0x107e],33,4)
+utopia=xyz_card(84013237,[0x107f,0x48],0x800021,4)
+beyond=xyz_card(21521304,[0x7f,0x48],0x800021,6)
+photon=xyz_card(93717133,[0x107b,0x55],33,8)
+galaxy=xyz_card(98555327,[0x7b],33,4)
+prime=xyz_card(31801517,[0x107b,0x48,0x55],0x800021,8)
+generic=xyz_card(123,[0x48],0x800021,4)
+cards={c['id']:c for c in [gagaga,gogogo,zw,utopia,beyond,photon,galaxy,prime,generic]}
+def xyz_deck(*cs):
+    return {'pool':list(cards),'selected':[list(cards).index(c['id']) for c in cs],'history_mode':'tag'}
+yuma=xyz_deck(gagaga,gogogo,zw,utopia)
+kite=xyz_deck(photon,galaxy,prime)
+assert capacity._utopia(utopia) and capacity._utopia(beyond)
+assert not capacity._utopia(generic) and not capacity._photon_galaxy(generic)
+with patch.dict(sys.modules,{'campaign':SimpleNamespace(BY_ID=cards),
+                            'relic_affinity':SimpleNamespace(team=lambda r:[r])}):
+    for key in capacity.UTOPIA_RELICS:
+        assert capacity.on_relic_allowed(yuma,key),key
+        assert not capacity.on_relic_allowed(kite,key),key
+    for key in capacity.GALAXY_RELICS:
+        assert capacity.on_relic_allowed(kite,key),key
+        assert not capacity.on_relic_allowed(yuma,key),key
+    assert not capacity.on_relic_allowed(xyz_deck(beyond),'relic_atlas_hopes_last_stand')
+    assert not capacity.on_relic_allowed(xyz_deck(utopia,gogogo),'relic_atlas_zw_repair_kit')
+    assert not capacity.on_relic_allowed(xyz_deck(utopia,zw),'relic_atlas_onomat_spare')
+    assert not capacity.on_relic_allowed(xyz_deck(galaxy,prime),'relic_atlas_galaxy_reentry')
+    assert not capacity.on_relic_allowed(xyz_deck(photon,generic),'relic_atlas_photon_railgun')
+with patch.dict(sys.modules,{'campaign':SimpleNamespace(BY_ID=cards),
+                            'relic_affinity':SimpleNamespace(team=lambda r:[r,kite])}):
+    assert all(capacity.on_relic_allowed(yuma,k) for k in capacity.UTOPIA_RELICS | capacity.GALAXY_RELICS)
+for recipe in ('utopic_alliance','utopic_ascension','photon_arsenal','galaxy_overdrive'):
+    row=next(r for r in fused if r['key']=='relic_atlas_'+recipe)
+    actual=(ROOT/'relics'/(row['key']+'.lua')).read_text(encoding='utf-8').strip()
+    pair='\n\n'.join((ROOT/'relics'/(k+'.lua')).read_text(encoding='utf-8').strip() for k in row['fused_from'])
+    if recipe in ('utopic_ascension','galaxy_overdrive'):
+        assert actual.startswith(pair+'\n\n'),recipe
+        guard={'utopic_ascension':'0x52414E09','galaxy_overdrive':'0x52414E0A'}[recipe]
+        assert guard.casefold() in actual[len(pair):].casefold(),recipe
+        assert [p.stem for p in (ROOT/'relics').glob('*.lua') if guard.casefold() in p.read_text(encoding='utf-8').casefold()] == [row['key']],recipe
+    else:
+        assert actual==pair,recipe
+print('Utopia and Photon/Galaxy selected-deck gates and Xyz bonus exclusivity passed')
