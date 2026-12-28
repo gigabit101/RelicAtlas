@@ -1203,6 +1203,195 @@
       "price": 175,
       "art": "Dark Hole",
       "tag": "other"
+    },
+    {
+      "key": "relic_atlas_elemental_convergence",
+      "name": "Elemental Convergence",
+      "price": 120,
+      "art": "The A. Forces",
+      "description": "Your face-up Elemental HERO Fusion Monsters gain 200 ATK/DEF for each different original Attribute among your Elemental HERO monsters in your GY, up to 1200.",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_miracle_recycler",
+      "name": "Miracle Recycler",
+      "price": 130,
+      "art": "Fusion Gate",
+      "description": "Once per turn, after you successfully Fusion Summon using Miracle Fusion, return 1 of your face-up banished Elemental HERO monsters used as its Fusion Material to your GY, if available.",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_heroic_rescue",
+      "name": "Heroic Rescue",
+      "price": 150,
+      "art": "A Hero Emerges",
+      "description": "Once per Duel, when your Elemental HERO Fusion Monster is destroyed by the opponent, you can Special Summon 1 of your face-up banished Level 4 or lower Elemental HERO monsters.",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_united_elements",
+      "name": "United Elements",
+      "price": 110,
+      "art": "United We Stand",
+      "description": "After you Fusion Summon an Elemental HERO using materials with different original Attributes, it is protected from the first opposing card effect that targets it that turn.",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_skyscraper_blueprint",
+      "name": "Skyscraper Blueprint",
+      "price": 95,
+      "art": "The Warrior Returning Alive",
+      "description": "At the start of the Duel, add 1 Skyscraper or Skyscraper 2 - Hero City from your Deck to your hand, if available. Each Tag partner searches their own Deck.",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_heroic_intervention",
+      "name": "Heroic Intervention",
+      "price": 125,
+      "art": "Shift",
+      "description": "Once per turn, when the opponent attacks a face-up non-Fusion Elemental HERO you control, you can redirect the attack to an eligible face-up Elemental HERO Fusion Monster you control.",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_elemental_unity",
+      "name": "Elemental Unity",
+      "description": "Your face-up Elemental HERO Fusion Monsters gain 200 ATK/DEF for each different original Attribute among your Elemental HERO monsters in your GY, up to 1200.\nAfter you Fusion Summon an Elemental HERO using materials with different original Attributes, it is protected from the first opposing card effect that targets it that turn.",
+      "fused_from": [
+        "relic_atlas_elemental_convergence",
+        "relic_atlas_united_elements"
+      ],
+      "art": "United We Stand",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_miracle_vanguard",
+      "name": "Miracle Vanguard",
+      "description": "Once per turn, after you successfully Fusion Summon using Miracle Fusion, return 1 of your face-up banished Elemental HERO monsters used as its Fusion Material to your GY, if available.\nOnce per Duel, when your Elemental HERO Fusion Monster is destroyed by the opponent, you can Special Summon 1 of your face-up banished Level 4 or lower Elemental HERO monsters.",
+      "fused_from": [
+        "relic_atlas_miracle_recycler",
+        "relic_atlas_heroic_rescue"
+      ],
+      "art": "Monster Reborn",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_guardian_of_hero_city",
+      "name": "Guardian of Hero City",
+      "description": "At the start of the Duel, add 1 Skyscraper or Skyscraper 2 - Hero City from your Deck to your hand, if available. Each Tag partner searches their own Deck.\nOnce per turn, when the opponent attacks a face-up non-Fusion Elemental HERO you control, you can redirect the attack to an eligible face-up Elemental HERO Fusion Monster you control.",
+      "fused_from": [
+        "relic_atlas_skyscraper_blueprint",
+        "relic_atlas_heroic_intervention"
+      ],
+      "art": "The Warrior Returning Alive",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_midnight_formation",
+      "name": "Midnight Formation",
+      "price": 100,
+      "art": "Mystic Plasma Zone",
+      "description": "Your face-up Blackwing Synchro Monsters gain 200 ATK for each different original Blackwing monster name in your GY, up to 1200.",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_feather_recovery",
+      "name": "Feather Recovery",
+      "price": 110,
+      "art": "A Feather of the Phoenix",
+      "description": "Once per turn, when your Blackwing monster is banished as a cost for your card effect, gain 500 LP.",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_whirlwind_resurgence",
+      "name": "Whirlwind Resurgence",
+      "price": 130,
+      "art": "Dust Tornado",
+      "description": "Once per Duel, when an opponent's card effect destroys your Black Whirlwind, you can place it face-up in your Spell & Trap Zone from your GY, if you have space.",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_night_patrol",
+      "name": "Night Patrol",
+      "price": 115,
+      "art": "Black Pendant",
+      "description": "Once per turn, when your Blackwing Synchro Monster destroys an opposing monster by battle, you can change another eligible face-up Attack Position monster your opponent controls to Defense Position.",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_scrap_workshop",
+      "name": "Scrap Workshop",
+      "price": 120,
+      "art": "Spell Reproduction",
+      "description": "Once per turn, after you Synchro Summon using a Synchron monster as material, return 1 of your face-up banished non-Tuner monsters used as material for that Summon to your GY, if available.",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_overclocked_tuner",
+      "name": "Overclocked Tuner",
+      "price": 135,
+      "art": "Limiter Removal",
+      "description": "Once per turn, when you Normal Summon a Synchron Tuner, you can increase or decrease its Level by 1 until the End Phase (Levels 1 to 12).",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_stardust_sanctuary",
+      "name": "Stardust Sanctuary",
+      "price": 145,
+      "art": "Swords of Revealing Light",
+      "description": "Once per Duel, when your Stardust Dragon returns to the field through its own effect, draw 1 card if at least 2 cards remain in your Deck.",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_junkyard_armour",
+      "name": "Junkyard Armour",
+      "price": 100,
+      "art": "Metalmorph",
+      "description": "Your face-up Synchro Monsters that used a Junk monster as Synchro Material gain 300 ATK and 500 DEF while they remain face-up on the field.",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_midnight_squadron",
+      "name": "Midnight Squadron",
+      "description": "Your face-up Blackwing Synchro Monsters gain 200 ATK for each different original Blackwing monster name in your GY, up to 1200.\nOnce per turn, when your Blackwing monster is banished as a cost for your card effect, gain 500 LP.",
+      "fused_from": [
+        "relic_atlas_midnight_formation",
+        "relic_atlas_feather_recovery"
+      ],
+      "art": "Harpie's Feather Duster",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_storm_patrol",
+      "name": "Storm Patrol",
+      "description": "Once per Duel, when an opponent's card effect destroys your Black Whirlwind, you can place it face-up in your Spell & Trap Zone from your GY, if you have space.\nOnce per turn, when your Blackwing Synchro Monster destroys an opposing monster by battle, you can change another eligible face-up Attack Position monster your opponent controls to Defense Position.",
+      "fused_from": [
+        "relic_atlas_whirlwind_resurgence",
+        "relic_atlas_night_patrol"
+      ],
+      "art": "Tornado Wall",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_turbo_workshop",
+      "name": "Turbo Workshop",
+      "description": "Once per turn, after you Synchro Summon using a Synchron monster as material, return 1 of your face-up banished non-Tuner monsters used as material for that Summon to your GY, if available.\nOnce per turn, when you Normal Summon a Synchron Tuner, you can increase or decrease its Level by 1 until the End Phase (Levels 1 to 12).",
+      "fused_from": [
+        "relic_atlas_scrap_workshop",
+        "relic_atlas_overclocked_tuner"
+      ],
+      "art": "Machine Conversion Factory",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_stardust_mechanism",
+      "name": "Stardust Mechanism",
+      "description": "Once per Duel, when your Stardust Dragon returns to the field through its own effect, draw 1 card if at least 2 cards remain in your Deck.\nYour face-up Synchro Monsters that used a Junk monster as Synchro Material gain 300 ATK and 500 DEF while they remain face-up on the field.",
+      "fused_from": [
+        "relic_atlas_stardust_sanctuary",
+        "relic_atlas_junkyard_armour"
+      ],
+      "art": "The Warrior Returning Alive",
+      "tag": "other"
     }
   ]
 }

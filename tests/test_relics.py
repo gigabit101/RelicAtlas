@@ -12,20 +12,20 @@ contracts = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(contracts)
 rows = json.loads((ROOT / "relics.json").read_text(encoding="utf-8"))["add"]
 keys = {r["key"] for r in rows}
-assert len(rows) == len(keys) == 132
-assert len({r["name"].casefold() for r in rows}) == 132
+assert len(rows) == len(keys) == 153
+assert len({r["name"].casefold() for r in rows}) == 153
 bases = {r["key"] for r in rows if not r.get("fused_from")}
 fused = [r for r in rows if r.get("fused_from")]
-assert len(bases) == 88 and len(fused) == 44
+assert len(bases) == 102 and len(fused) == 51
 assert all(len(r["fused_from"]) == (3 if r["key"] in {"relic_atlas_life_eternal","relic_atlas_grand_tactical_grimoire"} else 2) and set(r["fused_from"]) <= keys for r in fused)
-assert len({p for r in fused for p in r["fused_from"]}) == 90
+assert len({p for r in fused for p in r["fused_from"]}) == 104
 assert all(k.startswith(contracts.PREFIX) or k == "dimensional_vault" for k in keys)
 assert {"relic_atlas_" + k for k in contracts.BOUNTIES} <= bases
 weights = json.loads((ROOT / "weights.json").read_text(encoding="utf-8"))["relics"]
 assert set(weights) == bases and all(w["weight"] > 0 for w in weights.values())
 lua_keys = {p.stem for p in (ROOT / "relics").glob("*.lua")}
-assert len(lua_keys) == 95 and lua_keys <= keys
-assert len(lua_keys & bases) == 63
+assert len(lua_keys) == 116 and lua_keys <= keys
+assert len(lua_keys & bases) == 77
 assert bases - lua_keys == {"relic_atlas_" + key for key in contracts.BOUNTIES} | {"dimensional_vault","relic_atlas_pocket_dimension","relic_atlas_astral_repository","relic_atlas_void_codex","relic_atlas_fusion_foundry","relic_atlas_window_shopper","relic_atlas_vitality_crystal","relic_atlas_heart_reservoir","relic_atlas_eternal_heart"}
 # Every new paired fusion contains exactly its two guarded base effects.
 for recipe in ("sovereigns_guard", "arcane_engine", "last_bastion", "eternal_seal"):
@@ -160,3 +160,83 @@ assert {int(code) for code in re.findall(r"\[(\d+)\]=function", dark)} == expect
 assert "se==proc" in dark and "original(e,se,sp,st,...)" in dark
 assert "used==D.GetTurnCount()" in dark and "c:SetMaterial(materials)" in dark
 print("Dark Metamorphosis recipe and scoped summon-condition coverage passed")
+
+
+# HERO shop eligibility uses selected cards, the real archetype subset, and same-deck support.
+hero_main = {'id': 21844576, 'data': {'type': 17, 'level': 3, 'setcodes': [0x3008]}}
+hero_fusion = {'id': 35809262, 'data': {'type': 65, 'level': 6, 'setcodes': [0x3008, 389]}}
+evil = {'id': 13293158, 'data': {'type': 65, 'level': 8, 'setcodes': [0x6008]}}
+hero_spell = {'id': 45906428, 'data': {'type': 2, 'setcodes': [70]}}
+city = {'id': 63035430, 'data': {'type': 0x80002, 'setcodes': [246]}}
+blue = {'id': 89631139, 'data': {'type': 17, 'level': 8, 'setcodes': [0xdd]}}
+hero_cards = {c['id']: c for c in [hero_main, hero_fusion, evil, hero_spell, city, blue]}
+all_hero = {'pool': list(hero_cards), 'selected': [0, 1, 3, 4], 'history_mode': 'tag'}
+no_hero = {'pool': list(hero_cards), 'selected': [2, 5], 'history_mode': 'tag'}
+assert capacity._hero(hero_main) and capacity._hero(hero_fusion)
+assert not capacity._hero(evil) and not capacity._hero(blue)
+with patch.dict(sys.modules, {'campaign': SimpleNamespace(BY_ID=hero_cards),
+                             'relic_affinity': SimpleNamespace(team=lambda r: [r])}):
+    for key in capacity.HERO_RELICS:
+        assert capacity.on_relic_allowed(all_hero, key), key
+        assert not capacity.on_relic_allowed(no_hero, key), key
+    assert not capacity.on_relic_allowed(dict(all_hero, selected=[0,1]), 'relic_atlas_miracle_recycler')
+    assert not capacity.on_relic_allowed(dict(all_hero, selected=[0,1]), 'relic_atlas_skyscraper_blueprint')
+    assert not capacity.on_relic_allowed(dict(all_hero, selected=[0,2,3,4]), 'relic_atlas_elemental_convergence')
+    assert not capacity.on_relic_allowed(dict(all_hero, selected=[0,1,50]), 'relic_atlas_elemental_convergence')
+with patch.dict(sys.modules, {'campaign': SimpleNamespace(BY_ID=hero_cards),
+                             'relic_affinity': SimpleNamespace(team=lambda r: [r, all_hero])}):
+    assert all(capacity.on_relic_allowed(no_hero, k) for k in capacity.HERO_RELICS)
+for recipe in ('elemental_unity', 'miracle_vanguard', 'guardian_of_hero_city'):
+    row = next(r for r in fused if r['key']=='relic_atlas_'+recipe)
+    actual = (ROOT/'relics'/(row['key']+'.lua')).read_text(encoding='utf-8').strip()
+    assert actual == '\n\n'.join((ROOT/'relics'/(k+'.lua')).read_text(encoding='utf-8').strip() for k in row['fused_from'])
+print('HERO shop gating, Tag eligibility and three fusion recipes passed')
+
+
+# Printed Blackwing, Synchron, Junk set codes; no unrelated HERO/Warrior/Dragon match.
+def synchro_card(cid, code, kind):
+    return {'id': cid, 'data': {'setcodes': code, 'type': kind, 'level': 4}}
+gale = synchro_card(2009101, [0x33], 0x1021)
+nothung = synchro_card(95040215, [0x33], 0x2021)
+whirlwind = synchro_card(91351370, [], 0x20002)
+junk = synchro_card(63977008, [0x1017, 0x43], 0x1021)
+stardust = synchro_card(44508094, [0xa3], 0x2021)
+junk_warrior = synchro_card(60800381, [0x43, 0x2066], 0x2021)
+generic_tuner = synchro_card(100, [0x17], 0x1021) # not Synchron subset
+generic_synchro = synchro_card(101, [], 0x2021)
+cards = {c['id']:c for c in [gale,nothung,whirlwind,junk,stardust,junk_warrior,generic_tuner,generic_synchro]}
+def deck(*cs):
+    return {'pool': list(cards), 'selected': [list(cards).index(c['id']) for c in cs], 'history_mode':'tag'}
+crow = deck(gale,nothung,whirlwind)
+yusei = deck(junk,stardust,junk_warrior)
+generic = deck(generic_tuner,generic_synchro)
+assert capacity._is_set(junk,0x1017) and capacity._is_set(junk,0x43)
+assert not capacity._is_set(generic_tuner,0x1017)
+with patch.dict(sys.modules, {'campaign':SimpleNamespace(BY_ID=cards),
+                             'relic_affinity':SimpleNamespace(team=lambda r:[r])}):
+    for key in capacity.BLACKWING_RELICS:
+        assert capacity.on_relic_allowed(crow,key)
+        assert not capacity.on_relic_allowed(yusei,key)
+        assert not capacity.on_relic_allowed(generic,key)
+    for key in capacity.SYNCHRON_RELICS:
+        assert capacity.on_relic_allowed(yusei,key)
+        assert not capacity.on_relic_allowed(crow,key)
+        assert not capacity.on_relic_allowed(generic,key)
+    assert not capacity.on_relic_allowed(deck(gale,whirlwind),'relic_atlas_midnight_formation')
+    assert not capacity.on_relic_allowed(deck(gale,nothung),'relic_atlas_whirlwind_resurgence')
+    assert not capacity.on_relic_allowed(deck(junk),'relic_atlas_scrap_workshop')
+    assert capacity.on_relic_allowed(deck(junk),'relic_atlas_overclocked_tuner')
+    assert not capacity.on_relic_allowed(deck(junk,generic_synchro),'relic_atlas_stardust_sanctuary')
+    assert not capacity.on_relic_allowed(deck(stardust),'relic_atlas_junkyard_armour')
+with patch.dict(sys.modules, {'campaign':SimpleNamespace(BY_ID=cards),
+                             'relic_affinity':SimpleNamespace(team=lambda r:[r,yusei])}):
+    assert all(capacity.on_relic_allowed(crow,k) for k in capacity.BLACKWING_RELICS | capacity.SYNCHRON_RELICS)
+with patch.dict(sys.modules, {'campaign':SimpleNamespace(BY_ID=cards),
+                             'relic_affinity':SimpleNamespace(team=lambda r:[r,deck(nothung)])}):
+    # Deck halves across players cannot masquerade as one viable archetype deck.
+    assert not capacity.on_relic_allowed(deck(gale),'relic_atlas_midnight_formation')
+for recipe in ('midnight_squadron','storm_patrol','turbo_workshop','stardust_mechanism'):
+    row = next(r for r in fused if r['key']=='relic_atlas_'+recipe)
+    actual = (ROOT/'relics'/(row['key']+'.lua')).read_text(encoding='utf-8').strip()
+    assert actual == '\n\n'.join((ROOT/'relics'/(k+'.lua')).read_text(encoding='utf-8').strip() for k in row['fused_from'])
+print('Blackwing and Synchron/Junk selected-deck, subset, Tag and four fusion tests passed')

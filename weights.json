@@ -345,6 +345,20 @@
       "deck": false
     },
     "relic_atlas_window_shopper": {"weight": 0.7, "deck": false},
-    "relic_atlas_dark_metamorphosis": {"weight": 0.3, "deck": false}
+    "relic_atlas_dark_metamorphosis": {"weight": 0.3, "deck": false},
+    "relic_atlas_elemental_convergence": {"weight":0.6,"deck":false},
+    "relic_atlas_miracle_recycler": {"weight":0.5,"deck":false},
+    "relic_atlas_heroic_rescue": {"weight":0.35,"deck":false},
+    "relic_atlas_united_elements": {"weight":0.65,"deck":false},
+    "relic_atlas_skyscraper_blueprint": {"weight":0.7,"deck":false},
+    "relic_atlas_heroic_intervention": {"weight":0.55,"deck":false},
+    "relic_atlas_midnight_formation": {"weight":0.7,"deck":false},
+    "relic_atlas_feather_recovery": {"weight":0.6,"deck":false},
+    "relic_atlas_whirlwind_resurgence": {"weight":0.5,"deck":false},
+    "relic_atlas_night_patrol": {"weight":0.6,"deck":false},
+    "relic_atlas_scrap_workshop": {"weight":0.6,"deck":false},
+    "relic_atlas_overclocked_tuner": {"weight":0.5,"deck":false},
+    "relic_atlas_stardust_sanctuary": {"weight":0.45,"deck":false},
+    "relic_atlas_junkyard_armour": {"weight":0.7,"deck":false}
   }
 }

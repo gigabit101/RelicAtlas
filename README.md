@@ -1,8 +1,39 @@
 # Relic Atlas
 
-Standalone expansion for Rogue Duelist 0.2.69: 88 base relics, 44 automatic fusions. Works in solo and cooperative Tag. Both players must enable the same mod version, order and options. No base or other mod relics are changed. Use a separate test run first. Relics use existing card artwork references, not bundled art. A small Relic Atlas badge identifies our relics in the shop and relic ledger; compact RA badges mark owned relic icons. Shop badges automatically shorten as additional relic slots narrow the tiles.
+Standalone expansion for Rogue Duelist 0.2.69: 102 base relics, 51 automatic fusions. Works in solo and cooperative Tag. Both players must enable the same mod version, order and options. No base or other mod relics are changed. Use a separate test run first. Relics use existing card artwork references, not bundled art. A small Relic Atlas badge identifies our relics in the shop and relic ledger; compact RA badges mark owned relic icons. Shop badges automatically shorten as additional relic slots narrow the tiles.
 
 Contract effects use selected printed card data; in Tag, either teammate may qualify, but a shared reward is paid only once. Rewards from the contract group are capped at 160 coins and 1,200 LP per victory, before native healing restrictions. Tactical effects do not stack with another copy of themselves; native fusions retain both component effects.
+
+## Elemental HERO relics
+
+These relics are offered only when at least one player has a supported selected deck. Miracle Recycler requires Miracle Fusion in the selected deck; Skyscraper Blueprint requires one of its Field Spells. Collected but unselected cards do not qualify.
+
+- **Elemental Convergence** (120 coins) - Your face-up Elemental HERO Fusion Monsters gain 200 ATK/DEF for each different original Attribute among your Elemental HERO monsters in your GY, up to 1200.
+- **Miracle Recycler** (130 coins) - Once per turn, after you successfully Fusion Summon using Miracle Fusion, return 1 of your face-up banished Elemental HERO monsters used as its Fusion Material to your GY, if available.
+- **Heroic Rescue** (150 coins) - Once per Duel, when your Elemental HERO Fusion Monster is destroyed by the opponent, you can Special Summon 1 of your face-up banished Level 4 or lower Elemental HERO monsters.
+- **United Elements** (110 coins) - After you Fusion Summon an Elemental HERO using materials with different original Attributes, it is protected from the first opposing card effect that targets it that turn.
+- **Skyscraper Blueprint** (95 coins) - At the start of the Duel, add 1 Skyscraper or Skyscraper 2 - Hero City from your Deck to your hand, if available. Each Tag partner searches their own Deck.
+- **Heroic Intervention** (125 coins) - Once per turn, when the opponent attacks a face-up non-Fusion Elemental HERO you control, you can redirect the attack to an eligible face-up Elemental HERO Fusion Monster you control.
+- **Elemental Unity** (fusion: Elemental Convergence + United Elements) - Your face-up Elemental HERO Fusion Monsters gain 200 ATK/DEF for each different original Attribute among your Elemental HERO monsters in your GY, up to 1200. After you Fusion Summon an Elemental HERO using materials with different original Attributes, it is protected from the first opposing card effect that targets it that turn.
+- **Miracle Vanguard** (fusion: Miracle Recycler + Heroic Rescue) - Once per turn, after you successfully Fusion Summon using Miracle Fusion, return 1 of your face-up banished Elemental HERO monsters used as its Fusion Material to your GY, if available. Once per Duel, when your Elemental HERO Fusion Monster is destroyed by the opponent, you can Special Summon 1 of your face-up banished Level 4 or lower Elemental HERO monsters.
+- **Guardian of Hero City** (fusion: Skyscraper Blueprint + Heroic Intervention) - At the start of the Duel, add 1 Skyscraper or Skyscraper 2 - Hero City from your Deck to your hand, if available. Each Tag partner searches their own Deck. Once per turn, when the opponent attacks a face-up non-Fusion Elemental HERO you control, you can redirect the attack to an eligible face-up Elemental HERO Fusion Monster you control.
+
+## Blackwing and Synchron/Junk relics
+
+Shop offers use the selected deck of either Tag partner. Blackwing Synchro effects need a suitable Blackwing Synchro and main-deck Blackwing; Black Whirlwind, Synchron Tuners, Stardust Dragon and Junk-specific effects require their applicable cards. Unselected collection cards do not qualify.
+
+- **Midnight Formation** (100 coins) - Your face-up Blackwing Synchro Monsters gain 200 ATK for each different original Blackwing monster name in your GY, up to 1200.
+- **Feather Recovery** (110 coins) - Once per turn, when your Blackwing monster is banished as a cost for your card effect, gain 500 LP.
+- **Whirlwind Resurgence** (130 coins) - Once per Duel, when an opponent's card effect destroys your Black Whirlwind, you can place it face-up in your Spell & Trap Zone from your GY, if you have space.
+- **Night Patrol** (115 coins) - Once per turn, when your Blackwing Synchro Monster destroys an opposing monster by battle, you can change another eligible face-up Attack Position monster your opponent controls to Defense Position.
+- **Scrap Workshop** (120 coins) - Once per turn, after you Synchro Summon using a Synchron monster as material, return 1 of your face-up banished non-Tuner monsters used as material for that Summon to your GY, if available.
+- **Overclocked Tuner** (135 coins) - Once per turn, when you Normal Summon a Synchron Tuner, you can increase or decrease its Level by 1 until the End Phase (Levels 1 to 12).
+- **Stardust Sanctuary** (145 coins) - Once per Duel, when your Stardust Dragon returns to the field through its own effect, draw 1 card if at least 2 cards remain in your Deck.
+- **Junkyard Armour** (100 coins) - Your face-up Synchro Monsters that used a Junk monster as Synchro Material gain 300 ATK and 500 DEF while they remain face-up on the field.
+- **Midnight Squadron** (fusion: Midnight Formation + Feather Recovery) - Your face-up Blackwing Synchro Monsters gain 200 ATK for each different original Blackwing monster name in your GY, up to 1200. Once per turn, when your Blackwing monster is banished as a cost for your card effect, gain 500 LP.
+- **Storm Patrol** (fusion: Whirlwind Resurgence + Night Patrol) - Once per Duel, when an opponent's card effect destroys your Black Whirlwind, you can place it face-up in your Spell & Trap Zone from your GY, if you have space. Once per turn, when your Blackwing Synchro Monster destroys an opposing monster by battle, you can change another eligible face-up Attack Position monster your opponent controls to Defense Position.
+- **Turbo Workshop** (fusion: Scrap Workshop + Overclocked Tuner) - Once per turn, after you Synchro Summon using a Synchron monster as material, return 1 of your face-up banished non-Tuner monsters used as material for that Summon to your GY, if available. Once per turn, when you Normal Summon a Synchron Tuner, you can increase or decrease its Level by 1 until the End Phase (Levels 1 to 12).
+- **Stardust Mechanism** (fusion: Stardust Sanctuary + Junkyard Armour) - Once per Duel, when your Stardust Dragon returns to the field through its own effect, draw 1 card if at least 2 cards remain in your Deck. Your face-up Synchro Monsters that used a Junk monster as Synchro Material gain 300 ATK and 500 DEF while they remain face-up on the field.
 
 ## Relics
 
