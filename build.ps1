@@ -101,7 +101,16 @@ $files = @(
     "relics/relic_atlas_arcane_accord.lua",
     "relics/relic_atlas_dimensional_indemnity.lua",
     "relics/relic_atlas_distortion_matrix.lua",
-    "relics/relic_atlas_accord_of_arms.lua"
+    "relics/relic_atlas_accord_of_arms.lua",
+    "relics/relic_atlas_grave_robbery_tax.lua",
+    "relics/relic_atlas_forced_march.lua",
+    "relics/relic_atlas_restored_courage.lua",
+    "relics/relic_atlas_collateral_refund.lua",
+    "relics/relic_atlas_reinforced_scales.lua",
+    "relics/relic_atlas_mutual_deterrence.lua",
+    "relics/relic_atlas_recovery_pact.lua",
+    "relics/relic_atlas_unyielding_formation.lua",
+    "relics/relic_atlas_pendulum_detente.lua"
 )
 foreach ($name in $files) {
     if (-not (Test-Path -LiteralPath (Join-Path $root $name) -PathType Leaf)) {

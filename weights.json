@@ -319,6 +319,30 @@
     "relic_atlas_arcane_accord": {
       "weight": 0.35,
       "deck": false
+    },
+    "relic_atlas_grave_robbery_tax": {
+      "weight": 0.55,
+      "deck": false
+    },
+    "relic_atlas_forced_march": {
+      "weight": 0.7,
+      "deck": false
+    },
+    "relic_atlas_restored_courage": {
+      "weight": 0.45,
+      "deck": false
+    },
+    "relic_atlas_collateral_refund": {
+      "weight": 0.7,
+      "deck": false
+    },
+    "relic_atlas_reinforced_scales": {
+      "weight": 0.6,
+      "deck": false
+    },
+    "relic_atlas_mutual_deterrence": {
+      "weight": 0.4,
+      "deck": false
     }
   }
 }

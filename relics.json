@@ -1106,6 +1106,87 @@
       ],
       "art": "Chain Energy",
       "tag": "other"
+    },
+    {
+      "key": "relic_atlas_grave_robbery_tax",
+      "name": "Grave Robbery Tax",
+      "description": "Once per turn, when your opponent successfully Special Summons a monster from your GY, gain 800 LP.",
+      "price": 110,
+      "art": "Monster Reborn",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_forced_march",
+      "name": "Forced March",
+      "description": "Once per turn, when an opponent's resolving effect moves one of your monsters to a different Monster Zone on your own field without it leaving the field, gain 500 LP.",
+      "price": 90,
+      "art": "Labyrinth of Nightmare",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_restored_courage",
+      "name": "Restored Courage",
+      "description": "Once per Duel, after an opponent's resolving effect reduces one of your face-up monsters' positive ATK to zero, that monster's ATK becomes 500 until the end of the turn (other ATK-setting effects may override this).",
+      "price": 125,
+      "art": "United We Stand",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_collateral_refund",
+      "name": "Collateral Refund",
+      "description": "Once per turn, when an opponent's effect discards a card from your hand, gain 400 LP. Your own discards and costs do not count.",
+      "price": 95,
+      "art": "Card Destruction",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_reinforced_scales",
+      "name": "Reinforced Scales",
+      "description": "Your face-up Pendulum Monsters in Monster Zones gain 300 ATK/DEF while both your Pendulum Zones hold face-up cards with matching active scales.",
+      "price": 100,
+      "art": "Pendulum Machine",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_mutual_deterrence",
+      "name": "Mutual Deterrence",
+      "description": "Once per Duel, if both sides actually take effect damage in the same Chain, recover 800 LP after that Chain finishes. Battle damage and damage outside Chains do not count.",
+      "price": 135,
+      "art": "Chain Energy",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_recovery_pact",
+      "name": "Recovery Pact",
+      "description": "Once per turn, when your opponent successfully Special Summons a monster from your GY, gain 800 LP.\nOnce per turn, when an opponent's effect discards a card from your hand, gain 400 LP. Your own discards and costs do not count.",
+      "fused_from": [
+        "relic_atlas_grave_robbery_tax",
+        "relic_atlas_collateral_refund"
+      ],
+      "art": "Monster Reborn",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_unyielding_formation",
+      "name": "Unyielding Formation",
+      "description": "Once per turn, when an opponent's resolving effect moves one of your monsters to a different Monster Zone on your own field without it leaving the field, gain 500 LP.\nOnce per Duel, after an opponent's resolving effect reduces one of your face-up monsters' positive ATK to zero, that monster's ATK becomes 500 until the end of the turn (other ATK-setting effects may override this).",
+      "fused_from": [
+        "relic_atlas_forced_march",
+        "relic_atlas_restored_courage"
+      ],
+      "art": "United We Stand",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_pendulum_detente",
+      "name": "Pendulum Détente",
+      "description": "Your face-up Pendulum Monsters in Monster Zones gain 300 ATK/DEF while both your Pendulum Zones hold face-up cards with matching active scales.\nOnce per Duel, if both sides actually take effect damage in the same Chain, recover 800 LP after that Chain finishes. Battle damage and damage outside Chains do not count.",
+      "fused_from": [
+        "relic_atlas_reinforced_scales",
+        "relic_atlas_mutual_deterrence"
+      ],
+      "art": "Pendulum Machine",
+      "tag": "other"
     }
   ]
 }
