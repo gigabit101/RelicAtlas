@@ -1025,6 +1025,87 @@
       ],
       "art": "Gravekeeper's Guard",
       "tag": "other"
+    },
+    {
+      "key": "relic_atlas_fusion_ransom",
+      "name": "Fusion Ransom",
+      "description": "Once per Duel, when the opponent successfully Fusion Summons using a monster you own as Fusion Material, draw 1 card after the chain finishes (or immediately outside a chain) if at least 2 cards remain in your Deck.",
+      "price": 120,
+      "art": "Polymerization",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_overlay_insurance",
+      "name": "Overlay Insurance",
+      "description": "Once per turn, when a monster you own newly becomes Xyz Material under an opposing face-up Xyz Monster, gain 800 LP. Taking control of an existing Xyz Monster or transferring existing materials does not count.",
+      "price": 115,
+      "art": "Brain Control",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_link_defiance",
+      "name": "Link Defiance",
+      "description": "Your face-up monsters gain 500 ATK while an opponent's face-up Link Monster points to them. Multiple opposing Link Monsters do not stack this bonus.",
+      "price": 90,
+      "art": "United We Stand",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_level_distortion",
+      "name": "Level Distortion",
+      "description": "Your face-up non-Link, non-Xyz monsters with positive current and original Levels gain 400 DEF while their current Level differs from their original Level by at least 2.",
+      "price": 90,
+      "art": "Gravity Bind",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_stalemate_breaker",
+      "name": "Stalemate Breaker",
+      "description": "Once per Duel, after your attacking monster battles an opposing monster, if neither monster leaves the Monster Zone and neither side takes battle damage during that Damage Step, your attacker gains 500 ATK until the end of the turn.",
+      "price": 105,
+      "art": "Cross Counter",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_arcane_accord",
+      "name": "Arcane Accord",
+      "description": "Once per Duel, when a Chain containing activated Monster, Spell and Trap effects finishes resolving, gain 1000 LP. Both sides contribute to the same Chain.",
+      "price": 145,
+      "art": "Chain Energy",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_dimensional_indemnity",
+      "name": "Dimensional Indemnity",
+      "description": "Once per Duel, when the opponent successfully Fusion Summons using a monster you own as Fusion Material, draw 1 card after the chain finishes (or immediately outside a chain) if at least 2 cards remain in your Deck.\nOnce per turn, when a monster you own newly becomes Xyz Material under an opposing face-up Xyz Monster, gain 800 LP. Taking control of an existing Xyz Monster or transferring existing materials does not count.",
+      "fused_from": [
+        "relic_atlas_fusion_ransom",
+        "relic_atlas_overlay_insurance"
+      ],
+      "art": "Polymerization",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_distortion_matrix",
+      "name": "Distortion Matrix",
+      "description": "Your face-up monsters gain 500 ATK while an opponent's face-up Link Monster points to them. Multiple opposing Link Monsters do not stack this bonus.\nYour face-up non-Link, non-Xyz monsters with positive current and original Levels gain 400 DEF while their current Level differs from their original Level by at least 2.",
+      "fused_from": [
+        "relic_atlas_link_defiance",
+        "relic_atlas_level_distortion"
+      ],
+      "art": "Gravity Bind",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_accord_of_arms",
+      "name": "Accord of Arms",
+      "description": "Once per Duel, after your attacking monster battles an opposing monster, if neither monster leaves the Monster Zone and neither side takes battle damage during that Damage Step, your attacker gains 500 ATK until the end of the turn.\nOnce per Duel, when a Chain containing activated Monster, Spell and Trap effects finishes resolving, gain 1000 LP. Both sides contribute to the same Chain.",
+      "fused_from": [
+        "relic_atlas_stalemate_breaker",
+        "relic_atlas_arcane_accord"
+      ],
+      "art": "Chain Energy",
+      "tag": "other"
     }
   ]
 }

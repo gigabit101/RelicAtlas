@@ -295,6 +295,30 @@
     "relic_atlas_temporal_anchor": {
       "weight": 0.4,
       "deck": false
+    },
+    "relic_atlas_fusion_ransom": {
+      "weight": 0.45,
+      "deck": false
+    },
+    "relic_atlas_overlay_insurance": {
+      "weight": 0.5,
+      "deck": false
+    },
+    "relic_atlas_link_defiance": {
+      "weight": 0.65,
+      "deck": false
+    },
+    "relic_atlas_level_distortion": {
+      "weight": 0.7,
+      "deck": false
+    },
+    "relic_atlas_stalemate_breaker": {
+      "weight": 0.55,
+      "deck": false
+    },
+    "relic_atlas_arcane_accord": {
+      "weight": 0.35,
+      "deck": false
     }
   }
 }
