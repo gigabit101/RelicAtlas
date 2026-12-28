@@ -481,6 +481,102 @@ def _dark_metamorphosis_deck_allows(run, cards):
     return False
 
 
+# A few stock Red-Eyes-related cards have omitted printed setcodes in content.json.
+RED_EYES, HARPIE = 0x3b, 0x64
+RED_EYES_ORIGINALS = {74677422, 64335804}
+RED_EYES_FUSION_IDS = {90660762, 11901678, 30086349, 45349196, 21140872, 19747827}
+HUNTING_GROUND = 75782277
+RED_EYES_RELICS = {
+    "relic_atlas_infernal_embers", "relic_atlas_red_eyes_legacy",
+    "relic_atlas_black_metal_cache", "relic_atlas_meteor_rebirth",
+}
+HARPIE_RELICS = {
+    "relic_atlas_winged_formation", "relic_atlas_hunting_season",
+    "relic_atlas_feather_reclamation", "relic_atlas_storm_warning",
+}
+
+
+def _red_eyes(c):
+    return bool(_kind(c) & 1 and (_is_set(c, RED_EYES)
+                or c.get("id") in RED_EYES_ORIGINALS or _stat(c, "alias") in RED_EYES_ORIGINALS))
+
+
+def _red_eyes_fusion(c):
+    return bool(_kind(c) & 0x40 and (_is_set(c, RED_EYES)
+                or c.get("id") in RED_EYES_FUSION_IDS or _stat(c, "alias") in RED_EYES_FUSION_IDS))
+
+
+def _joey_mai_deck_allows(run, key, cards):
+    pool, selected = run.get("pool"), run.get("selected")
+    if not isinstance(pool, list) or not isinstance(selected, list):
+        return False
+    if any(type(i) is not int or not 0 <= i < len(pool) for i in selected):
+        return False
+    deck = [c for i in set(selected) if isinstance(c := cards.get(pool[i]), dict)]
+    ids = {cid for c in deck for cid in (c.get("id"), _stat(c, "alias")) if cid}
+    main = [c for c in deck if _kind(c) & 1 and not _kind(c) & EXTRA_MONSTER]
+    if key in RED_EYES_RELICS:
+        if not any(_red_eyes(c) for c in main):
+            return False
+        if key == "relic_atlas_black_metal_cache":
+            return any((_kind(c) & 0x40002) == 0x40002 for c in deck)
+        if key == "relic_atlas_meteor_rebirth":
+            return any(_red_eyes_fusion(c) for c in deck)
+        return True
+    if not any(_is_set(c, HARPIE) for c in main):
+        return False
+    return key != "relic_atlas_hunting_season" or HUNTING_GROUND in ids
+
+
+# Toon Alligator is a Toon archetype monster, but not a Toon-type monster.
+# The duel effects require actual Toon monsters and real Toon World/Kingdom.
+TOON, ODD_EYES = 0x62, 0x99
+TOON_TYPE, PENDULUM = 0x400000, 0x1000000
+TOON_WORLD, TOON_KINGDOM = 15259703, 43175858
+ODD_EYES_PENDULUM_DRAGON = 16178681
+TOON_RELICS = {
+    "relic_atlas_ink_reserve", "relic_atlas_cartoon_encore",
+    "relic_atlas_torn_page", "relic_atlas_animated_arsenal",
+}
+ODD_EYES_RELICS = {
+    "relic_atlas_scale_resonance", "relic_atlas_pendulum_parallax",
+    "relic_atlas_spiral_reversal", "relic_atlas_shattered_pendulum",
+}
+
+
+def _toon_odd_deck_allows(run, key, cards):
+    pool, selected = run.get("pool"), run.get("selected")
+    if not isinstance(pool, list) or not isinstance(selected, list):
+        return False
+    if any(type(i) is not int or not 0 <= i < len(pool) for i in selected):
+        return False
+    deck = [c for i in set(selected) if isinstance(c := cards.get(pool[i]), dict)]
+    ids = {cid for c in deck for cid in (c.get("id"), _stat(c, "alias")) if cid}
+    main = [c for c in deck if _kind(c) & 1 and not _kind(c) & EXTRA_MONSTER]
+    if key in TOON_RELICS:
+        toons = [c for c in main if _kind(c) & TOON_TYPE and _is_set(c, TOON)]
+        if not toons:
+            return False
+        if key == "relic_atlas_ink_reserve":
+            return TOON_KINGDOM in ids
+        if key == "relic_atlas_torn_page":
+            return bool(ids & {TOON_WORLD, TOON_KINGDOM})
+        if key == "relic_atlas_animated_arsenal":
+            return len({_stat(c, "alias") or c.get("id") for c in toons}) >= 2
+        return True
+    odd = [c for c in main if _is_set(c, ODD_EYES)]
+    if not odd:
+        return False
+    pend = [c for c in main if _kind(c) & PENDULUM]
+    if key == "relic_atlas_shattered_pendulum":
+        return any(_kind(c) & PENDULUM for c in odd)
+    if key == "relic_atlas_spiral_reversal":
+        return ODD_EYES_PENDULUM_DRAGON in ids and len(pend) >= 2
+    if key == "relic_atlas_pendulum_parallax":
+        return len(odd) >= 2 and len(pend) >= 2
+    return len(pend) >= 2
+
+
 def on_relic_allowed(run, key):
     # Apply each gate independently to the two Tag decks.
     if key == "relic_atlas_dark_metamorphosis":
@@ -488,7 +584,7 @@ def on_relic_allowed(run, key):
         import relic_affinity
         return any(_dark_metamorphosis_deck_allows(member, campaign.BY_ID)
                    for member in relic_affinity.team(run))
-    if key not in HERO_RELICS | BLACKWING_RELICS | SYNCHRON_RELICS | ROSE_RELICS | RESONATOR_RELICS | CYBER_RELICS | CRYSTAL_RELICS | BLUE_EYES_RELICS | DARK_MAGICIAN_RELICS | OJAMA_RELICS | DESTINY_RELICS | UTOPIA_RELICS | GALAXY_RELICS:
+    if key not in HERO_RELICS | BLACKWING_RELICS | SYNCHRON_RELICS | ROSE_RELICS | RESONATOR_RELICS | CYBER_RELICS | CRYSTAL_RELICS | BLUE_EYES_RELICS | DARK_MAGICIAN_RELICS | OJAMA_RELICS | DESTINY_RELICS | UTOPIA_RELICS | GALAXY_RELICS | RED_EYES_RELICS | HARPIE_RELICS | TOON_RELICS | ODD_EYES_RELICS:
         return True
     import campaign
     import relic_affinity
@@ -504,6 +600,10 @@ def on_relic_allowed(run, key):
         gate = _classic_deck_allows
     elif key in OJAMA_RELICS | DESTINY_RELICS:
         gate = _ojama_destiny_deck_allows
+    elif key in RED_EYES_RELICS | HARPIE_RELICS:
+        gate = _joey_mai_deck_allows
+    elif key in TOON_RELICS | ODD_EYES_RELICS:
+        gate = _toon_odd_deck_allows
     else:
         gate = _zexal_deck_allows
     return any(gate(member, key, campaign.BY_ID)

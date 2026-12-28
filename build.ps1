@@ -194,7 +194,31 @@ $files = @(
     "relics/relic_atlas_mutual_deterrence.lua",
     "relics/relic_atlas_recovery_pact.lua",
     "relics/relic_atlas_unyielding_formation.lua",
-    "relics/relic_atlas_pendulum_detente.lua"
+    "relics/relic_atlas_pendulum_detente.lua",
+    "relics/relic_atlas_infernal_embers.lua",
+    "relics/relic_atlas_red_eyes_legacy.lua",
+    "relics/relic_atlas_black_metal_cache.lua",
+    "relics/relic_atlas_meteor_rebirth.lua",
+    "relics/relic_atlas_winged_formation.lua",
+    "relics/relic_atlas_hunting_season.lua",
+    "relics/relic_atlas_feather_reclamation.lua",
+    "relics/relic_atlas_storm_warning.lua",
+    "relics/relic_atlas_crimson_legacy.lua",
+    "relics/relic_atlas_meteor_emperor.lua",
+    "relics/relic_atlas_aerial_dominion.lua",
+    "relics/relic_atlas_phantasmal_matriarch.lua",
+    "relics/relic_atlas_ink_reserve.lua",
+    "relics/relic_atlas_cartoon_encore.lua",
+    "relics/relic_atlas_torn_page.lua",
+    "relics/relic_atlas_animated_arsenal.lua",
+    "relics/relic_atlas_scale_resonance.lua",
+    "relics/relic_atlas_pendulum_parallax.lua",
+    "relics/relic_atlas_spiral_reversal.lua",
+    "relics/relic_atlas_shattered_pendulum.lua",
+    "relics/relic_atlas_everlasting_pages.lua",
+    "relics/relic_atlas_living_storybook.lua",
+    "relics/relic_atlas_dual_scale_symphony.lua",
+    "relics/relic_atlas_vortex_sovereign.lua"
 )
 foreach ($name in $files) {
     if (-not (Test-Path -LiteralPath (Join-Path $root $name) -PathType Leaf)) {

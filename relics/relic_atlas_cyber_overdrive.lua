@@ -130,7 +130,7 @@ do
   e:SetType(EFFECT_TYPE_FIELD|EFFECT_TYPE_CONTINUOUS)
   e:SetCode(EVENT_ATTACK_DISABLED)
   e:SetOperation(function(e,tp,eg,ep,ev,re,r,rp)
-   if used==D.GetTurnCount() or pending or D.GetTurnPlayer()~=tp or not re or rp~=1-tp then return end
+   if used==D.GetTurnCount() or pending or D.GetTurnPlayer()~=tp or not re or rp~=(1-tp) then return end
    -- On an actual chain, require the specific opponent link that disabled the attack.
    if D.GetCurrentChain()>0 and (resolving~=re or resolvingPlayer~=rp) then return end
    local c=eg and eg:GetFirst()

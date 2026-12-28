@@ -3,7 +3,7 @@ import {readFileSync} from "node:fs";
 const source=readFileSync(new URL("../code/main.js",import.meta.url),"utf8");
 const {isAtlasRelic,decorateRelics}=await import("data:text/javascript;base64,"+Buffer.from(source).toString("base64"));
 const rows=JSON.parse(readFileSync(new URL("../relics.json",import.meta.url),"utf8")).add;
-assert.equal(rows.length,213);
+assert.equal(rows.length,237);
 assert(rows.every(r=>isAtlasRelic(r.key)));
 for(const id of [null,123,"ring_of_defense","spare_tire","trade_quill","tag_teamwork_combined_strength","curse:relic_atlas_quick_attack"]) assert(!isAtlasRelic(id));
 globalThis.getComputedStyle=()=>({position:"relative"});
@@ -50,7 +50,7 @@ shop[5]={kind:"artifact",id:"spare_tire"};shop[0]={kind:"artifact",id:rows[0].ke
 decorateRelics(api,doc);
 assert.equal(atlas.badges.length,0);assert.equal(vanilla.badges.length,1);
 shop=null;decorateRelics(api,doc);assert.equal(vanilla.badges.length,0);
-console.log("PASS: 213 relic IDs, fused/legacy relics, exact shop indices, ledger, unrelated relics, reroll, idempotence");
+console.log("PASS: 237 relic IDs, fused/legacy relics, exact shop indices, ledger, unrelated relics, reroll, idempotence");
 
 const {relicSource,decorateRouteTooltip,installRouteTooltipOrigins}=await import("data:text/javascript;base64,"+Buffer.from(source).toString("base64"));
 const sourceContent={artifacts:{ra:[],tt:[],modded:[],vanilla:[],unknown:[]},artifactInfo:{

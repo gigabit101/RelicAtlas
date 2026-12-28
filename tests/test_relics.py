@@ -12,20 +12,27 @@ contracts = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(contracts)
 rows = json.loads((ROOT / "relics.json").read_text(encoding="utf-8"))["add"]
 keys = {r["key"] for r in rows}
-assert len(rows) == len(keys) == 213
-assert len({r["name"].casefold() for r in rows}) == 213
+assert len(rows) == len(keys) == 237
+assert len({r["name"].casefold() for r in rows}) == 237
 bases = {r["key"] for r in rows if not r.get("fused_from")}
 fused = [r for r in rows if r.get("fused_from")]
-assert len(bases) == 142 and len(fused) == 71
+assert len(bases) == 158 and len(fused) == 79
 assert all(len(r["fused_from"]) == (3 if r["key"] in {"relic_atlas_life_eternal","relic_atlas_grand_tactical_grimoire"} else 2) and set(r["fused_from"]) <= keys for r in fused)
-assert len({p for r in fused for p in r["fused_from"]}) == 144
+assert len({p for r in fused for p in r["fused_from"]}) == 160
 assert all(k.startswith(contracts.PREFIX) or k == "dimensional_vault" for k in keys)
 assert {"relic_atlas_" + k for k in contracts.BOUNTIES} <= bases
 weights = json.loads((ROOT / "weights.json").read_text(encoding="utf-8"))["relics"]
 assert set(weights) == bases and all(w["weight"] > 0 for w in weights.values())
 lua_keys = {p.stem for p in (ROOT / "relics").glob("*.lua")}
-assert len(lua_keys) == 176 and lua_keys <= keys
-assert len(lua_keys & bases) == 117
+assert len(lua_keys) == 200 and lua_keys <= keys
+assert len(lua_keys & bases) == 133
+# Native 0.2.69 side-1 mirroring rewrites literal player comparisons. An
+# absolute callback expression like ep~=1-tp must be parenthesized or computed
+# in a local variable, or the native rewriter changes it to ep~=0-tp.
+import re
+unsafe_relative_compare = re.compile(r"(?:\b(?:ep|rp|tp)|:GetOwner\(\)|:GetOwnerPlayer\(\)|Duel.GetTurnPlayer\(\))\s*(?:==|~=)\s*[01]\s*[-+~^]")
+for lua in (ROOT / "relics").glob("*.lua"):
+    assert not unsafe_relative_compare.search(lua.read_text(encoding="utf-8")), lua.name
 assert bases - lua_keys == {"relic_atlas_" + key for key in contracts.BOUNTIES} | {"dimensional_vault","relic_atlas_pocket_dimension","relic_atlas_astral_repository","relic_atlas_void_codex","relic_atlas_fusion_foundry","relic_atlas_window_shopper","relic_atlas_vitality_crystal","relic_atlas_heart_reservoir","relic_atlas_eternal_heart"}
 # Every new paired fusion contains exactly its two guarded base effects.
 for recipe in ("sovereigns_guard", "arcane_engine", "last_bastion", "eternal_seal"):
@@ -146,7 +153,7 @@ print("Native UI origin metadata bridge is scoped, reload-safe and idempotent")
 priority = json.loads((ROOT / "weights.json").read_text(encoding="utf-8"))["categories"]["relic_atlas_archetype_priority"]
 archetype_keys = set().union(*(v for k, v in vars(capacity).items() if k.endswith("_RELICS") and isinstance(v, set)))
 assert set(priority["relics"]) == archetype_keys | {"relic_atlas_dark_metamorphosis"}
-assert len(priority["relics"]) == 55 and priority["multiplier"] == 250
+assert len(priority["relics"]) == 71 and priority["multiplier"] == 250
 assert set(priority["relics"]) <= bases
 assert weights["relic_atlas_heroic_rescue"]["weight"] < weights["relic_atlas_skyscraper_blueprint"]["weight"]
 assert "relic_atlas_quick_attack" not in priority["relics"]
@@ -553,3 +560,102 @@ for recipe in ('utopic_alliance','utopic_ascension','photon_arsenal','galaxy_ove
     else:
         assert actual==pair,recipe
 print('Utopia and Photon/Galaxy selected-deck gates and Xyz bonus exclusivity passed')
+
+# Joey and Mai: stock omitted Red-Eyes setcodes, exact Fusion IDs, printed Harpie set and field/equip requirements.
+red_original = {'id':74677422,'data':{'type':17,'setcodes':[]}}
+red_alt = {'id':74677430,'data':{'type':17,'setcodes':[],'alias':74677422}}
+red_wyvern = {'id':67300516,'data':{'type':33,'setcodes':[59]}}
+meteor = {'id':90660762,'data':{'type':65,'setcodes':[]}}
+equip = {'id':1435851,'data':{'type':0x40002}}
+harpie = {'id':76812113,'data':{'type':17,'setcodes':[100]}}
+hunting = {'id':75782277,'data':{'type':0x80002,'setcodes':[100]}}
+phantasmal = {'id':85909450,'data':{'type':0x800021,'setcodes':[100]}}
+generic = {'id':1,'data':{'type':33,'setcodes':[]}}
+joey_mai_cards={c['id']:c for c in [red_original,red_alt,red_wyvern,meteor,equip,harpie,hunting,phantasmal,generic]}
+def jm_deck(*selected):
+    return {'pool':[c['id'] for c in selected],'selected':list(range(len(selected)))}
+joey=jm_deck(red_original,red_wyvern,meteor,equip)
+mai=jm_deck(harpie,hunting,phantasmal)
+with patch.dict(sys.modules, {'campaign':SimpleNamespace(BY_ID=joey_mai_cards),
+                             'relic_affinity':SimpleNamespace(team=lambda r:[r])}):
+    for k in capacity.RED_EYES_RELICS:
+        assert capacity.on_relic_allowed(joey,k),k
+        assert not capacity.on_relic_allowed(mai,k),k
+        assert not capacity.on_relic_allowed(jm_deck(generic,meteor,equip),k),k
+    for k in capacity.HARPIE_RELICS:
+        assert capacity.on_relic_allowed(mai,k),k
+        assert not capacity.on_relic_allowed(joey,k),k
+    assert capacity.on_relic_allowed(jm_deck(red_alt,meteor,equip),'relic_atlas_meteor_rebirth')
+    assert not capacity.on_relic_allowed(jm_deck(red_original,meteor),'relic_atlas_black_metal_cache')
+    assert not capacity.on_relic_allowed(jm_deck(red_original,equip),'relic_atlas_meteor_rebirth')
+    assert not capacity.on_relic_allowed(jm_deck(harpie,phantasmal),'relic_atlas_hunting_season')
+    assert not capacity.on_relic_allowed({'pool':[76812113,75782277],'selected':[1]},'relic_atlas_hunting_season')
+with patch.dict(sys.modules, {'campaign':SimpleNamespace(BY_ID=joey_mai_cards),
+                             'relic_affinity':SimpleNamespace(team=lambda r:[r,mai])}):
+    assert all(capacity.on_relic_allowed(joey,k) for k in capacity.RED_EYES_RELICS | capacity.HARPIE_RELICS)
+with patch.dict(sys.modules, {'campaign':SimpleNamespace(BY_ID=joey_mai_cards),
+                             'relic_affinity':SimpleNamespace(team=lambda r:[r,jm_deck(meteor,equip)])}):
+    assert not capacity.on_relic_allowed(jm_deck(red_original),'relic_atlas_meteor_rebirth')
+for recipe in ('crimson_legacy','meteor_emperor','aerial_dominion','phantasmal_matriarch'):
+    row=next(r for r in fused if r['key']=='relic_atlas_'+recipe)
+    actual=(ROOT/'relics'/(row['key']+'.lua')).read_text(encoding='utf-8').strip()
+    pair='\n\n'.join((ROOT/'relics'/(k+'.lua')).read_text(encoding='utf-8').strip() for k in row['fused_from'])
+    if recipe in ('meteor_emperor','phantasmal_matriarch'):
+        assert actual.startswith(pair+'\n\n'),recipe
+        guard={'meteor_emperor':'0x52414F09','phantasmal_matriarch':'0x52414F0A'}[recipe]
+        assert guard.lower() in actual.lower() and guard.lower() not in pair.lower()
+        assert 'Fusion-exclusive bonus:' in row['description']
+    else:
+        assert actual==pair,recipe
+print('Red-Eyes/Harpie native card subsets, selected-deck gates, Tag and fusion-exclusive recipes passed')
+
+# Pegasus and Yuya: Toon type is not just the Toon set, and spell/scale gates use selected cards.
+toon_a={'id':16392422,'data':{'type':0x400021,'setcodes':[98]}}
+toon_b={'id':53183600,'data':{'type':0x2400021,'setcodes':[98,221]}}
+toon_alt={'id':16392423,'data':{'type':0x400021,'setcodes':[98],'alias':16392422}}
+alligator={'id':59383041,'data':{'type':17,'setcodes':[98]}}
+world={'id':15259703,'data':{'type':0x20002,'setcodes':[98]}}
+kingdom={'id':43175858,'data':{'type':0x80002,'setcodes':[98]}}
+opd={'id':16178681,'data':{'type':0x1000021,'setcodes':[153]}}
+mirage={'id':67754901,'data':{'type':0x1000021,'setcodes':[153]}}
+odd_dragon={'id':53025096,'data':{'type':33,'setcodes':[153]}}
+vortex={'id':53262004,'data':{'type':97,'setcodes':[153]}}
+toonodd_cards={c['id']:c for c in [toon_a,toon_b,toon_alt,alligator,world,kingdom,opd,mirage,odd_dragon,vortex]}
+def to_deck(*selected):
+    return {'pool':[c['id'] for c in selected],'selected':list(range(len(selected)))}
+pegasus=to_deck(toon_a,toon_b,world,kingdom)
+yuya=to_deck(opd,mirage,odd_dragon,vortex)
+with patch.dict(sys.modules, {'campaign':SimpleNamespace(BY_ID=toonodd_cards),
+                             'relic_affinity':SimpleNamespace(team=lambda r:[r])}):
+    for k in capacity.TOON_RELICS:
+        assert capacity.on_relic_allowed(pegasus,k),k
+        assert not capacity.on_relic_allowed(yuya,k),k
+        assert not capacity.on_relic_allowed(to_deck(alligator,world,kingdom),k),k
+    for k in capacity.ODD_EYES_RELICS:
+        assert capacity.on_relic_allowed(yuya,k),k
+        assert not capacity.on_relic_allowed(pegasus,k),k
+    assert not capacity.on_relic_allowed(to_deck(toon_a,toon_b,world),'relic_atlas_ink_reserve')
+    assert not capacity.on_relic_allowed(to_deck(toon_a,toon_alt,kingdom),'relic_atlas_animated_arsenal')
+    assert not capacity.on_relic_allowed(to_deck(toon_a,toon_b),'relic_atlas_torn_page')
+    assert not capacity.on_relic_allowed(to_deck(opd,odd_dragon),'relic_atlas_scale_resonance')
+    assert not capacity.on_relic_allowed(to_deck(mirage,mirage),'relic_atlas_spiral_reversal')
+    assert not capacity.on_relic_allowed(to_deck(odd_dragon,vortex),'relic_atlas_shattered_pendulum')
+    assert not capacity.on_relic_allowed({'pool':[16178681,67754901],'selected':[0]},'relic_atlas_pendulum_parallax')
+with patch.dict(sys.modules, {'campaign':SimpleNamespace(BY_ID=toonodd_cards),
+                             'relic_affinity':SimpleNamespace(team=lambda r:[r,yuya])}):
+    assert all(capacity.on_relic_allowed(pegasus,k) for k in capacity.TOON_RELICS | capacity.ODD_EYES_RELICS)
+with patch.dict(sys.modules, {'campaign':SimpleNamespace(BY_ID=toonodd_cards),
+                             'relic_affinity':SimpleNamespace(team=lambda r:[r,to_deck(kingdom)])}):
+    assert not capacity.on_relic_allowed(to_deck(toon_a),'relic_atlas_ink_reserve')
+for recipe in ('everlasting_pages','living_storybook','dual_scale_symphony','vortex_sovereign'):
+    row=next(r for r in fused if r['key']=='relic_atlas_'+recipe)
+    actual=(ROOT/'relics'/(row['key']+'.lua')).read_text(encoding='utf-8').strip()
+    pair='\n\n'.join((ROOT/'relics'/(k+'.lua')).read_text(encoding='utf-8').strip() for k in row['fused_from'])
+    if recipe in ('living_storybook','vortex_sovereign'):
+        assert actual.startswith(pair+'\n\n'),recipe
+        guard={'living_storybook':'0x52415009','vortex_sovereign':'0x5241500A'}[recipe]
+        assert guard.lower() in actual.lower() and guard.lower() not in pair.lower()
+        assert 'Fusion-exclusive bonus:' in row['description']
+    else:
+        assert actual==pair,recipe
+print('Toon actual type, Odd-Eyes selected-deck gates, Tag partners and fusion-exclusive recipes passed')
