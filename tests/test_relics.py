@@ -120,6 +120,28 @@ spec = importlib.util.spec_from_file_location("capacity", ROOT / "code" / "pytho
 capacity = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(capacity)
 
+# UI-only provenance bridge copies metadata; authoritative attribution includes other mods and respects reloading.
+native_info = {"ra": {"mod": True}, "other": {"mod": True}, "vanilla": {"effect": "x"}}
+native_art = {"ra": [], "other": [], "vanilla": []}
+mod_ui = SimpleNamespace(relic_ui=lambda: (native_art, native_info),
+                         MOD_RELICS={"ra": "Relic Atlas", "other": "Other Mod"})
+with patch.dict(sys.modules, {"mod_hooks": mod_ui}):
+    capacity.install_relic_origins()
+    wrapped = mod_ui.relic_ui
+    capacity.install_relic_origins()
+    assert mod_ui.relic_ui is wrapped
+    art, info = mod_ui.relic_ui()
+    assert art is native_art
+    assert info["ra"]["relicAtlasSource"] == "Relic Atlas"
+    assert info["other"]["relicAtlasSource"] == "Other Mod"
+    assert "relicAtlasSource" not in info["vanilla"]
+    assert "relicAtlasSource" not in native_info["ra"]
+    mod_ui.MOD_RELICS["other"] = "Updated Mod"
+    assert mod_ui.relic_ui()[1]["other"]["relicAtlasSource"] == "Updated Mod"
+    mod_ui.MOD_RELICS = None
+    assert mod_ui.relic_ui() == (native_art, native_info)
+print("Native UI origin metadata bridge is scoped, reload-safe and idempotent")
+
 # Every archetype gate receives the same relative priority; no other relic or fusion does.
 priority = json.loads((ROOT / "weights.json").read_text(encoding="utf-8"))["categories"]["relic_atlas_archetype_priority"]
 archetype_keys = set().union(*(v for k, v in vars(capacity).items() if k.endswith("_RELICS") and isinstance(v, set)))
