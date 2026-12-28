@@ -2,12 +2,17 @@
   "format": 1,
   "id": "relic-atlas",
   "name": "Relic Atlas",
-  "version": "1.8.0",
+  "version": "1.8.1",
   "author": "Gigabit101",
   "description": "158 tactical, deck-building and rule-changing relics plus 79 automatic fusions. Solo and Tag.",
   "separateSave": true,
   "updateUrl": "https://github.com/gigabit101/RelicAtlas",
   "changelog": [
+    {
+      "version": "1.8.1",
+      "date": "2026-12-28",
+      "notes": ["Fixed intermittent missing relic source labels on opponent selection and run-history tooltips after native rendering or translation. No gameplay changes."]
+    },
     {
       "version": "1.8.0",
       "date": "2026-12-28",
