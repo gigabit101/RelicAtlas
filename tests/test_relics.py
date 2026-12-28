@@ -12,11 +12,11 @@ contracts = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(contracts)
 rows = json.loads((ROOT / "relics.json").read_text(encoding="utf-8"))["add"]
 keys = {r["key"] for r in rows}
-assert len(rows) == len(keys) == 130
-assert len({r["name"].casefold() for r in rows}) == 130
+assert len(rows) == len(keys) == 131
+assert len({r["name"].casefold() for r in rows}) == 131
 bases = {r["key"] for r in rows if not r.get("fused_from")}
 fused = [r for r in rows if r.get("fused_from")]
-assert len(bases) == 86 and len(fused) == 44
+assert len(bases) == 87 and len(fused) == 44
 assert all(len(r["fused_from"]) == (3 if r["key"] in {"relic_atlas_life_eternal","relic_atlas_grand_tactical_grimoire"} else 2) and set(r["fused_from"]) <= keys for r in fused)
 assert len({p for r in fused for p in r["fused_from"]}) == 90
 assert all(k.startswith(contracts.PREFIX) or k == "dimensional_vault" for k in keys)
@@ -26,7 +26,7 @@ assert set(weights) == bases and all(w["weight"] > 0 for w in weights.values())
 lua_keys = {p.stem for p in (ROOT / "relics").glob("*.lua")}
 assert len(lua_keys) == 94 and lua_keys <= keys
 assert len(lua_keys & bases) == 62
-assert bases - lua_keys == {"relic_atlas_" + key for key in contracts.BOUNTIES} | {"dimensional_vault","relic_atlas_pocket_dimension","relic_atlas_astral_repository","relic_atlas_void_codex","relic_atlas_fusion_foundry","relic_atlas_vitality_crystal","relic_atlas_heart_reservoir","relic_atlas_eternal_heart"}
+assert bases - lua_keys == {"relic_atlas_" + key for key in contracts.BOUNTIES} | {"dimensional_vault","relic_atlas_pocket_dimension","relic_atlas_astral_repository","relic_atlas_void_codex","relic_atlas_fusion_foundry","relic_atlas_window_shopper","relic_atlas_vitality_crystal","relic_atlas_heart_reservoir","relic_atlas_eternal_heart"}
 # Every new paired fusion contains exactly its two guarded base effects.
 for recipe in ("sovereigns_guard", "arcane_engine", "last_bastion", "eternal_seal"):
     row = next(r for r in fused if r["key"] == "relic_atlas_" + recipe)

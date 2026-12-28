@@ -1,10 +1,12 @@
 # Relic Atlas
 
-Standalone expansion for Rogue Duelist 0.2.69: 86 base relics, 44 automatic fusions. Works in solo and cooperative Tag. Both players must enable the same mod version, order and options. No base or other mod relics are changed. Use a separate test run first. Relics use existing card artwork references, not bundled art. A small Relic Atlas badge identifies our relics in the shop and relic ledger; compact RA badges mark owned relic icons. Shop badges automatically shorten as additional relic slots narrow the tiles.
+Standalone expansion for Rogue Duelist 0.2.69: 87 base relics, 44 automatic fusions. Works in solo and cooperative Tag. Both players must enable the same mod version, order and options. No base or other mod relics are changed. Use a separate test run first. Relics use existing card artwork references, not bundled art. A small Relic Atlas badge identifies our relics in the shop and relic ledger; compact RA badges mark owned relic icons. Shop badges automatically shorten as additional relic slots narrow the tiles.
 
 Contract effects use selected printed card data; in Tag, either teammate may qualify, but a shared reward is paid only once. Rewards from the contract group are capped at 160 coins and 1,200 LP per victory, before native healing restrictions. Tactical effects do not stack with another copy of themselves; native fusions retain both component effects.
 
 ## Relics
+
+- **Window Shopper** (90 coins) - Recover half the net paid reroll cost, rounded down, when rerolling again or leaving a shop without buying from that stock. Total refund capped at 25 coins per visit, shared in Tag; free and LP-paid rolls do not count.
 
 - **Central Anchor** (95 coins) — Your face-up non-Token monster in the centre Main Monster Zone gains 400 ATK/DEF while both outermost Main Monster Zones contain face-up non-Token monsters.
 - **Outer Outposts** (90 coins) — Face-up non-Token monsters in your two outermost Main Monster Zones gain 350 ATK while your centre Main Monster Zone contains a face-up non-Token monster.

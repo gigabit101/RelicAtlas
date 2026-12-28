@@ -56,6 +56,7 @@ def on_content_loaded(content):
     rules.current = current
 
 def on_cards_installed(game):
-    from . import foundry, lp_capacity
+    from . import foundry, lp_capacity, window_shopper
     foundry.install(game)
     lp_capacity.install(game)
+    window_shopper.defer_install(game)
