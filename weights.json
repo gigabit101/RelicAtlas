@@ -344,6 +344,7 @@
       "weight": 0.4,
       "deck": false
     },
-    "relic_atlas_window_shopper": {"weight": 0.7, "deck": false}
+    "relic_atlas_window_shopper": {"weight": 0.7, "deck": false},
+    "relic_atlas_dark_metamorphosis": {"weight": 0.3, "deck": false}
   }
 }

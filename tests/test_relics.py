@@ -12,11 +12,11 @@ contracts = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(contracts)
 rows = json.loads((ROOT / "relics.json").read_text(encoding="utf-8"))["add"]
 keys = {r["key"] for r in rows}
-assert len(rows) == len(keys) == 131
-assert len({r["name"].casefold() for r in rows}) == 131
+assert len(rows) == len(keys) == 132
+assert len({r["name"].casefold() for r in rows}) == 132
 bases = {r["key"] for r in rows if not r.get("fused_from")}
 fused = [r for r in rows if r.get("fused_from")]
-assert len(bases) == 87 and len(fused) == 44
+assert len(bases) == 88 and len(fused) == 44
 assert all(len(r["fused_from"]) == (3 if r["key"] in {"relic_atlas_life_eternal","relic_atlas_grand_tactical_grimoire"} else 2) and set(r["fused_from"]) <= keys for r in fused)
 assert len({p for r in fused for p in r["fused_from"]}) == 90
 assert all(k.startswith(contracts.PREFIX) or k == "dimensional_vault" for k in keys)
@@ -24,8 +24,8 @@ assert {"relic_atlas_" + k for k in contracts.BOUNTIES} <= bases
 weights = json.loads((ROOT / "weights.json").read_text(encoding="utf-8"))["relics"]
 assert set(weights) == bases and all(w["weight"] > 0 for w in weights.values())
 lua_keys = {p.stem for p in (ROOT / "relics").glob("*.lua")}
-assert len(lua_keys) == 94 and lua_keys <= keys
-assert len(lua_keys & bases) == 62
+assert len(lua_keys) == 95 and lua_keys <= keys
+assert len(lua_keys & bases) == 63
 assert bases - lua_keys == {"relic_atlas_" + key for key in contracts.BOUNTIES} | {"dimensional_vault","relic_atlas_pocket_dimension","relic_atlas_astral_repository","relic_atlas_void_codex","relic_atlas_fusion_foundry","relic_atlas_window_shopper","relic_atlas_vitality_crystal","relic_atlas_heart_reservoir","relic_atlas_eternal_heart"}
 # Every new paired fusion contains exactly its two guarded base effects.
 for recipe in ("sovereigns_guard", "arcane_engine", "last_bastion", "eternal_seal"):
@@ -149,3 +149,14 @@ for previous in (original,old):
         assert wrapper({"artifacts":[I],"cap":10})=={"extra":80,"copies":2}
         assert wrapper({"artifacts":[],"cap":10})=={"extra":10,"copies":2}
 print("Extra Deck capacity, nested fusions, old wrapper order and lower base cap passed")
+
+
+# Dark Metamorphosis exposes exactly the seven known Dark Fusion recipes.
+# Native engine tests additionally use each real card script.
+import re
+dark = (ROOT / "relics" / "relic_atlas_dark_metamorphosis.lua").read_text(encoding="utf-8")
+expected_dark = {13293158, 21947653, 22160245, 50282757, 58332301, 86676862, 86165817}
+assert {int(code) for code in re.findall(r"\[(\d+)\]=function", dark)} == expected_dark
+assert "se==proc" in dark and "original(e,se,sp,st,...)" in dark
+assert "used==D.GetTurnCount()" in dark and "c:SetMaterial(materials)" in dark
+print("Dark Metamorphosis recipe and scoped summon-condition coverage passed")

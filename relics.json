@@ -1195,6 +1195,14 @@
       "price": 90,
       "art": "Goblin of Greed",
       "tag": "other"
+    },
+    {
+      "key": "relic_atlas_dark_metamorphosis",
+      "name": "Dark Metamorphosis",
+      "description": "Once per turn, you can Fusion Summon a supported Evil HERO monster that requires Dark Fusion by Tributing just 1 face-up monster you control that is one of its actual Fusion Materials, without Dark Fusion or its other materials. This does not add Dark Fusion's protection.",
+      "price": 175,
+      "art": "Dark Hole",
+      "tag": "other"
     }
   ]
 }

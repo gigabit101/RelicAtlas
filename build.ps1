@@ -19,6 +19,7 @@ $files = @(
     "code/python/foundry.py",
     "code/python/window_shopper.py",
     "code/python/lp_capacity.py",
+    "relics/relic_atlas_dark_metamorphosis.lua",
     "relics/relic_atlas_artificers_guarantee.lua",
     "relics/relic_atlas_backrow_audit.lua",
     "relics/relic_atlas_backrow_bunker.lua",

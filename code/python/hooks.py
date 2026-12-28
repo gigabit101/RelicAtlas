@@ -60,3 +60,15 @@ def on_cards_installed(game):
     foundry.install(game)
     lp_capacity.install(game)
     window_shopper.defer_install(game)
+
+
+DARK_FUSIONS = {13293158, 21947653, 22160245, 50282757, 58332301, 86676862, 86165817}
+
+
+def on_relic_allowed(run, key):
+    # Keep this optional card-pack relic out of shops if none of its
+    # supported Fusion Monsters exist in the installed card catalogue.
+    if key != "relic_atlas_dark_metamorphosis":
+        return True
+    import campaign
+    return any(cid in campaign.BY_ID for cid in DARK_FUSIONS)

@@ -2,12 +2,17 @@
   "format": 1,
   "id": "relic-atlas",
   "name": "Relic Atlas",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "author": "Gigabit101",
-  "description": "87 tactical, deck-building and rule-changing relics plus 44 automatic fusions. Solo and Tag.",
+  "description": "88 tactical, deck-building and rule-changing relics plus 44 automatic fusions. Solo and Tag.",
   "separateSave": true,
   "updateUrl": "https://github.com/gigabit101/RelicAtlas",
   "changelog": [
+    {
+      "version": "1.5.0",
+      "date": "2026-12-28",
+      "notes": ["Dark Metamorphosis: Once per turn, Fusion Summon a supported Dark Fusion-restricted Evil HERO monster by Tributing one valid face-up Fusion Material, without the spell or other materials. Supports all seven compatible monsters in the current card pack."]
+    },
     {
       "version": "1.4.0",
       "date": "2026-12-28",
