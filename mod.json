@@ -2,12 +2,17 @@
   "format": 1,
   "id": "relic-atlas",
   "name": "Relic Atlas",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "author": "Gigabit101",
   "description": "86 tactical, deck-building and rule-changing relics plus 44 automatic fusions. Solo and Tag.",
   "separateSave": true,
   "updateUrl": "https://github.com/gigabit101/RelicAtlas",
   "changelog": [
+    {
+      "version": "1.3.1",
+      "date": "2026-12-28",
+      "notes": ["Relic Atlas relics now display a small source badge in the shop, relic ledger and owned relic icons. Badges shrink with expanded shops. Gameplay is unchanged."]
+    },
     {
       "version": "1.3.0",
       "date": "2026-12-28",

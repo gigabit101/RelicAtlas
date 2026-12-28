@@ -14,6 +14,7 @@ $files = @(
     "run.json",
     "README.md",
     "rules/contracts.py",
+    "code/main.js",
     "code/python/hooks.py",
     "code/python/foundry.py",
     "code/python/lp_capacity.py",

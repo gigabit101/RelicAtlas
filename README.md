@@ -1,6 +1,6 @@
 # Relic Atlas
 
-Standalone expansion for Rogue Duelist 0.2.69: 86 base relics, 44 automatic fusions. Works in solo and cooperative Tag. Both players must enable the same mod version, order and options. No base or other mod relics are changed. Use a separate test run first. Relics use existing card artwork references, not bundled art.
+Standalone expansion for Rogue Duelist 0.2.69: 86 base relics, 44 automatic fusions. Works in solo and cooperative Tag. Both players must enable the same mod version, order and options. No base or other mod relics are changed. Use a separate test run first. Relics use existing card artwork references, not bundled art. A small Relic Atlas badge identifies our relics in the shop and relic ledger; compact RA badges mark owned relic icons. Shop badges automatically shorten as additional relic slots narrow the tiles.
 
 Contract effects use selected printed card data; in Tag, either teammate may qualify, but a shared reward is paid only once. Rewards from the contract group are capped at 160 coins and 1,200 LP per victory, before native healing restrictions. Tactical effects do not stack with another copy of themselves; native fusions retain both component effects.
 
