@@ -2,8 +2,8 @@
   "format": 1,
   "id": "relic-atlas",
   "name": "Relic Atlas",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": "Gigabit101",
-  "description": "66 tactical, deck-building and rule-changing relics plus 34 automatic fusions. Solo and Tag.",
+  "description": "74 tactical, deck-building and rule-changing relics plus 38 automatic fusions. Solo and Tag.",
   "separateSave": true
 }

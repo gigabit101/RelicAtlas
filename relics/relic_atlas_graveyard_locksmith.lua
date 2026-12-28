@@ -1,0 +1,21 @@
+do
+ __relic_atlas_v5=__relic_atlas_v5 or {}
+ if not __relic_atlas_v5.graveyard_locksmith then
+  __relic_atlas_v5.graveyard_locksmith=true
+local used=false
+do local e=Effect.GlobalEffect() e:SetType(EFFECT_TYPE_FIELD|EFFECT_TYPE_CONTINUOUS) e:SetCode(EVENT_CHAIN_SOLVING)  e:SetOperation(function(e,tp,eg,ep,ev,re,r,rp)
+ if used or rp~=1 or not re then return end
+ local ok,g=Duel.GetOperationInfo(ev,CATEGORY_REMOVE)
+ if not ok or not g then return end
+ local c=g:Filter(function(c) return c:IsControler(0) and c:IsLocation(LOCATION_GRAVE) end,nil):GetFirst()
+ if not c then return end
+ used=true Relic.Flash()
+ local q=Effect.GlobalEffect() q:SetType(EFFECT_TYPE_FIELD) q:SetCode(EFFECT_CANNOT_REMOVE)
+ q:SetProperty(EFFECT_FLAG_PLAYER_TARGET) q:SetTargetRange(0,1)
+ q:SetTarget(function(_,tc) return tc==c and tc:IsLocation(LOCATION_GRAVE) end)
+ q:SetReset(RESET_CHAIN) Duel.RegisterEffect(q,0)
+ local cleanup=Effect.GlobalEffect() cleanup:SetType(EFFECT_TYPE_FIELD|EFFECT_TYPE_CONTINUOUS) cleanup:SetCode(EVENT_CHAIN_SOLVED)
+ cleanup:SetOperation(function(z,_,_,_,link) if link==ev then q:Reset() z:Reset() end end) cleanup:SetReset(RESET_CHAIN) Duel.RegisterEffect(cleanup,0)
+end) Duel.RegisterEffect(e,0) end
+ end
+end

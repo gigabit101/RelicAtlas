@@ -917,6 +917,114 @@
       ],
       "art": "Spell Reproduction",
       "tag": "other"
+    },
+    {
+      "key": "relic_atlas_tribute_tax",
+      "name": "Tribute Tax",
+      "description": "Once per turn, when your opponent Tributes a monster from your Monster Zone, gain 800 LP.",
+      "price": 110,
+      "art": "Soul Exchange",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_pendulum_echo",
+      "name": "Pendulum Echo",
+      "description": "Once per Duel, after your side successfully Pendulum Summons, the monsters you Pendulum Summoned gain 400 ATK until the end of that turn.",
+      "price": 130,
+      "art": "Pendulum Machine",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_unbreakable_seal",
+      "name": "Unbreakable Seal",
+      "description": "Once per Duel, when an opposing effect resolves that explicitly specifies changing one of your face-up monsters face-down, prevent one specified monster from being turned face-down during that Chain Link.",
+      "price": 160,
+      "art": "Book of Moon",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_graveyard_locksmith",
+      "name": "Graveyard Locksmith",
+      "description": "Once per Duel, when an opposing effect resolves that explicitly specifies banishing a card in your GY, protect one specified card from being banished by that Chain Link. Costs and unspecified removals are unaffected.",
+      "price": 160,
+      "art": "Gravekeeper's Guard",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_counter_battery",
+      "name": "Counter Battery",
+      "description": "Gain 200 LP for each counter removed from your face-up cards that remain on your field (up to 800 LP per turn). Counter losses from cards leaving the field or being turned face-down do not count.",
+      "price": 130,
+      "art": "Cross Counter",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_empty_throne",
+      "name": "Empty Throne",
+      "description": "At the end of your turn, if you control exactly one face-up non-Link monster and no other monsters, it gains 600 DEF until the end of your opponent's next turn.",
+      "price": 90,
+      "art": "Guardian of the Throne Room",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_final_material",
+      "name": "Final Material",
+      "description": "Once per Duel, when a face-up Xyz Monster you control loses its last material while remaining on your field, it gains 700 ATK until the end of that turn.",
+      "price": 115,
+      "art": "XYZ-Dragon Cannon",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_temporal_anchor",
+      "name": "Temporal Anchor",
+      "description": "Once per Duel, when an opponent temporarily banishes a face-up non-Token monster from your Monster Zone by an effect, return it during the next Standby Phase if it is still temporarily banished and can return. A native earlier return is not delayed.",
+      "price": 145,
+      "art": "Interdimensional Matter Transporter",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_sovereigns_guard",
+      "name": "Sovereign's Guard",
+      "description": "Once per turn, when your opponent Tributes a monster from your Monster Zone, gain 800 LP.\nAt the end of your turn, if you control exactly one face-up non-Link monster and no other monsters, it gains 600 DEF until the end of your opponent's next turn.",
+      "fused_from": [
+        "relic_atlas_tribute_tax",
+        "relic_atlas_empty_throne"
+      ],
+      "art": "Soul Exchange",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_arcane_engine",
+      "name": "Arcane Engine",
+      "description": "Once per Duel, after your side successfully Pendulum Summons, the monsters you Pendulum Summoned gain 400 ATK until the end of that turn.\nGain 200 LP for each counter removed from your face-up cards that remain on your field (up to 800 LP per turn). Counter losses from cards leaving the field or being turned face-down do not count.",
+      "fused_from": [
+        "relic_atlas_pendulum_echo",
+        "relic_atlas_counter_battery"
+      ],
+      "art": "Pendulum Machine",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_last_bastion",
+      "name": "Last Bastion",
+      "description": "Once per Duel, when an opposing effect resolves that explicitly specifies changing one of your face-up monsters face-down, prevent one specified monster from being turned face-down during that Chain Link.\nOnce per Duel, when a face-up Xyz Monster you control loses its last material while remaining on your field, it gains 700 ATK until the end of that turn.",
+      "fused_from": [
+        "relic_atlas_unbreakable_seal",
+        "relic_atlas_final_material"
+      ],
+      "art": "XYZ-Dragon Cannon",
+      "tag": "other"
+    },
+    {
+      "key": "relic_atlas_eternal_seal",
+      "name": "Eternal Seal",
+      "description": "Once per Duel, when an opposing effect resolves that explicitly specifies banishing a card in your GY, protect one specified card from being banished by that Chain Link. Costs and unspecified removals are unaffected.\nOnce per Duel, when an opponent temporarily banishes a face-up non-Token monster from your Monster Zone by an effect, return it during the next Standby Phase if it is still temporarily banished and can return. A native earlier return is not delayed.",
+      "fused_from": [
+        "relic_atlas_graveyard_locksmith",
+        "relic_atlas_temporal_anchor"
+      ],
+      "art": "Gravekeeper's Guard",
+      "tag": "other"
     }
   ]
 }
