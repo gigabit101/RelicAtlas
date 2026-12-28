@@ -49,6 +49,8 @@ do
    lock:SetReset(RESET_PHASE|PHASE_END|RESET_OPPO_TURN,D.GetTurnPlayer()==1-tp and 2 or 1)
    D.RegisterEffect(lock,tp)
    used=D.GetTurnCount()
+   -- EVENT_ADJUST registers the lock after the initial zone refresh; request another pass.
+   if D.Readjust then D.Readjust() end
    Relic.Flash()
   end)
   Duel.RegisterEffect(after,0)
@@ -124,6 +126,8 @@ do
    lock:SetReset(RESET_PHASE|PHASE_END|RESET_OPPO_TURN,D.GetTurnPlayer()==1-tp and 2 or 1)
    D.RegisterEffect(lock,tp)
    D.RegisterFlagEffect(tp,0x52414D1A,0,0,1)
+   -- Recompute disabled zones before the current chain finishes.
+   if D.Readjust then D.Readjust() end
    Relic.Flash()
   end)
   Duel.RegisterEffect(after,0)

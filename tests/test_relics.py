@@ -510,6 +510,15 @@ for recipe in ('ojama_neighborhood','ojama_royal_decree','clockwork_covenant','d
         assert [p.stem for p in (ROOT/'relics').glob('*.lua') if guard.casefold() in p.read_text(encoding='utf-8').casefold()] == [row['key']],recipe
     else:
         assert actual==pair,recipe
+# Locks are registered during EVENT_ADJUST, after the native disabled-field
+# refresh. Readjust immediately before CHAIN_END so the client sees the
+# complete disabled mask rather than waiting on the next board action.
+for name, expected in (('eviction_notice',1),('ojama_neighborhood',2)):
+    lua=(ROOT/'relics'/('relic_atlas_'+name+'.lua')).read_text(encoding='utf-8')
+    assert lua.count('if D.Readjust then D.Readjust() end')==expected,name
+    assert lua.count('D.RegisterEffect(lock,tp)')==expected,name
+    for part in lua.split('D.RegisterEffect(lock,tp)')[1:]:
+        assert 'if D.Readjust then D.Readjust() end' in part.split('Relic.Flash()',1)[0],name
 print('Ojama and Destiny HERO gates and exclusive lock/summon bonuses passed')
 
 

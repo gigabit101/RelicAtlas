@@ -2,12 +2,17 @@
   "format": 1,
   "id": "relic-atlas",
   "name": "Relic Atlas",
-  "version": "1.8.1",
+  "version": "1.8.2",
   "author": "Gigabit101",
   "description": "158 tactical, deck-building and rule-changing relics plus 79 automatic fusions. Solo and Tag.",
   "separateSave": true,
   "updateUrl": "https://github.com/gigabit101/RelicAtlas",
   "changelog": [
+    {
+      "version": "1.8.2",
+      "date": "2026-12-28",
+      "notes": ["Fixed Eviction Notice and Ojama Neighborhood so newly locked Monster Zones refresh before the Fusion Summon chain ends. Existing lock duration and eligibility are unchanged."]
+    },
     {
       "version": "1.8.1",
       "date": "2026-12-28",
