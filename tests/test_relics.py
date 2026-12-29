@@ -668,3 +668,51 @@ for recipe in ('everlasting_pages','living_storybook','dual_scale_symphony','vor
     else:
         assert actual==pair,recipe
 print('Toon actual type, Odd-Eyes selected-deck gates, Tag partners and fusion-exclusive recipes passed')
+
+# Complete Collection options affect only new Atlas offers and never recipes.
+from itertools import product
+era_ids = ('gx', '5ds', 'zexal', 'arcv', 'vrains')
+all_methods = {i: {'id': i, 'data': {'type': 1 | bit}}
+               for i, bit in enumerate(capacity._METHOD_BITS.values(), 1)}
+entry = {'id': 'rd-complete-collection', 'package': 'rd_complete_collection', 'trusted': True}
+native_eras = 'mods.rd_complete_collection.installed_eras'
+opts = {k: True for k in era_ids}
+fake = {
+    'mod_hooks': SimpleNamespace(enabled=lambda: [entry]),
+    'mod_events': SimpleNamespace(options=lambda: {'rd-complete-collection': opts}),
+    'campaign': SimpleNamespace(BY_ID=all_methods),
+}
+synchro = capacity.BLACKWING_RELICS | capacity.SYNCHRON_RELICS | capacity.ROSE_RELICS | capacity.RESONATOR_RELICS | {'relic_atlas_ascendant_stone','relic_atlas_ancient_stone_guard'}
+xyz = capacity.UTOPIA_RELICS | capacity.GALAXY_RELICS | {'relic_atlas_rank_bridge','relic_atlas_rank_manifest','relic_atlas_material_exchange','relic_atlas_final_material','relic_atlas_overlay_insurance'}
+pendulum = capacity.ODD_EYES_RELICS | {'relic_atlas_pendulum_compromise','relic_atlas_pendulum_echo','relic_atlas_reinforced_scales'}
+link = {'relic_atlas_link_defiance','relic_atlas_extra_quartet'}
+assert (synchro | xyz | pendulum | link) <= bases
+with patch.dict(sys.modules, fake):
+    for values in product((False, True), repeat=len(era_ids)):
+        opts.update(zip(era_ids, values))
+        disabled = set()
+        if not any(opts[k] for k in era_ids[1:]): disabled |= synchro
+        if not any(opts[k] for k in era_ids[2:]): disabled |= xyz
+        if not any(opts[k] for k in era_ids[3:]): disabled |= pendulum
+        if not opts['vrains']: disabled |= link
+        assert {k for k in bases if not capacity._generation_allows(k)} == disabled
+    # Effective installed profile is authoritative over a pending option change.
+    opts.update(dict.fromkeys(era_ids, True))
+    with patch.dict(sys.modules, {native_eras: SimpleNamespace(ACTIVE=['gx','5ds','expansion','atk'])}):
+        assert {k for k in bases if not capacity._generation_allows(k)} == xyz | pendulum | link
+        assert not capacity.on_relic_allowed({}, 'relic_atlas_link_defiance')
+        assert capacity.on_relic_allowed({}, 'relic_atlas_level_distortion')
+        assert capacity.on_relic_allowed({}, 'relic_atlas_equilibrium_stone')
+        assert capacity.on_relic_allowed({}, 'relic_atlas_broken_link')
+    # If the module is enabled but contains no Link monsters, the contract
+    # and Link Defiance are still excluded; this does not ban arbitrary cards.
+    fake['campaign'].BY_ID={i:c for i,c in all_methods.items() if not c['data']['type'] & 0x4000000}
+    assert all(not capacity._generation_allows(k) for k in link)
+    assert capacity._generation_allows('relic_atlas_rank_bridge')
+    fake['campaign'].BY_ID=all_methods
+    opts.update(dict.fromkeys(era_ids, False))
+    with patch.dict(sys.modules, {'mod_hooks': SimpleNamespace(enabled=lambda: [{'id': 'some-other-mod'}])}):
+        assert all(capacity._generation_allows(k) for k in bases)
+    with patch.dict(sys.modules, {'mod_events': SimpleNamespace(options=lambda: {})}):
+        assert all(capacity._generation_allows(k) for k in bases)
+print('Complete Collection era options: 32 combinations, installed-profile priority, missing-card/no-mod/no-option cases passed')

@@ -4,6 +4,10 @@ Standalone expansion for Rogue Duelist 0.2.69: 158 base relics, 79 automatic fus
 
 Contract effects use selected printed card data; in Tag, either teammate may qualify, but a shared reward is paid only once. Rewards from the contract group are capped at 160 coins and 1,200 LP per victory, before native healing restrictions. Tactical effects do not stack with another copy of themselves; native fusions retain both component effects.
 
+## Complete Collection era compatibility
+
+When Rogue Duelist - Complete Collection is active, Relic Atlas reads its effective installed generation profile (falling back to the game's native mod options). New relic offers, including opponent previews, exclude mechanics that are disabled or have no cards in the loaded catalogue. Synchro uses 5D's or a later era, Xyz uses ZEXAL or later, Pendulum uses ARC-V or VRAINS, and Link uses VRAINS. Archetype relics still require a qualifying selected deck; later enabled eras can support earlier mechanics. Generic effects that work with older cards remain available. Existing owned relics, stock already generated, and fusion recipes are not removed or rewritten. Other mods are unaffected; if Complete Collection is absent or its profile cannot be read, the existing eligibility rules apply.
+
 ## Archetype shop priority
 
 Eligible deck-specific Relic Atlas relics receive a 250x relative base-weight multiplier in native relic offers. Individual rarity ratios, card requirements, shop eligibility, skip penalties and fusion restrictions remain unchanged. Either Tag partner can qualify using their own selected deck. This does not change weights or eligibility for any other mod or vanilla relic, so the shop retains variety. The multiplier is not a guaranteed slot.

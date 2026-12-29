@@ -2,12 +2,17 @@
   "format": 1,
   "id": "relic-atlas",
   "name": "Relic Atlas",
-  "version": "1.8.2",
+  "version": "1.8.3",
   "author": "Gigabit101",
   "description": "158 tactical, deck-building and rule-changing relics plus 79 automatic fusions. Solo and Tag.",
   "separateSave": true,
   "updateUrl": "https://github.com/gigabit101/RelicAtlas",
   "changelog": [
+    {
+      "version": "1.8.3",
+      "date": "2026-12-29",
+      "notes": ["Complete Collection: new shop and opponent-preview relic offers respect the effective enabled era profile and loaded summon mechanics. Disabled Synchro, Xyz, Pendulum and Link-dependent relics stay out of the pool; later enabled eras can still support earlier mechanics. Existing owned relics, already generated stock and fusion recipes are unchanged."]
+    },
     {
       "version": "1.8.2",
       "date": "2026-12-28",

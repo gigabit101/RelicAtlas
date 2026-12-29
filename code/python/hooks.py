@@ -87,6 +87,8 @@ def on_content_loaded(content):
     rules.current = current
 
 def on_cards_installed(game):
+    global _catalogue_cache
+    _catalogue_cache = (None, -1, frozenset())
     from . import foundry, lp_capacity, window_shopper
     foundry.install(game)
     lp_capacity.install(game)
@@ -577,7 +579,104 @@ def _toon_odd_deck_allows(run, key, cards):
     return len(pend) >= 2
 
 
+# Complete Collection 3.0.38/3.0.39 publishes these exact native option IDs.
+# Its later eras independently include the older summon methods. A disabled
+# VRAINS module does not disable Fusion/Synchro/Xyz/Pendulum support.
+_COLLECTION_ID = "rd-complete-collection"
+_ERA_IDS = frozenset(("gx", "5ds", "zexal", "arcv", "vrains"))
+_METHOD_ERAS = {
+    "synchro": frozenset(("5ds", "zexal", "arcv", "vrains")),
+    "xyz": frozenset(("zexal", "arcv", "vrains")),
+    "pendulum": frozenset(("arcv", "vrains")),
+    "link": frozenset(("vrains",)),
+}
+_METHOD_BITS = {"synchro": 0x2000, "xyz": 0x800000,
+                "pendulum": 0x1000000, "link": 0x4000000}
+_catalogue_cache = (None, -1, frozenset())
+
+
+def _complete_collection_eras():
+    """Read the active profile, not another mod's preferences or saved run."""
+    try:
+        import sys
+        import mod_hooks
+        import mod_events
+        entry = next((m for m in mod_hooks.enabled() if isinstance(m, dict)
+                      and m.get('id') == _COLLECTION_ID), None)
+        if entry is None:
+            return None
+        # AIO regenerates installed_eras.py when applying modules. Its loaded
+        # ACTIVE is authoritative for this session; options may await restart.
+        package = entry.get('package')
+        active = getattr(sys.modules.get('mods.' + package + '.installed_eras'), 'ACTIVE', None) if isinstance(package, str) else None
+        if isinstance(active, (list, tuple)) and all(isinstance(x, str) for x in active):
+            return _ERA_IDS.intersection(active)
+        options = mod_events.options().get(_COLLECTION_ID, {})
+        if not isinstance(options, dict) or not any(type(options.get(k)) is bool for k in _ERA_IDS):
+            return None
+        # Official manifest defaults are true, but only explicit booleans
+        # may disable a module. Unknown settings fail open.
+        return frozenset(k for k in _ERA_IDS if options.get(k) is not False)
+    except (ImportError, AttributeError, TypeError, ValueError):
+        return None
+
+
+def _catalogue_methods():
+    """One scan per loaded card catalogue, never once per relic candidate."""
+    global _catalogue_cache
+    import campaign
+    cards = getattr(campaign, 'BY_ID', None)
+    if not isinstance(cards, dict) or not cards:
+        return None
+    previous, size, methods = _catalogue_cache
+    if cards is previous and len(cards) == size:
+        return methods
+    mask = 0
+    for card in cards.values():
+        kind = _kind(card)
+        if kind & 1:
+            mask |= kind
+    methods = frozenset(k for k, bit in _METHOD_BITS.items() if mask & bit)
+    _catalogue_cache = (cards, len(cards), methods)
+    return methods
+
+
+def _generation_allows(key):
+    """Only veto new offers for mechanics disabled or absent in active AIO."""
+    if key in BLACKWING_RELICS | SYNCHRON_RELICS | ROSE_RELICS | RESONATOR_RELICS | {
+            'relic_atlas_ascendant_stone', 'relic_atlas_ancient_stone_guard'}:
+        required = ('synchro',)
+    elif key in UTOPIA_RELICS | GALAXY_RELICS | {
+            'relic_atlas_rank_bridge', 'relic_atlas_rank_manifest',
+            'relic_atlas_material_exchange', 'relic_atlas_final_material',
+            'relic_atlas_overlay_insurance'}:
+        required = ('xyz',)
+    elif key in ODD_EYES_RELICS | {
+            'relic_atlas_pendulum_compromise', 'relic_atlas_pendulum_echo',
+            'relic_atlas_reinforced_scales'}:
+        required = ('pendulum',)
+    elif key == 'relic_atlas_link_defiance':
+        required = ('link',)
+    elif key == 'relic_atlas_extra_quartet':
+        required = ('synchro', 'xyz', 'link')
+    else:
+        return True
+    eras = _complete_collection_eras()
+    if eras is None:
+        return True
+    if any(not (_METHOD_ERAS[k] & eras) for k in required):
+        return False
+    # Each selected module must actually provide compatible cards. Other
+    # mods can supply cards from an enabled method; never infer from names.
+    try:
+        methods = _catalogue_methods()
+    except (ImportError, AttributeError, TypeError, ValueError):
+        methods = None
+    return methods is None or all(k in methods for k in required)
+
 def on_relic_allowed(run, key):
+    if not _generation_allows(key):
+        return False
     # Apply each gate independently to the two Tag decks.
     if key == "relic_atlas_dark_metamorphosis":
         import campaign
