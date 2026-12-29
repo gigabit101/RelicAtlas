@@ -101,7 +101,8 @@ def apply(run, info):
     import relic_affinity
     owned = run.get("artifacts") or []
     active = {k for k in BOUNTIES if relic_fusions.have(owned,PREFIX+k)}
-    if not active:
+    sacred = relic_fusions.have(owned, PREFIX+"sacred_offering")
+    if not active and not sacred:
         return
     # For cooperative games, only the host's wallet and LP are authoritative.
     decks = [run]
@@ -116,7 +117,10 @@ def apply(run, info):
     for d in decks:
         eligible.update(qualify(d,campaign.BY_ID))
     earned=active&eligible
-    gold=min(GOLD_CAP,sum(BOUNTIES[k][0] for k in earned))
+    blow = info.get("final_blow") or {}
+    card = campaign.BY_ID.get(blow.get("card"), {}) if isinstance(blow, dict) else {}
+    ra_finish = sacred and (num(card, "alias") or card.get("id")) == 10000010
+    gold=min(GOLD_CAP,sum(BOUNTIES[k][0] for k in earned)+(50 if ra_finish else 0))
     heal=min(HEAL_CAP,sum(BOUNTIES[k][1] for k in earned))
     if gold:
         run["gold"]=min(int(getattr(content,"MAX_COINS",999999)),int(run.get("gold",0))+gold)

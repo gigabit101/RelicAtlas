@@ -12,20 +12,21 @@ contracts = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(contracts)
 rows = json.loads((ROOT / "relics.json").read_text(encoding="utf-8"))["add"]
 keys = {r["key"] for r in rows}
-assert len(rows) == len(keys) == 237
-assert len({r["name"].casefold() for r in rows}) == 237
+assert len(rows) == len(keys) == 933
+assert all(__import__("re").fullmatch(r"[a-z0-9_]{2,40}", k) for k in keys)
+assert len({r["name"].casefold() for r in rows}) == 933
 bases = {r["key"] for r in rows if not r.get("fused_from")}
 fused = [r for r in rows if r.get("fused_from")]
-assert len(bases) == 158 and len(fused) == 79
+assert len(bases) == 622 and len(fused) == 311
 assert all(len(r["fused_from"]) == (3 if r["key"] in {"relic_atlas_life_eternal","relic_atlas_grand_tactical_grimoire"} else 2) and set(r["fused_from"]) <= keys for r in fused)
-assert len({p for r in fused for p in r["fused_from"]}) == 160
+assert len({p for r in fused for p in r["fused_from"]}) == 624
 assert all(k.startswith(contracts.PREFIX) or k == "dimensional_vault" for k in keys)
 assert {"relic_atlas_" + k for k in contracts.BOUNTIES} <= bases
 weights = json.loads((ROOT / "weights.json").read_text(encoding="utf-8"))["relics"]
 assert set(weights) == bases and all(w["weight"] > 0 for w in weights.values())
 lua_keys = {p.stem for p in (ROOT / "relics").glob("*.lua")}
-assert len(lua_keys) == 200 and lua_keys <= keys
-assert len(lua_keys & bases) == 133
+assert len(lua_keys) == 895 and lua_keys <= keys
+assert len(lua_keys & bases) == 596
 # Native 0.2.69 side-1 mirroring rewrites literal player comparisons. An
 # absolute callback expression like ep~=1-tp must be parenthesized or computed
 # in a local variable, or the native rewriter changes it to ep~=0-tp.
@@ -33,7 +34,7 @@ import re
 unsafe_relative_compare = re.compile(r"(?:\b(?:ep|rp|tp)|:GetOwner\(\)|:GetOwnerPlayer\(\)|Duel.GetTurnPlayer\(\))\s*(?:==|~=)\s*[01]\s*[-+~^]")
 for lua in (ROOT / "relics").glob("*.lua"):
     assert not unsafe_relative_compare.search(lua.read_text(encoding="utf-8")), lua.name
-assert bases - lua_keys == {"relic_atlas_" + key for key in contracts.BOUNTIES} | {"dimensional_vault","relic_atlas_pocket_dimension","relic_atlas_astral_repository","relic_atlas_void_codex","relic_atlas_fusion_foundry","relic_atlas_window_shopper","relic_atlas_vitality_crystal","relic_atlas_heart_reservoir","relic_atlas_eternal_heart"}
+assert bases - lua_keys == {"relic_atlas_" + key for key in contracts.BOUNTIES} | {"relic_atlas_sacred_offering","dimensional_vault","relic_atlas_pocket_dimension","relic_atlas_astral_repository","relic_atlas_void_codex","relic_atlas_fusion_foundry","relic_atlas_window_shopper","relic_atlas_vitality_crystal","relic_atlas_heart_reservoir","relic_atlas_eternal_heart"}
 # Every new paired fusion contains exactly its two guarded base effects.
 for recipe in ("sovereigns_guard", "arcane_engine", "last_bastion", "eternal_seal"):
     row = next(r for r in fused if r["key"] == "relic_atlas_" + recipe)
@@ -153,7 +154,7 @@ print("Native UI origin metadata bridge is scoped, reload-safe and idempotent")
 priority = json.loads((ROOT / "weights.json").read_text(encoding="utf-8"))["categories"]["relic_atlas_archetype_priority"]
 archetype_keys = set().union(*(v for k, v in vars(capacity).items() if k.endswith("_RELICS") and isinstance(v, set)))
 assert set(priority["relics"]) == archetype_keys | {"relic_atlas_dark_metamorphosis"}
-assert len(priority["relics"]) == 71 and priority["multiplier"] == 250
+assert len(priority["relics"]) == 535 and priority["multiplier"] == 250
 assert set(priority["relics"]) <= bases
 assert weights["relic_atlas_heroic_rescue"]["weight"] < weights["relic_atlas_skyscraper_blueprint"]["weight"]
 assert "relic_atlas_quick_attack" not in priority["relics"]
@@ -686,6 +687,10 @@ synchro = capacity.BLACKWING_RELICS | capacity.SYNCHRON_RELICS | capacity.ROSE_R
 xyz = capacity.UTOPIA_RELICS | capacity.GALAXY_RELICS | {'relic_atlas_rank_bridge','relic_atlas_rank_manifest','relic_atlas_material_exchange','relic_atlas_final_material','relic_atlas_overlay_insurance'}
 pendulum = capacity.ODD_EYES_RELICS | {'relic_atlas_pendulum_compromise','relic_atlas_pendulum_echo','relic_atlas_reinforced_scales'}
 link = {'relic_atlas_link_defiance','relic_atlas_extra_quartet'}
+synchro |= {k for k, r in capacity.ROSTER_GATES.items() if "synchro" in r[4]}
+xyz |= {k for k, r in capacity.ROSTER_GATES.items() if "xyz" in r[4]}
+pendulum |= {k for k, r in capacity.ROSTER_GATES.items() if "pendulum" in r[4]}
+link |= {k for k, r in capacity.ROSTER_GATES.items() if "link" in r[4]}
 assert (synchro | xyz | pendulum | link) <= bases
 with patch.dict(sys.modules, fake):
     for values in product((False, True), repeat=len(era_ids)):
@@ -716,3 +721,201 @@ with patch.dict(sys.modules, fake):
     with patch.dict(sys.modules, {'mod_events': SimpleNamespace(options=lambda: {})}):
         assert all(capacity._generation_allows(k) for k in bases)
 print('Complete Collection era options: 32 combinations, installed-profile priority, missing-card/no-mod/no-option cases passed')
+
+# Solomon: two loadouts, exact card identity and no cross-deck thresholds.
+def sol_card(i,t=17,level=4,alias=0):
+    return {'id':i,'data':{'type':t,'level':level,'alias':alias}}
+sol_cards={i:sol_card(i,33 if i==33396948 else 17,3 if i==33396948 else 1) for i in capacity.EXODIA_PIECES}
+sol_cards.update({i:sol_card(i,33) for i in (26202165,78010363,70791313)})
+sol_cards.update({i:sol_card(i) for i in (13039848,69140098,32864)})
+sol_cards.update({i:sol_card(i,2|0x10000) for i in (78986941,35762283)})
+sol_cards[9990001]=sol_card(9990001,17,1,alias=7902349)
+def sol_deck(seq):return {'pool':list(seq),'selected':list(range(len(seq)))}
+ex=sol_deck([33396948,7902349,26202165,70791313]);old=sol_deck([13039848,69140098,32864]*2+[78986941,35762283])
+single=sol_deck([7902349,9990001,70791313]); split_a=sol_deck([33396948]);split_b=sol_deck([7902349])
+with patch.dict(sys.modules,{'campaign':SimpleNamespace(BY_ID=sol_cards),'relic_affinity':SimpleNamespace(team=lambda r:[r])}):
+    assert all(capacity.on_relic_allowed(ex,k) for k in capacity.EXODIA_RELICS)
+    assert all(capacity.on_relic_allowed(old,k) for k in capacity.OLD_SCHOOL_RELICS)
+    assert not any(capacity.on_relic_allowed(old,k) for k in capacity.EXODIA_RELICS)
+    assert not any(capacity.on_relic_allowed(ex,k) for k in capacity.OLD_SCHOOL_RELICS)
+    assert not any(capacity.on_relic_allowed(single,k) for k in capacity.EXODIA_RELICS)
+    assert not capacity.on_relic_allowed(sol_deck([13039848]*6),'relic_atlas_veteran_company')
+    assert not capacity.on_relic_allowed(sol_deck([13039848,69140098,32864]*2),'relic_atlas_grandpas_orders')
+    assert not capacity.on_relic_allowed(sol_deck(list(capacity.EXODIA_PIECES)*2),'relic_atlas_veteran_company')
+with patch.dict(sys.modules,{'campaign':SimpleNamespace(BY_ID=sol_cards),'relic_affinity':SimpleNamespace(team=lambda r:[r,old])}):
+    assert all(capacity.on_relic_allowed(ex,k) for k in capacity.EXODIA_RELICS|capacity.OLD_SCHOOL_RELICS)
+with patch.dict(sys.modules,{'campaign':SimpleNamespace(BY_ID=sol_cards),'relic_affinity':SimpleNamespace(team=lambda r:[r,split_b])}):
+    assert not any(capacity.on_relic_allowed(split_a,k) for k in capacity.EXODIA_RELICS)
+# Fused recipes retain each exact base Lua body, with their own guarded bonus.
+for key in ('unbroken_tablet','forbidden_scripture','old_school_legion','grandpas_playbook'):
+    row=next(r for r in fused if r['key']=='relic_atlas_'+key)
+    parts=[(ROOT/'relics'/(k+'.lua')).read_text(encoding='utf8').strip() for k in row['fused_from']]
+    script=(ROOT/'relics'/(row['key']+'.lua')).read_text(encoding='utf8').strip()
+    assert script.startswith('\n\n'.join(parts)+'\n\n'),key
+print('Solomon loadouts, exact aliases, split-deck gates and fusion bodies passed')
+
+# Bakura: actual named cards, Fiend density and independent Tag decks.
+def bakura_card(i, t=33, race=8, alias=0):
+    return {'id': i, 'data': {'type': t, 'race': race, 'alias': alias}}
+bak_cards = {i: bakura_card(i, 2, 0) for i in capacity.SPIRIT_MESSAGES | {94212438, 95308449}}
+bak_cards.update({i: bakura_card(i) for i in (31829185, 4335645, 41442341, 53982768)})
+bak_cards[999991] = bakura_card(999991, alias=31829185)
+bak_cards[999992] = bakura_card(999992, race=1)
+board_deck = sol_deck([94212438, 31893528, 95308449])
+fiend_deck = sol_deck([999991, 4335645, 41442341, 53982768])
+with patch.dict(sys.modules, {'campaign': SimpleNamespace(BY_ID=bak_cards), 'relic_affinity': SimpleNamespace(team=lambda r:[r])}):
+    assert all(capacity.on_relic_allowed(board_deck, k) for k in capacity.BAKURA_BOARD_RELICS)
+    assert all(capacity.on_relic_allowed(fiend_deck, k) for k in capacity.BAKURA_FIEND_RELICS)
+    assert not any(capacity.on_relic_allowed(board_deck, k) for k in capacity.BAKURA_FIEND_RELICS)
+    assert not any(capacity.on_relic_allowed(fiend_deck, k) for k in capacity.BAKURA_BOARD_RELICS)
+    assert capacity.on_relic_allowed(sol_deck([95308449]), 'relic_atlas_countdown_toll')
+    assert not capacity.on_relic_allowed(sol_deck([94212438]), 'relic_atlas_spirit_tribute')
+    assert not capacity.on_relic_allowed(sol_deck([31829185,999991,4335645]), 'relic_atlas_necrofear_offering')
+    assert not capacity.on_relic_allowed(sol_deck([31829185,4335645,999992]), 'relic_atlas_necrofear_offering')
+    assert not capacity.on_relic_allowed({'pool':[94212438,31893528], 'selected':[0]}, 'relic_atlas_seance_shield')
+with patch.dict(sys.modules, {'campaign': SimpleNamespace(BY_ID=bak_cards), 'relic_affinity': SimpleNamespace(team=lambda r:[r,fiend_deck])}):
+    assert all(capacity.on_relic_allowed(board_deck, k) for k in capacity.BAKURA_BOARD_RELICS | capacity.BAKURA_FIEND_RELICS)
+with patch.dict(sys.modules, {'campaign': SimpleNamespace(BY_ID=bak_cards), 'relic_affinity': SimpleNamespace(team=lambda r:[r,sol_deck([31893528, 4335645,41442341])])}):
+    assert not capacity.on_relic_allowed(sol_deck([94212438,31829185]), 'relic_atlas_seance_shield')
+    assert not capacity.on_relic_allowed(sol_deck([94212438,31829185]), 'relic_atlas_necrofear_offering')
+for key in ('unbroken_seance', 'final_omen', 'necrofears_dominion', 'demons_contract'):
+    row = next(r for r in fused if r['key']=='relic_atlas_'+key)
+    parts = [(ROOT/'relics'/(k+'.lua')).read_text(encoding='utf8').strip() for k in row['fused_from']]
+    script = (ROOT/'relics'/(row['key']+'.lua')).read_text(encoding='utf8').strip()
+    assert script.startswith('\n\n'.join(parts)+'\n\n'), key
+print('Bakura exact cards, alias, split-deck gates and fusion bodies passed')
+
+# Marik: exact original Ra, actual Monster Reborn support, and independent Tag eligibility.
+marik_cards={i:bakura_card(i,33 if i in (10000010,102380) else 2,0) for i in (10000010,83764718,102380,54704216,56948373)}
+marik_cards[999993]=bakura_card(999993,33,0,alias=10000010)
+ra_deck=sol_deck([999993,83764718])
+burn_deck=sol_deck([102380,54704216,56948373])
+with patch.dict(sys.modules,{'campaign':SimpleNamespace(BY_ID=marik_cards),'relic_affinity':SimpleNamespace(team=lambda r:[r])}):
+    assert all(capacity.on_relic_allowed(ra_deck,k) for k in capacity.MARIK_RA_RELICS)
+    assert all(capacity.on_relic_allowed(burn_deck,k) for k in capacity.MARIK_BURN_RELICS)
+    assert not any(capacity.on_relic_allowed(ra_deck,k) for k in capacity.MARIK_BURN_RELICS)
+    assert not any(capacity.on_relic_allowed(burn_deck,k) for k in capacity.MARIK_RA_RELICS)
+    assert not capacity.on_relic_allowed(sol_deck([10000010]),'relic_atlas_divine_resurgence')
+    assert not capacity.on_relic_allowed(sol_deck([102380]),'relic_atlas_torturers_bargain')
+    assert not capacity.on_relic_allowed({'pool':[10000010,83764718],'selected':[0]},'relic_atlas_divine_resurgence')
+with patch.dict(sys.modules,{'campaign':SimpleNamespace(BY_ID=marik_cards),'relic_affinity':SimpleNamespace(team=lambda r:[r,burn_deck])}):
+    assert all(capacity.on_relic_allowed(ra_deck,k) for k in capacity.MARIK_RA_RELICS|capacity.MARIK_BURN_RELICS)
+with patch.dict(sys.modules,{'campaign':SimpleNamespace(BY_ID=marik_cards),'relic_affinity':SimpleNamespace(team=lambda r:[r,sol_deck([83764718])])}):
+    assert not capacity.on_relic_allowed(sol_deck([10000010]),'relic_atlas_divine_resurgence')
+for key in ('solar_ascension','divine_judgment','molten_dominion','shadow_tribunal'):
+    row=next(r for r in fused if r['key']=='relic_atlas_'+key)
+    parts=[(ROOT/'relics'/(k+'.lua')).read_text(encoding='utf8').strip() for k in row['fused_from'] if k in lua_keys]
+    script=(ROOT/'relics'/(row['key']+'.lua')).read_text(encoding='utf8').strip()
+    assert script.startswith('\n\n'.join(parts)+'\n\n'),key
+
+# Contract final-blow metadata is authoritative; fusions inherit it once.
+marik_mods=dict(modules)
+marik_mods['campaign']=SimpleNamespace(BY_ID=marik_cards)
+marik_mods['relic_fusions']=SimpleNamespace(have=lambda owned,key:key in owned or (key=='relic_atlas_sacred_offering' and 'relic_atlas_divine_judgment' in owned))
+for relic in ('relic_atlas_sacred_offering','relic_atlas_divine_judgment'):
+    for blow,delta in (({'card':10000010,'battle':True},50),({'card':999993,'battle':True},50),({'card':102380,'battle':False},0),(None,0)):
+        r=dict(ra_deck,gold=100,lp=8000,challenge_level=0,artifacts=[relic])
+        with patch.dict(sys.modules,marik_mods):
+            contracts.apply(r,dict(when='duel_won',won=True,final_blow=blow))
+        assert r['gold']==100+delta
+    host=dict(ra_deck,history_mode='tag',tag_seat=0,gold=100,lp=8000,challenge_level=0,artifacts=[relic])
+    guest=dict(burn_deck,history_mode='tag',tag_seat=1,gold=100,lp=8000,challenge_level=0,artifacts=[relic])
+    info=dict(when='duel_won',won=True,final_blow={'card':10000010,'battle':True})
+    with patch.dict(sys.modules,dict(marik_mods,relic_affinity=SimpleNamespace(TAG_PARTNER=guest))):
+        contracts.apply(host,info)
+        contracts.apply(guest,info)
+        assert host['gold']==150 and guest['gold']==100
+        host['challenge_level']=-1
+        contracts.apply(host,info)
+        assert host['gold']==150
+        host['challenge_level']=0
+        contracts.apply(host,dict(info,won=False))
+        assert host['gold']==150
+print('Marik deck gates, exact fusion bodies and authoritative final-blow rewards passed')
+
+# Mako: actual Ocean vs generic Umi alias, Water deck density, and each named requirement.
+def mako_card(i, attr=2, level=4, t=33, alias=0, name=None):
+    return {'id':i,'name':name or str(i),'data':{'type':t,'attribute':attr,'level':level,'alias':alias}}
+mako_cards = {i:mako_card(i,level=l) for i,l in ((3643300,5),(37721209,7),(10485110,8),(64342551,4))}
+mako_cards[22702055]=mako_card(22702055,0,0,0x80002,name='Umi')
+mako_cards[295517]=mako_card(295517,0,0,0x80002,22702055,'A Legendary Ocean')
+mako_cards[18605135]=mako_card(18605135,0,0,0x20004)
+mako_cards[999994]=mako_card(999994,alias=3643300)
+mako_cards[999995]=mako_card(999995,attr=1,level=5)
+mako_deck=sol_deck([295517,3643300,37721209,64342551,18605135])
+mako_keys=capacity.MAKO_UMI_RELICS|capacity.MAKO_FISHERMAN_RELICS
+with patch.dict(sys.modules,{'campaign':SimpleNamespace(BY_ID=mako_cards),'relic_affinity':SimpleNamespace(team=lambda r:[r])}):
+    assert all(capacity.on_relic_allowed(mako_deck,k) for k in mako_keys)
+    assert not capacity.on_relic_allowed(sol_deck([22702055,3643300,37721209,64342551]),'relic_atlas_oceans_favor')
+    assert not capacity.on_relic_allowed(sol_deck([295517,3643300,999994,64342551]),'relic_atlas_oceans_favor')
+    assert not capacity.on_relic_allowed(sol_deck([295517,37721209,10485110,64342551,999995]),'relic_atlas_oceans_favor')
+    assert not capacity.on_relic_allowed(sol_deck([295517,3643300,37721209,64342551]),'relic_atlas_storm_shelter')
+    assert not capacity.on_relic_allowed(sol_deck([295517,3643300,37721209,10485110]),'relic_atlas_amphibious_assault')
+    assert not capacity.on_relic_allowed(sol_deck([295517,37721209,10485110,64342551]),'relic_atlas_fishermans_catch')
+    assert not any(capacity.on_relic_allowed(sol_deck([3643300,37721209,64342551]),k) for k in mako_keys)
+    assert capacity.on_relic_allowed(sol_deck([295517,999994,37721209,64342551]),'relic_atlas_harpoon_mastery')
+with patch.dict(sys.modules,{'campaign':SimpleNamespace(BY_ID=mako_cards),'relic_affinity':SimpleNamespace(team=lambda r:[r,mako_deck])}):
+    assert all(capacity.on_relic_allowed(sol_deck([]),k) for k in mako_keys)
+with patch.dict(sys.modules,{'campaign':SimpleNamespace(BY_ID=mako_cards),'relic_affinity':SimpleNamespace(team=lambda r:[r,sol_deck([64342551,18605135])])}):
+    assert not any(capacity.on_relic_allowed(sol_deck([295517,3643300,37721209]),k) for k in mako_keys)
+for key in ('oceans_dominion','tidal_sovereign','legendary_harpoon','stormbreaker_fleet'):
+    row=next(r for r in fused if r['key']=='relic_atlas_'+key)
+    parts=[(ROOT/'relics'/(k+'.lua')).read_text(encoding='utf8').strip() for k in row['fused_from']]
+    script=(ROOT/'relics'/(row['key']+'.lua')).read_text(encoding='utf8').strip()
+    assert script.startswith('\n\n'.join(parts)+'\n\n'),key
+print('Mako Umi identity, original Water level/density, split-deck gates and fusion bodies passed')
+
+# Full roster: every generated pair, guard, offer gate and exact signature route.
+roster = json.loads((ROOT / "roster-expansion.json").read_text(encoding="utf8"))
+groups = roster["groups"]
+assert len(groups)==216 and len(roster["coverage"])==429
+assert len({g["id"] for g in groups})==len(groups)
+assert roster["totals"] == {"total":933,"base":622,"fusions":311,"luas":895,"priority":535}
+assert all(c["families"] or c["existing"] for c in roster["coverage"])
+all_guards = set()
+for g in groups:
+    a,b = g["relics"]
+    fusion = g["fusion"]
+    assert len(set(g["signature_ids"]))>=2
+    for effect in (a,b,fusion):
+        assert effect["key"] in keys and effect["guard"] not in all_guards
+        all_guards.add(effect["guard"])
+        assert effect["card_ids"]
+    for effect in (a,b):
+        key=effect["key"]
+        sig,src,field,target,methods=capacity.ROSTER_GATES[key]
+        assert sig==g["signature_ids"] and src==effect["card_ids"] and field==effect["field_ids"] and target==effect["reward_ids"] and methods==effect["methods"]
+        deck=list(dict.fromkeys(sig+src+field+target))
+        cards={i:{"id":i,"data":{"type":33}} for i in deck}
+        run={"pool":deck,"selected":list(range(len(deck)))}
+        assert capacity._roster_deck_allows(run,key,cards),key
+        assert not capacity._roster_deck_allows({"pool":deck,"selected":[]},key,cards),key
+        assert not capacity._roster_deck_allows({"pool":deck,"selected":[-1]},key,cards),key
+        assert not capacity._roster_deck_allows({"pool":deck,"selected":[0]},key,cards),key
+        only_no_src=[i for i,c in enumerate(deck) if c not in src]
+        assert not capacity._roster_deck_allows({"pool":deck,"selected":only_no_src},key,cards),key
+        with patch.dict(sys.modules,{"campaign":SimpleNamespace(BY_ID=cards),"relic_affinity":SimpleNamespace(team=lambda r:[r,run])}):
+            assert capacity.on_relic_allowed({"pool":[],"selected":[]},key)
+    row=next(r for r in fused if r["key"]==fusion["key"])
+    assert row["fused_from"]==[a["key"],b["key"]]
+    parts=[(ROOT/"relics"/(x["key"]+".lua")).read_text(encoding="utf8").strip() for x in (a,b)]
+    script=(ROOT/"relics"/(fusion["key"]+".lua")).read_text(encoding="utf8").strip()
+    assert script.startswith("\n\n".join(parts)+"\n\n")
+    assert f"0x{fusion['guard']:x}" in script
+for loadout in roster["coverage"]:
+    groups_for_this=[g for g in groups if loadout["id"] in g["coverage"]]
+    if not groups_for_this:
+        assert loadout["existing"],loadout["id"]
+        continue
+    ids=loadout["card_ids"]
+    cards={i:{"id":i,"data":{"type":33}} for i in ids}
+    deck={"pool":ids,"selected":list(range(len(ids)))}
+    assert any(capacity._roster_deck_allows(deck,e["key"],cards) for g in groups_for_this for e in g["relics"]),loadout["id"]
+print("Full roster: 216 deck families, 429 mapped loadouts; exact signature offer gates and 648 guarded effects passed")
+
+# Explicit release allowlist must include each runtime Lua and exactly the fixed runtime files.
+package = (ROOT/"package-files.txt").read_text(encoding="utf8").splitlines()
+fixed = {"mod.json","relics.json","weights.json","run.json","README.md","rules/contracts.py","code/main.js","code/python/hooks.py","code/python/foundry.py","code/python/window_shopper.py","code/python/lp_capacity.py"}
+assert len(package)==len(set(package))==906
+assert set(package)==fixed|{"relics/"+k+".lua" for k in lua_keys}
+print("Release allowlist matches all 895 runtime Lua files and fixed runtime sources")
