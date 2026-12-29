@@ -1,4 +1,4 @@
-// Origin badges only: no edits to relic definitions, gameplay or multiplayer state.
+// Origin badges and artwork repair: no edits to gameplay or multiplayer state.
 const BADGE = "data-relic-atlas-origin";
 const SHOP = ".product-art[data-shop-item]";
 const DETAIL = "[data-relic-card]";
@@ -262,8 +262,134 @@ export function installRouteTooltipOrigins(api, doc = document) {
     if (!released) { released = true; shared.release(); }
   };
 }
+
+// Card artwork supplied late by Complete Collection can leave the native
+// relic loader pointing at a missing assets/cards/<id>.jpg. Repair failed
+// relic images only, using the same live registry as the native deck UI.
+export function relicArtRegistryBinding(source) {
+  for (const m of String(source).matchAll(/import\s*\{([^}]+)\}\s*from\s*["']\.\/(client-mod-loader-[A-Za-z0-9_-]+\.js)["']/g)) {
+    const binding=m[1].match(/(?:^|,)\s*([\w$]+)\s+as\s+cardImages\s*(?:,|$)/);
+    if (binding) return {file:m[2],name:binding[1]};
+  }
+  if (/from\s*["']\.\/card-assets\.js["']/.test(source)) return {file:"card-assets.js",name:"cardImages"};
+  return null;
+}
+export async function loadRelicArtRegistry(doc,fetchImpl=globalThis.fetch,importImpl=url=>import(url)) {
+  try {
+    const entry=new URL("mobile.js",doc.baseURI),response=await fetchImpl(entry.href);
+    if (!response.ok) return null;
+    const binding=relicArtRegistryBinding(await response.text());
+    if (!binding) return null;
+    const url=new URL(binding.file,entry);
+    if (url.origin!==entry.origin) return null;
+    const registry=(await importImpl(url.href))[binding.name];
+    return registry instanceof Map ? registry : null;
+  } catch { return null; }
+}
+const RELIC_IMAGE = "img.relic-artwork, .fusion-hint img";
+const NO_ART = "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" rx="12" fill="#0b2836"/><path d="M60 12 104 60 60 108 16 60Z" fill="#17394b" stroke="#69d6ee" stroke-width="3"/><path d="M60 25 70 50 95 60 70 70 60 95 50 70 25 60 50 50Z" fill="#a9ecff"/><circle cx="60" cy="60" r="9" fill="#17394b"/></svg>');
+
+// The native asset observer may already have rewritten /relics/ to /cards/.
+// Check numeric asset identity against the Atlas catalogue, not tooltip text.
+export function relicArtworkCardId(api,img) {
+  if (!img?.matches?.(RELIC_IMAGE)) return null;
+  const info=api.content?.()?.artifactInfo;
+  if (!info) return null;
+  const match=String(img.getAttribute("src")||"").match(/(?:^|\/)assets\/(?:relics|cards|cards-thumb)\/(\d+)\.(?:jpe?g|png|webp)(?:[?#]|$)/i);
+  let id=match ? Number(match[1]) : 0;
+  if (!id && !img.closest(".fusion-hint")) {
+    const holder=img.closest("[data-relic-card],[data-relic-pick],[data-relic],[data-enemy-relic],[data-relic-show]");
+    const key=holder?.getAttribute("data-relic-card") ?? holder?.getAttribute("data-relic-pick") ??
+      holder?.getAttribute("data-relic") ?? holder?.getAttribute("data-enemy-relic") ?? holder?.getAttribute("data-relic-show");
+    if (isAtlasRelic(key)) id=Number(info[key]?.art);
+  }
+  if (!Number.isSafeInteger(id) || id<=0) return null;
+  return Object.entries(info).some(([key,row])=>isAtlasRelic(key)&&Number(row?.art)===id) ? id : null;
+}
+async function croppedRelicArt(doc,src) {
+  const img=new doc.defaultView.Image();img.src=src;await img.decode();
+  if (!img.naturalWidth || !img.naturalHeight) throw Error("Card artwork unavailable");
+  const w=img.naturalWidth,h=img.naturalHeight,left=Math.round(w*.12),top=Math.round(h*.192);
+  const cw=Math.round(w*.88)-left,ch=Math.round(h*.7)-top,scale=Math.min(1,512/Math.max(cw,ch));
+  if (cw<1||ch<1) return src;
+  const canvas=doc.createElement("canvas");canvas.width=Math.max(1,Math.round(cw*scale));canvas.height=Math.max(1,Math.round(ch*scale));
+  try {
+    canvas.getContext("2d").drawImage(img,left,top,cw,ch,0,0,canvas.width,canvas.height);
+    return canvas.toDataURL("image/jpeg",.9);
+  } catch { return src; }
+}
+export function installRelicArtRepair(api,doc=document,getRegistry=()=>loadRelicArtRegistry(doc),{
+  delays=[0,200,700,1500],crop=src=>croppedRelicArt(doc,src)
+}={}) {
+  let disposed=false,registry=null,registryRequest=null;
+  const attempts=new WeakMap(),inFlight=new Map(),cache=new Map();
+  const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+  async function getImages() {
+    if (registry) return registry;
+    if (!registryRequest) registryRequest=Promise.resolve().then(getRegistry).catch(()=>null).then(value=>{
+      if (value instanceof Map) registry=value;
+      registryRequest=null;return registry;
+    });
+    return registryRequest;
+  }
+  function resolveArt(id) {
+    if (cache.has(id)) return Promise.resolve(cache.get(id));
+    if (inFlight.has(id)) return inFlight.get(id);
+    const task=(async()=>{
+      for (const delay of delays) {
+        if (delay) await wait(delay);
+        if (disposed) return null;
+        const images=await getImages();let src;
+        try { src=images?.get(id);if(typeof src==="function")src=src(); } catch {}
+        if (typeof src==="string" && src) {
+          try {
+            const art=await crop(src);
+            if (art) {
+              cache.set(id,art);
+              if(cache.size>128)cache.delete(cache.keys().next().value);
+              return art;
+            }
+          } catch {}
+        }
+      }
+      try { return await crop(new URL("assets/cards/"+id+".jpg",doc.baseURI).href); } catch {}
+      return null;
+    })().finally(()=>inFlight.delete(id));
+    inFlight.set(id,task);return task;
+  }
+  function repair(img) {
+    if (disposed || !img?.isConnected || !img.complete || img.naturalWidth>0) return;
+    const original=img.getAttribute("src");
+    if (!original || attempts.get(img)?.src===original) return;
+    const id=relicArtworkCardId(api,img);if (!id) return;
+    const attempt={src:original};attempts.set(img,attempt);
+    void resolveArt(id).then(art=>{
+      if (disposed||!img.isConnected||attempts.get(img)!==attempt||
+          img.getAttribute("src")!==original||img.naturalWidth>0) return;
+      const source=art||NO_ART;
+      attempts.set(img,{src:source});img.setAttribute("src",source);
+    }).catch(()=>{});
+  }
+  const onError=event=>repair(event.target);
+  doc.addEventListener("error",onError,true);
+  const scan=node=>{
+    if (node.nodeType!==1) return;
+    if (node.matches?.(RELIC_IMAGE)) repair(node);
+    for (const img of node.querySelectorAll?.(RELIC_IMAGE)||[]) repair(img);
+  };
+  const Observer=doc.defaultView?.MutationObserver;
+  const observer=Observer?new Observer(records=>{
+    for (const record of records) for (const node of record.addedNodes) scan(node);
+  }):null;
+  observer?.observe(doc.body||doc.documentElement,{childList:true,subtree:true});
+  scan(doc.body||doc.documentElement);
+  return ()=>{disposed=true;observer?.disconnect();doc.removeEventListener("error",onError,true);cache.clear();inFlight.clear();};
+}
+
 export default function install(api) {
   const stopOrigins = installRouteTooltipOrigins(api);
+  const stopArt = installRelicArtRepair(api);
 
   // Coalesce relevant changes without repeatedly scanning during unrelated
   // duel animation or chat updates. Own badge mutations are ignored.
@@ -286,6 +412,6 @@ export default function install(api) {
         [...record.addedNodes].some(node => node.nodeType === 1 && !node.hasAttribute(BADGE))))) apply();
   });
   observer.observe(document.body, {childList:true, subtree:true});
-  addEventListener("pagehide", () => { observer.disconnect(); resize?.disconnect(); watched.clear(); stopOrigins(); }, {once:true});
+  addEventListener("pagehide", () => { observer.disconnect(); resize?.disconnect(); watched.clear(); stopOrigins(); stopArt(); }, {once:true});
   apply();
 }
