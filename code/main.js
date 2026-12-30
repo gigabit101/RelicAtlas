@@ -290,22 +290,63 @@ const RELIC_IMAGE = "img.relic-artwork, .fusion-hint img";
 const NO_ART = "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(
   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" rx="12" fill="#0b2836"/><path d="M60 12 104 60 60 108 16 60Z" fill="#17394b" stroke="#69d6ee" stroke-width="3"/><path d="M60 25 70 50 95 60 70 70 60 95 50 70 25 60 50 50Z" fill="#a9ecff"/><circle cx="60" cy="60" r="9" fill="#17394b"/></svg>');
 
-// The native asset observer may already have rewritten /relics/ to /cards/.
-// Check numeric asset identity against the Atlas catalogue, not tooltip text.
-export function relicArtworkCardId(api,img) {
-  if (!img?.matches?.(RELIC_IMAGE)) return null;
-  const info=api.content?.()?.artifactInfo;
-  if (!info) return null;
-  const match=String(img.getAttribute("src")||"").match(/(?:^|\/)assets\/(?:relics|cards|cards-thumb)\/(\d+)\.(?:jpe?g|png|webp)(?:[?#]|$)/i);
-  let id=match ? Number(match[1]) : 0;
-  if (!id && !img.closest(".fusion-hint")) {
-    const holder=img.closest("[data-relic-card],[data-relic-pick],[data-relic],[data-enemy-relic],[data-relic-show]");
-    const key=holder?.getAttribute("data-relic-card") ?? holder?.getAttribute("data-relic-pick") ??
-      holder?.getAttribute("data-relic") ?? holder?.getAttribute("data-enemy-relic") ?? holder?.getAttribute("data-relic-show");
-    if (isAtlasRelic(key)) id=Number(info[key]?.art);
+// Resolve actual native file paths (including thumbnails) and recover identities
+// from the Atlas relic key when the loader has already replaced a path with a blob.
+const ART_HOLDER = "[data-relic-card],[data-relic-pick],[data-relic],[data-enemy-relic],[data-relic-show]";
+const ROUTE_ART = ".route-relic-chip[data-relic] .route-relic-art";
+const ART_NODES = RELIC_IMAGE + ", " + ROUTE_ART;
+function numericArt(value) {
+  const m=String(value??"").match(/^(\d+)(?:\.jpe?g|\.png|\.webp)?$/i);
+  return m && Number.isSafeInteger(Number(m[1])) && Number(m[1])>0 ? Number(m[1]) : null;
+}
+function assetCardId(value) {
+  const match=String(value||"").match(/(?:^|\/)assets\/(?:relics|relic-icons|cards|cards-thumb)\/(\d+)(?:\.jpe?g|\.png|\.webp){1,2}(?:[?#]|$)/i);
+  return match ? numericArt(match[1]) : null;
+}
+function holderKey(node) {
+  const holder=node.closest(ART_HOLDER);
+  return holder?.getAttribute("data-relic-card") ?? holder?.getAttribute("data-relic-pick") ??
+    holder?.getAttribute("data-relic") ?? holder?.getAttribute("data-enemy-relic") ?? holder?.getAttribute("data-relic-show");
+}
+function tooltipKey(node) {
+  const tip=node.closest(ROUTE_TIP);
+  if (!tip || tip.hidden) return null;
+  const entry=confirmed.get(tip);
+  // The tooltip source label is attached only after the native ID and detail
+  // have been independently confirmed; it is also shared with Tag Teamwork.
+  const label=tip.querySelector("h3 > "+SOURCE_SELECTOR);
+  return entry?.valid && entry.detail===tip.querySelector(".route-relic-detail")
+    ? entry.id : label?.getAttribute(SOURCE);
+}
+function contextualArtKey(api,node,content) {
+  const hint=node.closest(".fusion-hint");
+  if (hint) {
+    const known=hint.getAttribute("data-relic");
+    if (known) return known;
+    const parent=node.closest(".route-relic-detail,[data-relic-card]");
+    const base=parent && (holderKey(parent) || tooltipKey(parent));
+    if (!isAtlasRelic(base)) return null;
+    const hints=[...parent.querySelectorAll(".fusion-hint")];
+    const results=Object.entries(content.fusionMaterials||{}).filter(([,row])=>row?.pieces?.includes(base));
+    if (hints.length===results.length) return results[hints.indexOf(hint)]?.[0];
+    return null;
   }
-  if (!Number.isSafeInteger(id) || id<=0) return null;
-  return Object.entries(info).some(([key,row])=>isAtlasRelic(key)&&Number(row?.art)===id) ? id : null;
+  const direct=holderKey(node) || tooltipKey(node);
+  if (direct) return direct;
+  const tile=node.closest(SHOP);
+  const idx=tile?.getAttribute("data-shop-item");
+  const item=/^\d+$/.test(idx||"") ? api.state?.()?.run?.shop?.[Number(idx)] : null;
+  return item?.kind==="artifact" ? item.id : null;
+}
+export function relicArtworkCardId(api,node) {
+  if (!node?.matches?.(ART_NODES)) return null;
+  const content=api.content?.(),info=content?.artifactInfo;
+  if (!info) return null;
+  const key=contextualArtKey(api,node,content);
+  if (key) return isAtlasRelic(key) ? numericArt(info[key]?.art) : null;
+  const id=assetCardId(node.getAttribute("src")) || assetCardId(node.getAttribute("data-full-art"));
+  if (!id) return null;
+  return Object.entries(info).some(([key,row])=>isAtlasRelic(key)&&numericArt(row?.art)===id) ? id : null;
 }
 async function croppedRelicArt(doc,src) {
   const img=new doc.defaultView.Image();img.src=src;await img.decode();
@@ -318,6 +359,20 @@ async function croppedRelicArt(doc,src) {
     canvas.getContext("2d").drawImage(img,left,top,cw,ch,0,0,canvas.width,canvas.height);
     return canvas.toDataURL("image/jpeg",.9);
   } catch { return src; }
+}
+// Some Complete Collection card blobs need its DOM error handler to rebuild
+// an inline URL. A detached Image.decode() alone cannot trigger that recovery.
+// Ask the native card path once, using a short-lived hidden ordinary image.
+function nativeCardSource(doc,id) {
+  return new Promise(resolve=>{
+    const probe=doc.createElement("img");probe.hidden=true;probe.alt="";
+    let done=false;
+    const finish=value=>{if(done)return;done=true;clearTimeout(timer);probe.remove();resolve(value);};
+    probe.addEventListener("load",()=>finish(probe.naturalWidth>0?probe.src:null),{once:true});
+    const timer=setTimeout(()=>finish(null),1200);
+    probe.src=new URL("assets/cards/"+id+".jpg",doc.baseURI).href;
+    (doc.body||doc.documentElement).append(probe);
+  });
 }
 export function installRelicArtRepair(api,doc=document,getRegistry=()=>loadRelicArtRegistry(doc),{
   delays=[0,200,700,1500],crop=src=>croppedRelicArt(doc,src)
@@ -341,7 +396,10 @@ export function installRelicArtRepair(api,doc=document,getRegistry=()=>loadRelic
         if (delay) await wait(delay);
         if (disposed) return null;
         const images=await getImages();let src;
-        try { src=images?.get(id);if(typeof src==="function")src=src(); } catch {}
+        try {
+          src=images?.get(id) ?? images?.get(String(id));
+          if(typeof src==="function")src=await src();
+        } catch {}
         if (typeof src==="string" && src) {
           try {
             const art=await crop(src);
@@ -353,40 +411,98 @@ export function installRelicArtRepair(api,doc=document,getRegistry=()=>loadRelic
           } catch {}
         }
       }
-      try { return await crop(new URL("assets/cards/"+id+".jpg",doc.baseURI).href); } catch {}
+      // The actual installed game may have native art even when the Map omits
+      // this card. Preserve its cropped art before using the full-card fallback.
+      for (const path of ["assets/relics/"+id+".jpg","assets/cards/"+id+".jpg"]) {
+        try {
+          const url=new URL(path,doc.baseURI).href;
+          if(path.startsWith("assets/relics/")) {
+            const probe=new doc.defaultView.Image();probe.src=url;await probe.decode();
+            return url;
+          }
+          const art=await crop(url);
+          if(art)return art;
+        } catch {}
+      }
+      try {
+        const recovered=await nativeCardSource(doc,id);
+        if(recovered&&!disposed) {
+          const art=await crop(recovered);
+          if(art) {
+            cache.set(id,art);
+            if(cache.size>128)cache.delete(cache.keys().next().value);
+            return art;
+          }
+        }
+      } catch {}
       return null;
     })().finally(()=>inFlight.delete(id));
     inFlight.set(id,task);return task;
   }
-  function repair(img) {
-    if (disposed || !img?.isConnected || !img.complete || img.naturalWidth>0) return;
-    const original=img.getAttribute("src");
-    if (!original || attempts.get(img)?.src===original) return;
-    const id=relicArtworkCardId(api,img);if (!id) return;
-    const attempt={src:original};attempts.set(img,attempt);
-    void resolveArt(id).then(art=>{
-      if (disposed||!img.isConnected||attempts.get(img)!==attempt||
-          img.getAttribute("src")!==original||img.naturalWidth>0) return;
-      const source=art||NO_ART;
-      attempts.set(img,{src:source});img.setAttribute("src",source);
-    }).catch(()=>{});
+  function sourceOf(node) {
+    return node.matches(ROUTE_ART) ? node.style.backgroundImage : node.getAttribute("src");
   }
-  const onError=event=>repair(event.target);
+  function update(node,source) {
+    if(node.matches(ROUTE_ART))node.style.backgroundImage='url("'+source+'")';
+    else node.setAttribute("src",source);
+  }
+  function repair(node) {
+    if (disposed || !node?.isConnected || !node.matches?.(ART_NODES)) return;
+    const background=node.matches(ROUTE_ART);
+    if (!background && (!node.complete || node.naturalWidth>0)) return;
+    const original=sourceOf(node);
+    if (!background && !original) return;
+    const id=relicArtworkCardId(api,node);
+    if (!id || (attempts.get(node)?.src===original && attempts.get(node)?.id===id)) return;
+    const attempt={src:original,id};attempts.set(node,attempt);
+    const current=()=>!disposed&&node.isConnected&&attempts.get(node)===attempt&&
+      sourceOf(node)===original&&relicArtworkCardId(api,node)===id&&(background||node.naturalWidth===0);
+    void (async()=>{
+      // CSS backgrounds have no element error event. Probe only Atlas route
+      // chips, not every image on the page, and leave healthy assets alone.
+      if (background) {
+        const match=/^url\(["']?(.*?)["']?\)$/i.exec(original||"");
+        if(match?.[1]) {
+          try { const probe=new doc.defaultView.Image();probe.src=match[1];await probe.decode();return; } catch {}
+        }
+        if(!current())return;
+      }
+      const art=await resolveArt(id);
+      if (!current()) return;
+      update(node,art||NO_ART);
+      attempts.set(node,{src:sourceOf(node),id});
+    })().catch(()=>{});
+  }
+  // Native thumbnail fallback and asset rewriting may change src inside the
+  // same error event. Recheck after those handlers settle, including reused DOM.
+  const onError=event=>{const node=event.target;if(node?.matches?.(RELIC_IMAGE))queueMicrotask(()=>repair(node));};
   doc.addEventListener("error",onError,true);
   const scan=node=>{
     if (node.nodeType!==1) return;
-    if (node.matches?.(RELIC_IMAGE)) repair(node);
-    for (const img of node.querySelectorAll?.(RELIC_IMAGE)||[]) repair(img);
+    if (node.matches?.(ART_NODES)) repair(node);
+    for (const img of node.querySelectorAll?.(ART_NODES)||[]) repair(img);
   };
   const Observer=doc.defaultView?.MutationObserver;
   const observer=Observer?new Observer(records=>{
-    for (const record of records) for (const node of record.addedNodes) scan(node);
+    const tooltips=new Set();
+    for (const record of records) {
+      if (record.type==="attributes") {
+        if(record.target.matches?.(ART_NODES))repair(record.target);
+        else if(record.target.matches?.(ROUTE_TIP))tooltips.add(record.target);
+      } else {
+        for (const node of record.addedNodes) scan(node);
+        // A previously anonymous broken blob can now be attributed after
+        // the origin observer confirms the reused tooltip.
+        const tip=record.target.closest?.(ROUTE_TIP);
+        if(tip)tooltips.add(tip);
+      }
+    }
+    for(const tip of tooltips)scan(tip);
   }):null;
-  observer?.observe(doc.body||doc.documentElement,{childList:true,subtree:true});
+  observer?.observe(doc.body||doc.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["src","style","data-full-art","hidden"]});
   scan(doc.body||doc.documentElement);
   return ()=>{disposed=true;observer?.disconnect();doc.removeEventListener("error",onError,true);cache.clear();inFlight.clear();};
 }
-
 export default function install(api) {
   const stopOrigins = installRouteTooltipOrigins(api);
   const stopArt = installRelicArtRepair(api);

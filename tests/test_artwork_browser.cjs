@@ -7,10 +7,10 @@ const uri="data:text/javascript;base64,"+Buffer.from(fs.readFileSync(path.resolv
 async function run(A){
  const ok=(x,msg)=>{if(!x)throw Error(msg)};
  const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
- const ready=async predicate=>{for(let i=0;i<160;i++){if(predicate())return;await wait(10)}throw Error("Timed out")};
- const ids={lumina:95503687,fusion:21502796,missing:66600001,healthy:12345678,other:11111111};
- const info={relic_atlas_r_lightsworn_a:{art:ids.lumina},relic_atlas_r_lightsworn_f:{art:ids.fusion},relic_atlas_test_missing:{art:ids.missing},relic_atlas_test_healthy:{art:ids.healthy},other:{art:ids.other}};
- const api={content:()=>({artifactInfo:info})};
+ const ready=async predicate=>{for(let i=0;i<360;i++){if(predicate())return;await wait(10)}throw Error("Timed out")};
+ const ids={lumina:95503687,fusion:21502796,missing:66600001,healthy:12345678,other:11111111,scopen:10591919,dynamo:93542102,recovered:66600002};
+ const info={relic_atlas_r_lightsworn_a:{art:ids.lumina},relic_atlas_r_lightsworn_f:{art:ids.fusion},relic_atlas_test_missing:{art:ids.missing},relic_atlas_test_healthy:{art:ids.healthy},other:{art:ids.other},relic_atlas_r_morphtronic_workbench_b:{art:ids.scopen},relic_atlas_r_morphtronic_workbench_f:{art:ids.dynamo},relic_atlas_test_recovered:{art:ids.recovered}};
+ const api={content:()=>({artifactInfo:info,fusionMaterials:{relic_atlas_r_morphtronic_workbench_f:{pieces:["relic_atlas_r_morphtronic_workbench_b"]}}})};
  const canvas=document.createElement("canvas");canvas.width=200;canvas.height=300;
  const c=canvas.getContext("2d");c.fillStyle="#3255aa";c.fillRect(0,0,200,300);c.fillStyle="#ffc440";c.fillRect(24,58,152,152);
  const full=canvas.toDataURL("image/png");
@@ -47,6 +47,43 @@ async function run(A){
  ok(unrelated.getAttribute("src").includes("assets/cards/")&&other.getAttribute("src").includes("assets/relics/"),"non-Atlas image modified");
  const later=mount("later","assets/relics/"+ids.lumina+".jpg");
  await ready(()=>later.naturalWidth>0);ok(later.src===first.src&&lazy===1,"cache ineffective");
+ // Reproduce 0.2.73 route markup with an opaque native asset alias; source
+ // attribution can arrive after the image error. Also test CSS-only route art.
+ const key="relic_atlas_r_morphtronic_workbench_b";
+ registry.set(ids.scopen,full);registry.set(ids.dynamo,full);
+ const dead=URL.createObjectURL(new Blob(["broken"],{type:"image/jpeg"}));
+ URL.revokeObjectURL(dead);
+ const tip=document.createElement("div");tip.className="route-relic-hover";tip.setAttribute("role","tooltip");
+ tip.innerHTML='<h3>Power Tool Refit</h3><div class="route-relic-detail"><img class="relic-artwork" src="'+dead+'" alt="Relic artwork"><p>Test effect</p><div class="fusion-hint fusion-unknown"><img src="'+dead+'" alt=""></div></div>';
+ document.body.append(tip);
+ const tipImg=tip.querySelector(".relic-artwork"),fusedImg=tip.querySelector(".fusion-hint img");
+ await ready(()=>tipImg.complete&&fusedImg.complete);
+ ok(tipImg.naturalWidth===0&&fusedImg.naturalWidth===0,"did not reproduce the original missing-blob case");
+ const label=document.createElement("span");label.setAttribute("data-relic-atlas-tooltip-source",key);label.textContent="Relic Atlas";tip.querySelector("h3").append(label);
+ await ready(()=>tipImg.naturalWidth>0&&fusedImg.naturalWidth>0);
+ ok(tipImg.src.startsWith("data:image/jpeg")&&fusedImg.src.startsWith("data:image/jpeg"),"Power Tool Refit or opaque fusion art missing");
+ const chip=document.createElement("button");chip.className="route-relic-chip";chip.dataset.relic=key;
+ chip.innerHTML='<span class="route-relic-art" style="background-image:url('+dead+')"></span>';
+ const route=chip.firstElementChild;document.body.append(chip);
+ await ready(()=>route.style.backgroundImage.includes("data:image/jpeg"));
+ const native=document.createElement("button");native.className="route-relic-chip";native.dataset.relic="other";native.innerHTML='<span class="route-relic-art" style="background-image:url('+dead+')"></span>';document.body.append(native);
+ const thumb=mount("thumb","assets/relic-icons/"+ids.scopen+".jpg.webp");
+ await ready(()=>thumb.naturalWidth>0);
+ ok(thumb.src===tipImg.src,"thumbnail fallback failed");
+ // The same node receives a new broken src after insertion.
+ const reused=mount("reused",full);await ready(()=>reused.naturalWidth>0);
+ reused.src="assets/cards/"+ids.scopen+".jpg";
+ await ready(()=>reused.src===tipImg.src&&reused.naturalWidth>0);
+ ok(native.firstElementChild.style.backgroundImage.includes(dead),"unrelated route artwork changed");
+ // Reproduce a stale registry Blob which Complete Collection can reconstruct
+ // only from an attached ordinary card image error.
+ const recoverListener=e=>{const img=e.target;if(img.tagName==="IMG"&&img.hidden&&img.src.endsWith("/assets/cards/"+ids.recovered+".jpg"))img.src=full;};
+ document.addEventListener("error",recoverListener,true);
+ registry.set(ids.recovered,dead);
+ const recovered=mount("recovered","assets/relics/"+ids.recovered+".jpg");
+ await ready(()=>recovered.naturalWidth>0);
+ ok(recovered.src.startsWith("data:image/jpeg"),"native DOM card recovery failed");
+ document.removeEventListener("error",recoverListener,true);
  stop();
  const after=mount("after","assets/relics/"+ids.lumina+".jpg");await wait(100);
  ok(after.getAttribute("src").includes("assets/relics/"),"disposed handler ran");
@@ -59,4 +96,4 @@ const result=spawnSync(browser,["--headless","--disable-gpu","--no-first-run","-
 if(result.error)throw result.error;
 const status=result.stdout?.match(/<body[^>]*data-result="([^"]+)"/)?.[1];
 if(result.status!==0||status!=="PASS")throw Error(status||"Browser test did not complete: "+result.stderr);
-console.log("PASS delayed packed artwork, crop and cache, fusion, placeholder, normal cards, stale image, disposal");
+console.log("PASS packed artwork, native DOM recovery, opaque tooltip and fusion, route backgrounds, thumbnails, reused images, crop and cache, placeholder, normal cards, disposal");
