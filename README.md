@@ -419,3 +419,5 @@ Offers require a selected Umi-class field and at least three different WATER mon
 ## Campaign roster expansion
 
 216 distinct deck families add 432 base relics and 216 fusions. Triggered rewards during a Chain or the Damage Step are delivered after it ends. All new offers independently inspect each selected deck; they require two printed signature names, the event-source card, and relevant supporting/reward cards. AIO era gating continues to veto disabled summon methods. Original-series, GX, 5D’s, ZEXAL, ARC-V and VRAINS families are included; they do not appear simply because a character is selected. Each fusion inherits both base effects and one additional one-time or turn-limited bonus. See [ROSTER-COVERAGE.md](https://github.com/gigabit101/RelicAtlas/blob/main/ROSTER-COVERAGE.md) for the mapping.
+
+In the Mods menu, **Copy GitHub link** copies this mod’s latest GitHub release URL. If the clipboard is unavailable, select and copy the displayed link manually.
